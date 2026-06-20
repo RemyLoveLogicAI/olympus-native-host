@@ -1,25 +1,14 @@
 # HeartMesh Olympus — Technical Spec Sheet
-### Architecture Canon — v0.1
+### Architecture Canon — v0.1 (Phase 1 / Two-Tier Baseline)
 
 ---
 
-## Overview: The Three-Plane Model
+## Overview: The Two-Tier Architecture
 
-HeartMesh Olympus is a **three-plane** architecture:
+HeartMesh Olympus Phase 1 is a **strictly two-tier** architecture. The Prometheus Recursion Engine (PRE) and Spatial Olympus are Phase 2/3 future work and are documented in Section 8 of this spec. All implementation guidance in Sections 1–7 assumes the two-tier model only.
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════╗
-║                    THE PROMETHEUS PLANE (Meta-Meta)                     ║
-║                                                                          ║
-║   ┌────────────────────────────────────────────────────────────────┐    ║
-║   │           PROMETHEUS RECURSION ENGINE (PRE)                    │    ║
-║   │   "The fire-bringer. The one who re-dreams the gods."          │    ║
-║   │                                                                │    ║
-║   │   Trigger: scheduled / event / performance / user-invoked      │    ║
-║   │   Input: full Olympus state (docs, code, decrees, traces)      │    ║
-║   │   Output: phase-shift proposals, sacred texts, god mutations   │    ║
-║   └────────────────────────────────────────────────────────────────┘    ║
-╠══════════════════════════════════════════════════════════════════════════╣
 ║                      OLYMPUS PLANE (Upper / Meta)                       ║
 ║                                                                          ║
 ║  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐               ║
@@ -37,101 +26,35 @@ HeartMesh Olympus is a **three-plane** architecture:
 ╚══════════════════════════════════════════════════════════════════════════╝
 ```
 
-**Key principle:** Each plane can only *propose* to the plane above it. The Mortal Plane proposes to the Olympus gods. The Olympus gods propose to the PRE. The PRE can re-write the constitution — but only with Hera's consent gate on every structural change.
+**Key principle:** Each tier can only *propose* to the tier above it. The Mortal Plane proposes to the Olympus gods. Gods issue Decrees downward. No mortal agent may write to durable memory or activate new tools without a signed Decree from the relevant domain god, with Hera's stamp as a mandatory precondition for all memory-affecting operations.
 
 ---
 
-## Plane 0: The Prometheus Plane
+## Section 1: Canonical Pantheon Table
 
-### Prometheus Recursion Engine (PRE)
+The nine gods are fixed at the architectural level. This table is the single authoritative reference for the pantheon — all implementation work derives from it.
 
-**Mythic Role:** Prometheus stole fire from the gods to give to mortals. The PRE steals future-fire from what Olympus *could become* and brings it back to re-shape what Olympus *is*. It is the highest recursive process in the system — the process that asks "what would make this 10x–100x more powerful?" on a scheduled cadence.
+| # | God | Domain | Mortal Agents | Veto Authority | LangGraph Node | Deliberative Stance |
+|---|-----|--------|--------------|----------------|---------------|---------------------|
+| 1 | **Zeus** | Global orchestration, cross-domain priority, resource allocation | TopLevelRouter, PriorityEngine, ResourceAllocator, ConflictArbiter | Cross-domain conflicts; emergency overrides | StateGraph supervisor + priority router | Fit and timing: "Is this right given current system state?" |
+| 2 | **Athena** | Strategy synthesis, architecture principles, procedural memory | PatternDistiller, ArchitectureAgent, PlaybookEvolver, KnowledgeSynthesizer | Procedural memory mutations; architecture changes | StateGraph + RAG over procedural store | Elegance: "Does this advance integrity or add compounding complexity?" |
+| 3 | **Hermes** | MCP wiring, API gateways, external integrations, protocol negotiation | MCPBroker, APIGatewayAgent, ProtocolNegotiator, ToolSchemaValidator | New MCP activations; new API integrations | StateGraph + tool registry + discovery | Interoperability: "Is this schema-valid, authenticated, backward-compatible?" |
+| 4 | **Apollo** | Evaluation rubrics, telemetry, hallucination detection, scoreboard | RubricGrader, HallucinationDetector, TelemetryCollector, TruthAuditor | Rubric changes; hallucination amnesty grants | StateGraph + eval harness + metrics store | Factual integrity: "Will this contaminate the rubric?" |
+| 5 | **Hera** | Consent kernel, memory scope, revocation authority, policy lock | ConsentKernel, ScopeNegotiator, RevocationProcessor, PolicyLockManager | ALL durable memory operations — no exceptions, not even Zeus | StateGraph + cryptographic signing | Consent scope: "Does the proposer have the right consent grant?" |
+| 6 | **Hades** | Long-term storage, tombstoning, three-tier forgetting, audit trail | TombstoneWriter, AuditChainer, RetentionPolicyAgent, RevocationExecutor | ALL deletions and redactions | StateGraph + append-only audit store | Audit completeness: "Is this traceable? Is the revocation path clean?" |
+| 7 | **Hypnos∪Morpheus** | Dream scheduling (Hypnos) + counterfactual simulation (Morpheus) | DreamWorkers, ConsolidationProcesses, TraceSamplers | Dream trace selection; dream publication | Two coupled StateGraph instances | Dream value: "Is this worth re-dreaming? Is this output genuinely novel?" |
+| 8 | **Hephaestus** | Code generation, tool genesis, infrastructure scaffolding | CodeAgents, ToolBuilders, InfraScaffolders | New tool activations; new MCP server builds | StateGraph + code execution sandbox | Necessity and quality: "Is this needed, and is the implementation clean?" |
+| 9 | **Ares** | Adversarial simulation, red-teaming, exploit discovery, defensive patching | RedTeamAgents, ExploitSimulators, PatchAnalysts | Security patches; threat model updates | StateGraph + sandboxed adversarial exec | Adversarial risk: "Does this expand attack surface? Have I simulated against it?" |
 
-**LangGraph Node Type:** `StateGraph` with persistent checkpointing and cross-cycle memory
-
-**Trigger Matrix:**
-
-| Trigger Type | Condition | Configurable |
-|-------------|-----------|-------------|
-| Time-based | Every 24–72 hours (default: 48h) | Yes — "divine cycle" setting |
-| Event-based | After major build, new feedback, high dissent cycles | Yes |
-| Performance-based | Improvement velocity < threshold | Yes — threshold configurable |
-| User-invoked | Prayer: "Prometheus, re-evaluate the vision" | Always available |
-
-**PRE Cycle Stages:**
-
-**Stage 1 — Context Ingestion**
+**Hera Invariant (highest-priority architectural rule):**
 ```
-Inputs:
-  - All Olympus docs (PRD, Spec, Whitepaper, User Journeys, Trial Clinic)
-  - All Decrees (last N cycles, with dissent logs)
-  - Built artifact inventory (code, graphs, mocks)
-  - Conversation + decision history (structured digest)
-  - External signals (GitHub activity, Zo.computer state, related project updates)
-  - Pantheon Dashboard state snapshot
-  - Divine Emphasis weights (current tuning)
+∀ d ∈ Decrees: affects_durable_memory(d) → requires(hera_stamp(d))
 ```
-
-**Stage 2 — Status & Gap Analysis**
-```
-Questions the PRE asks:
-  - What has been shipped vs. documented? (reality gap)
-  - Where is current work "good" instead of "mythically differentiated"?
-  - Which assumptions are now outdated?
-  - Which parts feel flat or corporate instead of alive?
-  - Where is the most meaningful disconnect between user intent and god behavior?
-  - What are the highest-leverage unbuilt components?
-```
-
-**Stage 3 — Phase-Shift Enhancement Engine**
-```
-Categories of 10x–100x proposals:
-  - New gods or god mergers
-  - New planes (e.g., Titan Layer above Olympus)
-  - Cross-domain connections (spatial computing, VR, memetics, quantum-inspired)
-  - Narrative weapons (story arcs that make the system unforgettable)
-  - Product moats (mythology as subscription differentiator)
-  - Self-referential recursion (PRE improving itself)
-  - Cross-project synthesis (connections to LoveLogicAI, HeartMesh, Zo.computer, RecursiveMAS)
-```
-
-**Stage 4 — Outputs**
-```
-Output types:
-  - Updated/restructured vision documents ("Sacred Texts")
-  - Phase-shift concept proposals with 10x justification
-  - Reorganization recommendations for existing work
-  - New user journeys or Trial Clinic evolutions
-  - Prioritized next-build recommendations
-  - Divine Tension Log (healthy disagreements surfaced)
-  - PRE self-improvement proposals
-```
-
-**Stage 5 — Integration Routing**
-```
-PRE output routes to:
-  - Zeus (high-impact cross-domain proposals)
-  - Athena (architecture and strategy phase-shifts)
-  - Hephaestus (new tool or god genesis proposals)
-  - Hypnos/Morpheus (wild dream material for next cycle)
-  - Hera (consent gate on any structural mutation)
-  - Pantheon Dashboard (new Sacred Texts visible to user)
-```
-
-**PRE Self-Reference:**
-The PRE can propose improvements to itself. These are the highest-stakes Decrees in the system — Zeus must escalate to full pantheon vote, Hera requires explicit user consent, and Hades creates a pre-mutation snapshot before any self-modification is committed.
-
-**Future PRE Concepts (surfaced for Phase 2+):**
-- **Titan Layer** — A meta-meta plane above PRE for governing the PRE's own evolution rules
-- **Memetic Evolution Tracking** — PRE tracks which mythic framings spread fastest in user minds and evolves toward maximum cultural virulence
-- **Ouroboros Pricing** — Subscription tiers correspond to Oracle recursion frequency (higher tier = more frequent PRE cycles)
-- **Dream of the Gods** — Gods themselves enter deep dream states where they re-imagine the architecture from first principles
+Hera's authority is lexicographically prior to all other god authorities for any operation that produces durable memory side effects. No exception. No escalation path around her.
 
 ---
 
-## Plane 1: The Olympus Plane
-
-### God Specifications
+## Section 2: God Specifications
 
 ---
 
@@ -491,7 +414,7 @@ interface DivineEmphasis {
 }
 ```
 
-**Default Divine Emphasis Weights:**
+**Default Divine Emphasis Weights (Phase 1 / Two-Tier):**
 | God | Default Weight | Default Temperature |
 |-----|---------------|-------------------|
 | Zeus | 80 | 0.3 (deliberate) |
@@ -503,11 +426,10 @@ interface DivineEmphasis {
 | Hypnos/Morpheus | 65 | 1.2 (creative) |
 | Hephaestus | 55 | 0.8 |
 | Ares | 50 | 1.0 (adversarial) |
-| PRE | 60 | 1.5 (visionary) |
 
 ---
 
-## Cross-Plane Communication Contracts
+## Cross-Tier Communication Contracts
 
 ### Mortal → God (Proposal Protocol)
 ```typescript
@@ -523,44 +445,59 @@ interface MortalProposal {
 }
 ```
 
-### God → PRE (Phase-Shift Proposal)
+---
+
+## Section 8: Phase 2 & Phase 3 Future Work
+
+All content in this section is **future work only**. It does not define Phase 1 (two-tier) implementation requirements and must not be used as source-of-truth for the MVP build. It is documented here so implementers understand the intended evolution arcs and avoid architectural decisions that would block them.
+
+### Phase 2: The Prometheus Recursion Engine (PRE)
+
+**What it is:** A recursive meta-process that periodically re-evaluates the entire two-tier Olympus architecture from outside the current deliberation framework. The PRE asks not "how is the current architecture performing?" but "what would make this 10x–100x more powerful?" It is the mechanism for detecting and disrupting architectural crystallization — the tendency of stable governance systems to reach local optima.
+
+**Why it's Phase 2:** The PRE requires the two-tier core to be stable and fully instrumented before it can evaluate that core. Building the PRE before the two-tier core is complete produces a recursive oracle with nothing to evaluate.
+
+**PRE inputs (when built):** All Olympus docs, all Decrees from the last N cycles with dissent logs, Pantheon Dashboard state snapshot, divine emphasis weights, built artifact inventory.
+
+**PRE output types:** Updated vision documents ("Sacred Texts"), phase-shift concept proposals with magnitude estimates, divine tension logs, PRE self-improvement proposals.
+
+**PRE self-modification consent requirements:**
+```
+activate(PRE_self_mod) ⟺
+  council_vote(all_gods, majority) = APPROVED ∧
+  explicit_user_prayer_consent = TRUE ∧
+  hades_pre_modification_snapshot = COMMITTED
+```
+
+**God → PRE interface schema (for Phase 2 implementation):**
 ```typescript
 interface PhaseShiftProposal {
   proposal_id: string;
   originating_god: GodName;
-  proposal_type: 'NEW_GOD' | 'GOD_MERGER' | 'NEW_PLANE' | 'ARCHITECTURAL_SHIFT' | 'NARRATIVE_EVOLUTION';
-  magnitude: '1x' | '10x' | '100x';  // self-assessed
-  content: string;                     // natural language description
-  supporting_evidence: string[];       // Decree IDs, trace IDs
+  proposal_type: 'NEW_GOD' | 'GOD_MERGER' | 'ARCHITECTURAL_SHIFT' | 'NARRATIVE_EVOLUTION';
+  magnitude: '1x' | '10x' | '100x';
+  content: string;
+  supporting_evidence: string[];  // Decree IDs, trace IDs
   proposed_at: ISO8601;
 }
 ```
 
-### PRE → Pantheon (Sacred Text Output)
-```typescript
-interface SacredText {
-  text_id: string;
-  cycle_id: string;          // which PRE cycle produced this
-  text_type: 'VISION_UPDATE' | 'CONCEPT_PROPOSAL' | 'REORGANIZATION' | 'NEW_USER_JOURNEY' | 'DIVINE_TENSION_LOG' | 'SELF_IMPROVEMENT';
-  content: string;           // markdown document
-  recommended_routing: GodName[]; // gods who should receive this as input
-  magnitude: '1x' | '10x' | '100x';
-  produced_at: ISO8601;
-}
-```
+### Phase 2: The Theogony Arc (Living Mythology Engine)
 
----
+When a mortal-plane pattern becomes persistent, powerful, and sufficiently distinct from any current god's domain, a new god can be proposed through the Theogony Arc: identify the recurring pattern, name it, give it a domain, propose it to the full pantheon. Athena evaluates architectural fit; Zeus calls a council vote; Hera validates consent scope; Hephaestus instantiates the new god graph. Requires PRE evaluation as part of the gate.
 
-## Phase 2+: Architectural Expansions
+First candidate: **Dionysus** — god of sacred creative chaos — representing high-variance, high-reward creative generation that consistently outperforms convention-following strategies in Morpheus's dream cycles.
 
-### Titan Layer (Phase 3+)
-A plane above the PRE that governs the PRE's own evolution rules. Titans are not archetypal — they are **primordial**. They don't govern subsystems; they govern the *principles by which subsystems can change*. Only three Titans are envisioned: **Chaos** (the source of genuine randomness in the system), **Chronos** (temporal governance — what can change and at what rate), and **Gaia** (systemic coherence — the principle that all changes must preserve overall system integrity).
+### Phase 2: Edge Hardware God Assignments
 
-### Living Mythology Engine (Phase 2)
-Users can propose and birth new minor gods through ritualized interactions. The ritual: identify a recurring successful mortal pattern, name it, give it a domain, propose it to the pantheon. Athena evaluates the pattern; Zeus calls a vote; Hera validates consent scope; Hephaestus instantiates the new god graph. This is the Theogony Arc in its living form.
+- **Hades** — runs on always-on Zo.computer (Hermes approves routing in Phase 1; Hades migrates to Zo.computer in Phase 2)
+- **Hypnos cycles** — run on Mac Mini M4 (Hermes manages scheduling bridge)
+- **Ares red-team sims** — can run on isolated edge nodes with no network egress
 
-### Spatial Olympus (Phase 3)
-A VR/3D temple where users walk between god domains, issue Prayers spatially, and watch Decrees manifest as glowing architecture. Each god has a physical "domain" in the temple — Hades' realm is subterranean, Ares' is a war room, Morpheus' is a dream chamber with shifting walls. Users can see in-progress deliberations as architectural events.
+### Phase 3: Spatial Olympus
 
-### Cross-Project Synthesis (Phase 2+)
-A new god — working name **Prometheus Minor** or **Ariadne** — that continuously scans the user's other projects (LoveLogicAI, HeartMesh, Zo.computer, RecursiveMAS, OpenClaw stack) and finds non-obvious connections to inject into Olympus. This god makes Olympus aware of its own broader ecosystem.
+A Unity 6 + Meta XR SDK VR temple (Quest 3 target) where users navigate between god domains, issue Prayers via voice, watch Decrees manifest as glowing architecture, and adjust divine emphasis by physically moving altar segments. The spatial layer is a governance surface (not a visualization): spatial interactions produce real Decree events in the two-tier backend via WebSocket MCP bridge. Documented fully in `SPATIAL_OLYMPUS.md`.
+
+### Phase 3: Federation Protocol
+
+Multi-user Olympus instances federate by establishing cross-instance consent treaties between their respective Hera gods. Enables collaborative agent workforces without sacrificing instance sovereignty.

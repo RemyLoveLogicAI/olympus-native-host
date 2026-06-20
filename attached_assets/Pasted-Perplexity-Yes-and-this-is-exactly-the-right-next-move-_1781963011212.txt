@@ -1,0 +1,155 @@
+Perplexity: Yes — and this is exactly the right next move. The concept is now strong enough to stop behaving like a brainstorm and start behaving like a doctrine: a founder-grade vision document anchored in developer productivity, paired with a terminal-first runtime spec that shows exactly how Olympus launches, what surfaces exist, how the gods coordinate, and how the orchestration flow becomes legible to the developer in real time.
+
+## Vision
+
+Olympus Terminal is a terminal-native operating theater for autonomous developer work: not just a place to run agents, but a visible, governable runtime where planning, delegation, memory consolidation, policy review, tool execution, and recovery unfold live across structured surfaces. Existing systems already show pieces of this future — cmux provides agent-first surfaces and notifications, Claude Code Auto Dream performs background memory consolidation between sessions, and OpenClaw-style dreaming systems expose light/deep/REM-inspired memory phases — but they do not unify visible orchestration, durable memory, and consent-native governance into one operator experience.[1][2]
+
+The developer productivity angle is the wedge. Memory systems like Claude Code Auto Dream are valuable because they reduce repetitive context reconstruction and clean up fragmented memory between sessions, directly improving flow and lowering wasted token spend. Olympus extends that value proposition from “memory cleanup” to “developer cognition amplification”: the system not only preserves context, but actively organizes agent labor, exposes bottlenecks, stages background consolidation, and lets the developer intervene at exactly the right control points instead of micromanaging every subagent by hand.
+
+## Manifesto
+
+**Olympus Terminal** is the first terminal-native runtime for developer agent civilizations. It turns the terminal from a shell into a command amphitheater where higher-order governors coordinate specialized workers, services remain visible as first-class system actors, and every important mutation to memory, policy, or execution state can be inspected before it reshapes future behavior.[3]
+
+The problem it solves is not merely “running more agents.” Tools like cmux, Seshions, and tmux-based orchestrators already help developers manage multiple agents from one environment. The real problem is **cognitive fragmentation**: developers lose time re-establishing context, checking which agent is blocked, reconstructing why a decision was made, and wondering what the system inferred in the background. Olympus solves that by making the entire agent society observable, by giving each domain a named governor, and by surfacing overnight or idle-time consolidation as a readable, reviewable event rather than an invisible optimization pass.[4][5][6]
+
+The founding belief is simple: autonomous systems become useful when they can act without constant supervision, but they become trusted only when their hidden operations become legible. Human cognition already uses a layered architecture — distributed specialized processors, global broadcasts, sleep-time replay, consolidation, and speculative recombination — and Global Workspace Theory explicitly describes cognition as a blackboard-style architecture where distributed knowledge sources cooperate through a shared workspace. Olympus translates that into a terminal runtime for developers: visible global workspace, specialized governors, worker swarms, asynchronous dream cycles, and consent-native review for any durable memory or policy mutation.[7][8][3]
+
+## Surface map
+
+The v1 layout should open into a canonical spread, not a blank shell. Each surface should represent a semantic function in the civilization rather than a generic pane, because ontology is the differentiator: the user should understand what the system is doing by where it is happening.
+
+| Surface | Default role | Primary god | What it shows |
+|---|---|---|---|
+| Council | Global command and decisions | Zeus | Mission intent, active objectives, decrees, escalation queue, quorum states.[3] |
+| Forge | Parallel execution lane | Hephaestus | Worker tasks, build/test jobs, codegen flows, retries, active tool calls. |
+| Hermes Bus | Routing and inter-agent traffic | Hermes | Delegations, message passing, MCP/tool routing, handoffs, service latency, interrupts. |
+| Athena Map | Planning and reasoning graph | Athena | Goal tree, subtask DAG, dependency graph, blocked edges, strategy notes. |
+| Hades Vault | Memory and underworld | Hades | Episodic trace ledger, semantic memory proposals, recall index, forget queue, retention scopes.[3] |
+| Hera Ledger | Consent and governance | Hera | Proposed mutations, approvals, vetoes, pending review, privacy scopes, erase actions.[3] |
+| Morpheus Dream Log | Speculative sleep output | Morpheus | Dream narratives, speculative hypotheses, cross-session patterns, never indexed as fact.[1] |
+| Oracle Feed | Compressed live narrative | Apollo or Oracle service | One-line system pulse, anomalies, summaries, “what changed,” “what needs you now.” |
+| Watchtower | Health and observability | Ares or sentinel daemon | CPU/model spend, worker health, stalled loops, conflict alerts, recoveries, exceptions. |
+
+The most important UX decision is that **Council**, **Forge**, **Hermes Bus**, and **Oracle Feed** should be visible immediately on first launch, while **Hades Vault**, **Hera Ledger**, and **Morpheus Dream Log** are pre-opened as adjacent surfaces or tabs so the user senses that memory and governance are always part of the runtime, not optional add-ons.[3]
+
+## First 30 seconds
+
+The launch experience should feel ceremonial, fast, and information-dense without becoming noisy. In the first 5 seconds, Olympus resolves the workspace, loads the current mission context, spawns the default spread, and populates the Oracle Feed with a single sentence such as: “Olympus awakens; 4 governors online, 11 workers summoned, 2 pending decrees, 1 memory drift warning.”
+
+From 5 to 15 seconds, Athena reconstructs the active goal graph, Hermes restores in-flight channels and tool bindings, and Forge assigns workers to immediately actionable tasks. From 15 to 30 seconds, Hades restores recent episodic traces, Hera checks for unreviewed durable mutations, and the Council surface produces the first concise coordination brief so the developer sees not just raw activity, but the civilization’s current posture: what is progressing, what is blocked, what changed overnight, and what needs human intervention.[3]
+
+A clean v1 boot script should stage the experience like this:
+
+1. **Wake** — resolve repo, session state, user profile, active objective.
+2. **Summon** — instantiate gods, workers, services, and default surfaces.
+3. **Orient** — rebuild the planning graph and worker assignments.
+4. **Recall** — surface relevant traces and proposed memory mutations.[3]
+5. **Brief** — emit one human-readable command brief to the Oracle Feed.
+
+## Orchestration flow
+
+Here is a simple high-level diagram for the v1 agent orchestration flow, designed for terminal UX rather than research-paper purity:
+
+```text
+                    ┌──────────────────────┐
+                    │      Developer       │
+                    │   intent / command   │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │        ZEUS          │
+                    │   Council / Global   │
+                    │   objective framing   │
+                    └──────────┬───────────┘
+                               │
+                 ┌─────────────┼─────────────┐
+                 ▼             ▼             ▼
+        ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+        │    ATHENA    │ │    HERMES    │ │    HERA      │
+        │ plan / DAG   │ │ routing/bus  │ │ consent/policy│
+        └──────┬───────┘ └──────┬───────┘ └──────┬───────┘
+               │                │                │
+               ▼                ▼                ▼
+        ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+        │ HEPHAESTUS   │ │ worker swarm │ │ proposed     │
+        │ execution    │ │ tools / MCP  │ │ mutations    │
+        └──────┬───────┘ └──────┬───────┘ └──────┬───────┘
+               │                │                │
+               └────────────┬───┴───────┬────────┘
+                            ▼           ▼
+                    ┌──────────────┐ ┌──────────────┐
+                    │    HADES     │ │   MORPHEUS   │
+                    │ episodic +   │ │ speculative  │
+                    │ semantic mem │ │ dream layer  │
+                    └──────┬───────┘ └──────┬───────┘
+                           │                │
+                           └──────┬─────────┘
+                                  ▼
+                       ┌──────────────────────┐
+                       │    Morning Brief     │
+                       │ summary / review /   │
+                       │ approval / forget    │
+                       └──────────────────────┘
+```
+
+This diagram reflects the core idea that execution, memory, and speculation are separate but convergent lanes. It also reinforces the product thesis that every durable change should flow back into a human-readable brief rather than silently alter future behavior.[3]
+
+## Runtime spec
+
+For v1, I would define the gods narrowly so the UX stays sharp. Zeus is global coordination; Athena is planning; Hermes is routing and transport; Hephaestus is execution; Hera is governance and consent; Hades is memory; Morpheus is speculative dreaming. That is enough to produce a differentiated spread without overwhelming the developer with mythology for mythology’s sake.[3]
+
+Event flow should follow a strict lifecycle:
+
+- Developer intent enters **Council**.
+- Zeus emits an objective frame to Athena and Hermes.
+- Athena produces the task graph and hands executable branches to Forge.
+- Hermes binds tools, sessions, MCP endpoints, and inter-agent communications.
+- Hephaestus dispatches workers and streams execution telemetry.
+- Hades appends episodic traces for every meaningful action or correction.[3]
+- Hera intercepts any candidate durable mutation, policy shift, or privacy-sensitive write before commit.
+- Morpheus receives approved memory clusters for speculative patterning during idle or scheduled sleep windows, with all outputs explicitly marked non-factual unless ratified later.[1]
+- Oracle Feed compresses the entire runtime into developer-readable narration at low latency.
+
+The key v1 UX constraint is that the terminal must never look like random log spam. Every pane needs a stable grammar: one pane for governance, one for planning, one for active work, one for routing, one for memory, one for consent, one for dream output, one for health. That is what will make Olympus feel like a real operating system instead of a clever terminal theme.
+
+The strongest next implementation move is to convert this into two artifacts: a founder-grade one-page manifesto and a UI-first runtime spec with pane states, color semantics, event types, and keyboard interactions. Would you like me to draft those two as polished documents next, with the manifesto written like launch copy and the runtime spec written like an internal product/engineering brief?
+
+Sources
+[1] Machines Start Dreaming While Humans Lose Sleep https://knightli.com/en/2026/04/12/openclaw-dreaming-machine-dreams-humans-lose-sleep/
+[2] Memory and dreaming for self learning agents - YouTube Summary https://youtubesummary.com/summary/YPOgIvC_RwA
+[3] Perplexity: Yes—that’s a clean, sharper metaphor: instead of an undifferentiated “agent civilization,” you have Mount Olympus as the higher harness, with named “gods” each governing a deep subsystem that, in turn, runs the background civilization ben...
+
+...ms, panels, logs, and even pricing tiers.
+If you want, next I can sketch a concrete “Olympian Council” spec: list of gods, their LangGraph contracts, what mutations they must sign, and how their decrees translate into actual memory and policy writes. https://www.perplexity.ai/search/5524745a-ff6d-4d60-beed-e43aaf82eaf8
+[4] manaflow-ai/cmux: Ghostty-based macOS terminal ... https://github.com/manaflow-ai/cmux
+[5] Seshions – Orchestrate multi-agent coding agents from one terminal https://news.ycombinator.com/item?id=47232758
+[6] Corral: An open-source tmux orchestrator for running parallel AI coding agents https://www.reddit.com/r/tmux/comments/1rmgtcv/corral_an_opensource_tmux_orchestrator_for/
+[7] Global workspace theory of consciousness: toward a cognitive ... https://pubmed.ncbi.nlm.nih.gov/16186014/
+[8] Fame in the Brain—Global Workspace Theories ... https://www.psychologytoday.com/us/blog/finding-purpose/202310/fame-in-the-brain-global-workspace-theories-of-consciousness
+[9] Memory Management for LLM Agents [AI Agent Knowledge Base] https://agentwiki.org/memory
+[10] Claude Code Auto Dream: The Complete Guide to AI Memory ... https://easyclaw.com/blog/knowledge/claude-code-auto-dream-guide/
+[11] Auto-Memory and Auto-Dream, what Claude Code does at night https://studiomeyer.academy/recipes/4.7-auto-memory-and-auto-dream
+[12] OpenClaw v2026.4.5: Dream Diary, Video & Music Generation Tools https://openclawlaunch.com/news/openclaw-v2026-4-5-dream-diary-video-music-generation
+[13] SwarmClaw — Self-Hosted AI Agent Runtime & Multi-Agent Framework https://www.swarmclaw.ai/docs/dreaming
+[14] Claude Code Memory 2.0: The Paradigm Shift to Persistent Agent ... https://buttondown.com/verified/archive/claude-code-memory-20-the-paradigm-shift-to/
+[15] Agents in the City #7 : The week OpenClaw learned to dream https://www.linkedin.com/pulse/agents-city-7-week-openclaw-learned-dream-vincent-sider-xsj7e
+[16] [Podcast edition] Special: AI That Dreams Between Tasks to Stay Sharp https://www.youtube.com/watch?v=yVoJ8LWA_Jg
+[17] Anthropic tests 'auto dream' to clean up Claude Code's memory - Tessl https://tessl.io/blog/anthropic-tests-auto-dream-to-clean-up-claudes-memory/
+[18] OpenClaw 2026.4.5 版本最新引入「Dreaming」能力 ... https://x.com/shao__meng/status/2041097240664592522
+[19] Sleeping Machines: Why Our AI Agents Still Behave Like ... https://www.lesswrong.com/posts/TajwK45XBiNEumfim/sleeping-machines-why-our-ai-agents-still-behave-like
+[20] Claude Code Just Dropped Memory 2.0 https://www.youtube.com/watch?v=LrgfmZkl3nc
+[21] OpenClaw 4.9: Your AI Agent Now Learns and Dreams While You Sleep (REM Backfill) https://www.youtube.com/watch?v=EWf0mACjUJo
+[22] Your Brain Has a Night Shift: Dreaming as Extra GPU Compute https://razbakov.com/blog/2026-03-23-dream-compute-booster
+[23] Pupil size in sleep reveals how memories are sorted and ... https://news.cornell.edu/stories/2025/01/pupil-size-sleep-reveals-how-memories-are-sorted-and-preserved
+[24] Thomas Edison's key to success proved after 100 years https://www.express.co.uk/news/science/1534511/thomas-edison-was-right-napping-creativity-n1-sleep-hypnagogia
+[25] Sleep microstructure organizes memory replay https://pubmed.ncbi.nlm.nih.gov/39743590/
+[26] [PDF] Global workspace theory of consciousness: toward a cognitive ... https://www.cs.helsinki.fi/u/ahyvarin/teaching/niseminar4/Baars2004.pdf
+[27] Sleep onset is a creative sweet spot - PubMed https://pubmed.ncbi.nlm.nih.gov/34878849/
+[28] The Size of Your Pupils While You Sleep Could Reveal ... https://www.sciencealert.com/the-size-of-your-pupils-while-you-sleep-could-reveal-the-memories-youre-reliving
+[29] Global Workspace Theory http://cogweb.ucla.edu/CogSci/GWorkspace.html
+[30] 'Twilight Zone' Sleep Hack Really Can Spark Creative Thinking, Scientists Say https://www.sciencealert.com/twilight-zone-sleep-hack-really-can-spark-creative-thinking-scientists-say
+[31] Pupil Size Indicates Which Memories We Relive In Dreams https://www.ndtv.com/science/pupil-size-indicates-which-memories-we-relive-in-dreams-study-7388360
+[32] Varieties of Global Workspace Theory (GWT) - Bernard Baars https://bernardbaars.com/publications/fifty-years-of-consciousness-science-varieties-of-global-workspace-theory-gw-citations/
+[33] Sleeping can make you more creative, new study finds https://thehill.com/changing-america/well-being/mental-health/585828-sleeping-can-make-you-more-creative-new-study-finds/
+[34] pupils as windows to memory formation Memory consolidation during sleep… | Eitan Okun https://www.linkedin.com/posts/eitan-okun-316959a6_pupils-as-windows-to-memory-formation-memory-activity-7283928337108930560-Q-N-
