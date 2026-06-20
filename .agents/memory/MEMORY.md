@@ -1,1 +1,2 @@
 - [Olympus Terminal architecture](olympus-terminal.md) — React+Vite terminal OS; Nord palette; 9-surface pane layout; LangGraph boot stubs in olympus/; PostgreSQL via Drizzle.
+- [Custom Olympus skills](olympus-skills.md) — 4 custom skills in .agents/skills/: shadr (design system), brainstorm (Council of Nine), judgment (Quality+Assassin Judge), skill-discovery (frontier finder).
