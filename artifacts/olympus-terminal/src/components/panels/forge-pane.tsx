@@ -109,7 +109,7 @@ export function ForgePane() {
               <div className="flex items-center gap-2">
                 <span style={{ color: "#4C566A", fontSize: "9px", letterSpacing: "0.08em", width: "28px" }}>temp</span>
                 <TempBar value={god.temperature} color={god.color} />
-                <span style={{ color: god.color, fontSize: "9px", tabularNums: "true" as any }}>
+                <span style={{ color: god.color, fontSize: "9px", fontVariantNumeric: "tabular-nums" }}>
                   {god.temperature.toFixed(2)}
                 </span>
               </div>

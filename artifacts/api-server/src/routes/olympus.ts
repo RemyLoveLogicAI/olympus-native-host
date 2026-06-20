@@ -15,7 +15,12 @@ import {
   EmitEventBody,
   CreateDecreeBody,
   UpdateDecreeBody,
+  GodStatus,
   UpdateDecreeParams,
+  GetGodParams,
+  GetDecreeParams,
+  GetAuditLogQueryParams,
+  ResetGodEmphasisParams,
 } from "@workspace/api-zod";
 
 const router: IRouter = Router();
@@ -54,11 +59,25 @@ router.get("/olympus/boot-state", async (_req, res) => {
 // ── GET /olympus/gods ───────────────────────────────────────────────────────
 router.get("/olympus/gods", async (_req, res) => {
   const gods = await db.select().from(godsTable);
-  const data = ListGodsResponse.parse(gods.map(g => ({
+  const data = gods.map(g => ({
     ...g,
     lastDecision: g.lastDecision ?? null,
     lastDecisionTime: g.lastDecisionTime ?? null,
-  })));
+  }));
+  res.json(data);
+});
+
+// ── GET /olympus/gods/:id ───────────────────────────────────────────────────
+router.get("/olympus/gods/:id", async (req, res) => {
+  const { id } = GetGodParams.parse(req.params);
+  const [god] = await db.select().from(godsTable).where(eq(godsTable.id, id));
+  if (!god) { res.status(404).json({ error: "God not found" }); return; }
+
+  const data = {
+    ...god,
+    lastDecision: god.lastDecision ?? null,
+    lastDecisionTime: god.lastDecisionTime ?? null,
+  };
   res.json(data);
 });
 
@@ -78,6 +97,14 @@ router.get("/olympus/events", async (req, res) => {
       .orderBy(desc(eventsTable.timestamp))
       .limit(limit);
   }
+  const data = ListEventsResponse.parse(rows.map(r => ({ ...r, god: r.god ?? null })));
+  res.json(data);
+});
+
+// ── GET /olympus/events/audit ───────────────────────────────────────────────
+router.get("/olympus/events/audit", async (req, res) => {
+  const query = GetAuditLogQueryParams.parse(req.query);
+  const rows = await db.select().from(eventsTable).orderBy(desc(eventsTable.timestamp));
   const data = ListEventsResponse.parse(rows.map(r => ({ ...r, god: r.god ?? null })));
   res.json(data);
 });
@@ -149,6 +176,21 @@ router.post("/olympus/decrees", async (req, res) => {
   });
 });
 
+// ── GET /olympus/decrees/:id ───────────────────────────────────────────────
+router.get("/olympus/decrees/:id", async (req, res) => {
+  const { id } = GetDecreeParams.parse(req.params);
+  const [row] = await db.select().from(decreesTable).where(eq(decreesTable.id, id));
+  if (!row) { res.status(404).json({ error: "Decree not found" }); return; }
+
+  res.json({
+    ...row,
+    heraStamp: row.heraStamp ?? null,
+    dissent: row.dissent ?? null,
+    signedAt: row.signedAt ?? null,
+    revocationColor: row.revocationColor ?? null,
+  });
+});
+
 // ── PATCH /olympus/decrees/:id ──────────────────────────────────────────────
 router.patch("/olympus/decrees/:id", async (req, res) => {
   const { id } = UpdateDecreeParams.parse(req.params);
@@ -172,6 +214,58 @@ router.patch("/olympus/decrees/:id", async (req, res) => {
     signedAt: row.signedAt ?? null,
     revocationColor: row.revocationColor ?? null,
   });
+});
+
+// ── POST /olympus/boot-advance ──────────────────────────────────────────────
+router.post("/olympus/boot-advance", async (_req, res) => {
+  if (bootStageIndex < STAGE_ORDER.length - 1) {
+    bootStageIndex++;
+    if (STAGE_ORDER[bootStageIndex] === "READY") {
+      bootCompletedAt = new Date().toISOString();
+    }
+  }
+  const gods = await db.select().from(godsTable);
+  const onlineCount = gods.filter(g => g.status !== "blocked").length;
+  const stage = STAGE_ORDER[bootStageIndex];
+  const data = GetBootStateResponse.parse({
+    stage,
+    stageIndex: bootStageIndex,
+    progress: (bootStageIndex + 1) / STAGE_ORDER.length,
+    message: STAGE_MESSAGES[stage],
+    completedAt: bootCompletedAt,
+    godsOnline: onlineCount,
+    workersActive: 23,
+  });
+  res.json(data);
+});
+
+// ── DELETE /olympus/gods/:id/reset-emphasis ─────────────────────────────────
+router.delete("/olympus/gods/:id/reset-emphasis", async (req, res) => {
+  const { id } = ResetGodEmphasisParams.parse(req.params);
+  const DEFAULT_EMPHASIS: Record<string, { emphasis: number; temperature: number }> = {
+    zeus: { emphasis: 80, temperature: 0.3 },
+    athena: { emphasis: 70, temperature: 0.6 },
+    hermes: { emphasis: 60, temperature: 0.4 },
+    apollo: { emphasis: 65, temperature: 0.3 },
+    hera: { emphasis: 90, temperature: 0.2 },
+    hades: { emphasis: 75, temperature: 0.2 },
+    morpheus: { emphasis: 65, temperature: 1.2 },
+    hephaestus: { emphasis: 55, temperature: 0.8 },
+    ares: { emphasis: 50, temperature: 1.0 },
+  };
+
+  const defaults = DEFAULT_EMPHASIS[id] ?? { emphasis: 50, temperature: 0.5 };
+  await db.update(godsTable).set(defaults).where(eq(godsTable.id, id));
+
+  const [god] = await db.select().from(godsTable).where(eq(godsTable.id, id));
+  if (!god) { res.status(404).json({ error: "God not found" }); return; }
+
+  const data = {
+    ...god,
+    lastDecision: god.lastDecision ?? null,
+    lastDecisionTime: god.lastDecisionTime ?? null,
+  };
+  res.json(data);
 });
 
 // ── GET /olympus/morning-brief ──────────────────────────────────────────────

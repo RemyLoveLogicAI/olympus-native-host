@@ -240,3 +240,8 @@ state?: string;
 limit?: number;
 };
 
+export type GetAuditLogParams = {
+from?: string;
+to?: string;
+};
+

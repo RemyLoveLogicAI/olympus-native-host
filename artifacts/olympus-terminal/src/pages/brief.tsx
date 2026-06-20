@@ -51,9 +51,15 @@ export default function Brief() {
           {brief?.pendingItems && brief.pendingItems.length > 0 ? (
             <ul className="flex flex-col gap-3">
               {brief.pendingItems.map(item => (
-                <li key={item.id} className="flex gap-3 text-sm">
-                  <span className="text-nord13">[{item.type}]</span>
-                  <span>{item.description}</span>
+                <li key={item.id}>
+                  <button 
+                    onClick={() => setLocation(`/decrees/${item.id}`)}
+                    className="w-full flex gap-3 text-sm text-left hover:bg-nord2 p-1 transition-colors group"
+                  >
+                    <span className="text-nord13">[{item.type}]</span>
+                    <span className="flex-1 group-hover:text-nord6">{item.description}</span>
+                    <span className="text-nord3 group-hover:text-nord8">→ VIEW</span>
+                  </button>
                 </li>
               ))}
             </ul>

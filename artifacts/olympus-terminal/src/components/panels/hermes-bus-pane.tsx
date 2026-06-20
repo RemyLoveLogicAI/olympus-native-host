@@ -47,6 +47,7 @@ export function HermesBusPane() {
       return () => clearTimeout(t);
     }
     prevCountRef.current = current;
+    return;
   }, [events?.length]);
 
   const displayed = (events ?? []).slice().reverse().filter(evt =>

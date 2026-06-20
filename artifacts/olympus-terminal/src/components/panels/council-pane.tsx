@@ -113,8 +113,8 @@ export function CouncilPane() {
                 {/* Meta */}
                 <div className="flex items-center justify-between pt-1 border-t" style={{ borderColor: "#3B4252" }}>
                   <span style={{ color: "#4C566A", fontSize: "9px", letterSpacing: "0.06em" }}>
-                    {decree.createdAt
-                      ? formatDistanceToNow(new Date(decree.createdAt), { addSuffix: true })
+                    {decree.proposedAt
+                      ? formatDistanceToNow(new Date(decree.proposedAt), { addSuffix: true })
                       : ""}
                   </span>
                   {isActionable && (

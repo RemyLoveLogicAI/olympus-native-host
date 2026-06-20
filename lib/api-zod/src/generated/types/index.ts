@@ -17,6 +17,7 @@ export * from './decreeRevocationColor';
 export * from './decreeState';
 export * from './decreeUpdate';
 export * from './dreamEntry';
+export * from './getAuditLogParams';
 export * from './godStatus';
 export * from './godStatusStatus';
 export * from './healthStatus';

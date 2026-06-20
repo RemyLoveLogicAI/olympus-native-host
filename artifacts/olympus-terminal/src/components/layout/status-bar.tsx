@@ -2,6 +2,7 @@ import { useGetOlympusSummary, getGetOlympusSummaryQueryKey } from "@workspace/a
 import { useSettings } from "@/contexts/settings-context";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
 
 function LiveClock() {
   const [time, setTime] = useState(() => new Date());
@@ -45,6 +46,7 @@ const CYCLE_COLORS: Record<string, string> = {
 
 export function StatusBar({ onOpenSettings }: StatusBarProps) {
   const { settings } = useSettings();
+  const [_, setLocation] = useLocation();
   const { data: summary } = useGetOlympusSummary({
     query: {
       queryKey: getGetOlympusSummaryQueryKey(),
@@ -70,7 +72,12 @@ export function StatusBar({ onOpenSettings }: StatusBarProps) {
     >
       {/* Left — identity */}
       <div className="flex items-center gap-3 text-[#4C566A]">
-        <span className="text-[#88C0D0] font-bold tracking-widest">OLYMPUS</span>
+        <button 
+          onClick={() => setLocation("/")}
+          className="text-[#88C0D0] font-bold tracking-widest hover:text-[#D8DEE9] transition-colors"
+        >
+          OLYMPUS
+        </button>
         <span className="text-[#3B4252]">|</span>
         <span className="text-[#D8DEE9]">v0.1</span>
         <span className="text-[#3B4252]">|</span>
@@ -81,14 +88,17 @@ export function StatusBar({ onOpenSettings }: StatusBarProps) {
 
       {/* Center — system status */}
       <div className="flex-1 flex items-center justify-center gap-4 text-[#4C566A]">
-        <div className="flex items-center gap-1.5">
+        <button 
+          onClick={() => setLocation("/gods")}
+          className="flex items-center gap-1.5 hover:bg-[#3B4252] px-2 py-0.5 transition-colors"
+        >
           <StatusDot active={godsOnline === godsTotal} color="#A3BE8C" />
           <span>
             gods: <span className={godsOnline === godsTotal ? "text-[#A3BE8C]" : "text-[#EBCB8B]"}>
               {godsOnline}/{godsTotal}
             </span>
           </span>
-        </div>
+        </button>
 
         <span className="text-[#3B4252]">·</span>
 

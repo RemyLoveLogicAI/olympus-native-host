@@ -25,6 +25,7 @@ import type {
   DecreeInput,
   DecreeUpdate,
   DreamEntry,
+  GetAuditLogParams,
   GodStatus,
   HealthStatus,
   ListDecreesParams,
@@ -590,6 +591,160 @@ export const useCreateDecree = <TError = ErrorType<unknown>,
       return useMutation(getCreateDecreeMutationOptions(options));
     }
 
+export const getGetGodUrl = (id: string,) => {
+
+
+
+
+  return `/api/olympus/gods/${id}`
+}
+
+/**
+ * @summary Get single god status
+ */
+export const getGod = async (id: string, options?: RequestInit): Promise<GodStatus> => {
+
+  return customFetch<GodStatus>(getGetGodUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGodQueryKey = (id: string,) => {
+    return [
+    `/api/olympus/gods/${id}`
+    ] as const;
+    }
+
+
+export const getGetGodQueryOptions = <TData = Awaited<ReturnType<typeof getGod>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGod>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGodQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGod>>> = ({ signal }) => getGod(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGod>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetGodQueryResult = NonNullable<Awaited<ReturnType<typeof getGod>>>
+export type GetGodQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get single god status
+ */
+
+export function useGetGod<TData = Awaited<ReturnType<typeof getGod>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGod>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetGodQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetDecreeUrl = (id: string,) => {
+
+
+
+
+  return `/api/olympus/decrees/${id}`
+}
+
+/**
+ * @summary Get single decree
+ */
+export const getDecree = async (id: string, options?: RequestInit): Promise<Decree> => {
+
+  return customFetch<Decree>(getGetDecreeUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetDecreeQueryKey = (id: string,) => {
+    return [
+    `/api/olympus/decrees/${id}`
+    ] as const;
+    }
+
+
+export const getGetDecreeQueryOptions = <TData = Awaited<ReturnType<typeof getDecree>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDecree>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDecreeQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDecree>>> = ({ signal }) => getDecree(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDecree>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetDecreeQueryResult = NonNullable<Awaited<ReturnType<typeof getDecree>>>
+export type GetDecreeQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get single decree
+ */
+
+export function useGetDecree<TData = Awaited<ReturnType<typeof getDecree>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getDecree>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetDecreeQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
 export const getUpdateDecreeUrl = (id: string,) => {
 
 
@@ -660,6 +815,230 @@ export const useUpdateDecree = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getUpdateDecreeMutationOptions(options));
+    }
+
+export const getAdvanceBootUrl = () => {
+
+
+
+
+  return `/api/olympus/boot-advance`
+}
+
+/**
+ * @summary Advance boot stage
+ */
+export const advanceBoot = async ( options?: RequestInit): Promise<BootState> => {
+
+  return customFetch<BootState>(getAdvanceBootUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getAdvanceBootMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof advanceBoot>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof advanceBoot>>, TError,void, TContext> => {
+
+const mutationKey = ['advanceBoot'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof advanceBoot>>, void> = () => {
+
+
+          return  advanceBoot(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AdvanceBootMutationResult = NonNullable<Awaited<ReturnType<typeof advanceBoot>>>
+
+    export type AdvanceBootMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Advance boot stage
+ */
+export const useAdvanceBoot = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof advanceBoot>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof advanceBoot>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getAdvanceBootMutationOptions(options));
+    }
+
+export const getGetAuditLogUrl = (params?: GetAuditLogParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/olympus/events/audit?${stringifiedParams}` : `/api/olympus/events/audit`
+}
+
+/**
+ * @summary Get full audit log for Hades surface
+ */
+export const getAuditLog = async (params?: GetAuditLogParams, options?: RequestInit): Promise<OlympusEvent[]> => {
+
+  return customFetch<OlympusEvent[]>(getGetAuditLogUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAuditLogQueryKey = (params?: GetAuditLogParams,) => {
+    return [
+    `/api/olympus/events/audit`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetAuditLogQueryOptions = <TData = Awaited<ReturnType<typeof getAuditLog>>, TError = ErrorType<unknown>>(params?: GetAuditLogParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAuditLog>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAuditLogQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAuditLog>>> = ({ signal }) => getAuditLog(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAuditLog>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetAuditLogQueryResult = NonNullable<Awaited<ReturnType<typeof getAuditLog>>>
+export type GetAuditLogQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get full audit log for Hades surface
+ */
+
+export function useGetAuditLog<TData = Awaited<ReturnType<typeof getAuditLog>>, TError = ErrorType<unknown>>(
+ params?: GetAuditLogParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAuditLog>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetAuditLogQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getResetGodEmphasisUrl = (id: string,) => {
+
+
+
+
+  return `/api/olympus/gods/${id}/reset-emphasis`
+}
+
+/**
+ * @summary Reset god emphasis
+ */
+export const resetGodEmphasis = async (id: string, options?: RequestInit): Promise<GodStatus> => {
+
+  return customFetch<GodStatus>(getResetGodEmphasisUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getResetGodEmphasisMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetGodEmphasis>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof resetGodEmphasis>>, TError,{id: string}, TContext> => {
+
+const mutationKey = ['resetGodEmphasis'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetGodEmphasis>>, {id: string}> = (props) => {
+          const {id} = props ?? {};
+
+          return  resetGodEmphasis(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResetGodEmphasisMutationResult = NonNullable<Awaited<ReturnType<typeof resetGodEmphasis>>>
+
+    export type ResetGodEmphasisMutationError = ErrorType<void>
+
+    /**
+ * @summary Reset god emphasis
+ */
+export const useResetGodEmphasis = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetGodEmphasis>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof resetGodEmphasis>>,
+        TError,
+        {id: string},
+        TContext
+      > => {
+      return useMutation(getResetGodEmphasisMutationOptions(options));
     }
 
 export const getGetMorningBriefUrl = () => {

@@ -4,6 +4,7 @@ import { TerminalLayout } from "@/components/layout/terminal-layout";
 import { GodSelector } from "@/components/modals/god-selector";
 import { DecreeComposer } from "@/components/modals/decree-composer";
 import { SettingsPanel } from "@/components/settings/settings-panel";
+import { CommandPalette } from "@/components/command-palette/command-palette";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard";
 import { useState } from "react";
 import { useLocation } from "wouter";
@@ -16,6 +17,8 @@ export default function Dashboard() {
   const [godSelectorOpen, setGodSelectorOpen] = useState(false);
   const [decreeComposerOpen, setDecreeComposerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [showTerminal, setShowTerminal] = useState(false);
   const { settings } = useSettings();
 
   const { data: bootState } = useGetBootState({
@@ -31,16 +34,25 @@ export default function Dashboard() {
   }
 
   useKeyboardShortcuts({
+    "ctrl+k": () => setCommandPaletteOpen(prev => !prev),
+    "ctrl+p": () => {
+      if (commandPaletteOpen) {
+        setCommandPaletteOpen(prev => !prev);
+      } else {
+        setPromptFocused(true);
+      }
+    },
     "ctrl+b": () => setLocation("/brief"),
-    "ctrl+p": () => setPromptFocused(true),
     "ctrl+g": () => setGodSelectorOpen(true),
     "ctrl+d": () => setDecreeComposerOpen(true),
+    "ctrl+t": () => setShowTerminal(prev => !prev),
     "ctrl+,": () => setSettingsOpen(prev => !prev),
     "escape": () => {
       setPromptFocused(false);
       setGodSelectorOpen(false);
       setDecreeComposerOpen(false);
       setSettingsOpen(false);
+      setCommandPaletteOpen(false);
     }
   });
 
@@ -50,13 +62,21 @@ export default function Dashboard() {
       data-density={settings.density}
     >
       <StatusBar onOpenSettings={() => setSettingsOpen(true)} />
-      <TerminalLayout />
+      <TerminalLayout showTerminal={showTerminal} />
       <PrayerInput focused={promptFocused} />
+
+      <CommandPalette 
+        isOpen={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        onComposeDecree={() => setDecreeComposerOpen(true)}
+        onFocusPrayer={() => setPromptFocused(true)}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
 
       <GodSelector
         isOpen={godSelectorOpen}
         onClose={() => setGodSelectorOpen(false)}
-        onSelect={(godId) => { console.log("Selected god:", godId); }}
+        onSelect={(godId) => setLocation(`/gods/${godId}`)}
       />
 
       <DecreeComposer

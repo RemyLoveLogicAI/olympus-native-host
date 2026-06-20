@@ -124,6 +124,52 @@ export const CreateDecreeBody = zod.object({
 
 
 /**
+ * @summary Get single god status
+ */
+export const GetGodParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetGodResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "domain": zod.string(),
+  "surface": zod.string(),
+  "status": zod.enum(['active', 'deliberating', 'idle', 'blocked']),
+  "emphasis": zod.number(),
+  "temperature": zod.number(),
+  "activeDecrees": zod.number(),
+  "pendingProposals": zod.number(),
+  "lastDecision": zod.string().nullish(),
+  "lastDecisionTime": zod.string().nullish(),
+  "hasDissent": zod.boolean(),
+  "color": zod.string()
+})
+
+
+/**
+ * @summary Get single decree
+ */
+export const GetDecreeParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetDecreeResponse = zod.object({
+  "id": zod.string(),
+  "god": zod.string(),
+  "domain": zod.string(),
+  "content": zod.string(),
+  "state": zod.enum(['PROPOSED', 'DOMAIN_REVIEW', 'HERA_GATE', 'SIGNED', 'AUDITED', 'NOTIFIED', 'DEFERRED', 'VETOED', 'REJECTED', 'TOMBSTONED']),
+  "heraStamp": zod.union([zod.literal('APPROVED'),zod.literal('CONDITIONAL'),zod.literal('VETOED'),zod.literal(null)]).nullish(),
+  "dissent": zod.string().nullish(),
+  "consentScope": zod.enum(['session', 'cycle', 'persistent', 'eternal']),
+  "proposedAt": zod.string(),
+  "signedAt": zod.string().nullish(),
+  "revocationColor": zod.union([zod.literal('RED'),zod.literal('YELLOW'),zod.literal('GREEN'),zod.literal(null)]).nullish()
+})
+
+
+/**
  * @summary Update decree state (approve, veto, revoke)
  */
 export const UpdateDecreeParams = zod.object({
@@ -149,6 +195,65 @@ export const UpdateDecreeResponse = zod.object({
   "proposedAt": zod.string(),
   "signedAt": zod.string().nullish(),
   "revocationColor": zod.union([zod.literal('RED'),zod.literal('YELLOW'),zod.literal('GREEN'),zod.literal(null)]).nullish()
+})
+
+
+/**
+ * @summary Advance boot stage
+ */
+export const AdvanceBootResponse = zod.object({
+  "stage": zod.enum(['WAKE', 'SUMMON', 'ORIENT', 'RECALL', 'BRIEF', 'READY']),
+  "stageIndex": zod.number(),
+  "progress": zod.number(),
+  "message": zod.string(),
+  "completedAt": zod.string().nullish(),
+  "godsOnline": zod.number(),
+  "workersActive": zod.number()
+})
+
+
+/**
+ * @summary Get full audit log for Hades surface
+ */
+export const GetAuditLogQueryParams = zod.object({
+  "from": zod.date().optional(),
+  "to": zod.date().optional()
+})
+
+export const GetAuditLogResponseItem = zod.object({
+  "id": zod.string(),
+  "type": zod.string(),
+  "surface": zod.string(),
+  "content": zod.string(),
+  "god": zod.string().nullish(),
+  "color": zod.string(),
+  "timestamp": zod.string(),
+  "isAnomaly": zod.boolean()
+})
+export const GetAuditLogResponse = zod.array(GetAuditLogResponseItem)
+
+
+/**
+ * @summary Reset god emphasis
+ */
+export const ResetGodEmphasisParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const ResetGodEmphasisResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "domain": zod.string(),
+  "surface": zod.string(),
+  "status": zod.enum(['active', 'deliberating', 'idle', 'blocked']),
+  "emphasis": zod.number(),
+  "temperature": zod.number(),
+  "activeDecrees": zod.number(),
+  "pendingProposals": zod.number(),
+  "lastDecision": zod.string().nullish(),
+  "lastDecisionTime": zod.string().nullish(),
+  "hasDissent": zod.boolean(),
+  "color": zod.string()
 })
 
 

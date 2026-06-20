@@ -3,8 +3,21 @@ import { CouncilPane } from "@/components/panels/council-pane";
 import { ForgePane } from "@/components/panels/forge-pane";
 import { HermesBusPane } from "@/components/panels/hermes-bus-pane";
 import { OracleFeedPane } from "@/components/panels/oracle-feed-pane";
+import { TerminalPane } from "@/components/panels/terminal-pane";
 
-export function TerminalLayout() {
+interface TerminalLayoutProps {
+  showTerminal: boolean;
+}
+
+export function TerminalLayout({ showTerminal }: TerminalLayoutProps) {
+  if (showTerminal) {
+    return (
+      <div className="flex-1 w-full overflow-hidden border-t border-nord3">
+        <TerminalPane />
+      </div>
+    );
+  }
+
   return (
     <div className="flex-1 w-full overflow-hidden">
       <ResizablePanelGroup direction="horizontal">
