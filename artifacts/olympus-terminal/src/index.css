@@ -21,7 +21,7 @@
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--background);
-  
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--foreground);
 
@@ -68,11 +68,11 @@
   --nord10: #5E81AC;
 
   /* Nord Aurora */
-  --nord11: #BF616A; /* Red / Ares */
-  --nord12: #D08770; /* Orange / Hephaestus / Hera */
-  --nord13: #EBCB8B; /* Yellow / Zeus / Apollo */
-  --nord14: #A3BE8C; /* Green / Athena */
-  --nord15: #B48EAD; /* Purple / Morpheus */
+  --nord11: #BF616A;
+  --nord12: #D08770;
+  --nord13: #EBCB8B;
+  --nord14: #A3BE8C;
+  --nord15: #B48EAD;
 
   --background: var(--nord0);
   --foreground: var(--nord4);
@@ -104,7 +104,20 @@
   --god-hades: var(--nord3);
   --god-ares: var(--nord11);
 
-  --radius: 0; /* Monospace interfaces usually have sharp corners */
+  --radius: 0;
+  --font-size-base: 13px;
+
+  /* Glow intensities */
+  --glow-zeus: 0 0 14px rgba(235, 203, 139, 0.25), 0 0 4px rgba(235, 203, 139, 0.4);
+  --glow-hera: 0 0 14px rgba(208, 135, 112, 0.25), 0 0 4px rgba(208, 135, 112, 0.4);
+  --glow-athena: 0 0 14px rgba(163, 190, 140, 0.25), 0 0 4px rgba(163, 190, 140, 0.4);
+  --glow-hephaestus: 0 0 14px rgba(208, 135, 112, 0.25), 0 0 4px rgba(208, 135, 112, 0.4);
+  --glow-hermes: 0 0 14px rgba(136, 192, 208, 0.25), 0 0 4px rgba(136, 192, 208, 0.4);
+  --glow-apollo: 0 0 14px rgba(235, 203, 139, 0.25), 0 0 4px rgba(235, 203, 139, 0.4);
+  --glow-morpheus: 0 0 14px rgba(180, 142, 173, 0.25), 0 0 4px rgba(180, 142, 173, 0.4);
+  --glow-hades: 0 0 14px rgba(76, 86, 106, 0.4), 0 0 4px rgba(76, 86, 106, 0.6);
+  --glow-ares: 0 0 14px rgba(191, 97, 106, 0.25), 0 0 4px rgba(191, 97, 106, 0.4);
+  --glow-frost: 0 0 14px rgba(136, 192, 208, 0.2), 0 0 4px rgba(136, 192, 208, 0.35);
 }
 
 @layer base {
@@ -114,20 +127,156 @@
 
   body {
     @apply font-mono antialiased bg-background text-foreground tracking-tight;
+    font-size: var(--font-size-base);
   }
 }
 
-/* Scrollbar styling for terminal feel */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* ── Scrollbar ─────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--nord3); }
+::-webkit-scrollbar-thumb:hover { background: var(--nord2); border-radius: 0; }
+
+/* ── Scanlines overlay ─────────────────── */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
 }
-::-webkit-scrollbar-track {
-  background: var(--nord0);
+
+/* ── Grid dot background ───────────────── */
+.grid-bg {
+  background-image: radial-gradient(circle, rgba(76, 86, 106, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--nord3);
+
+/* ── Glow utilities ────────────────────── */
+.glow-zeus       { box-shadow: var(--glow-zeus); }
+.glow-hera       { box-shadow: var(--glow-hera); }
+.glow-athena     { box-shadow: var(--glow-athena); }
+.glow-hephaestus { box-shadow: var(--glow-hephaestus); }
+.glow-hermes     { box-shadow: var(--glow-hermes); }
+.glow-apollo     { box-shadow: var(--glow-apollo); }
+.glow-morpheus   { box-shadow: var(--glow-morpheus); }
+.glow-hades      { box-shadow: var(--glow-hades); }
+.glow-ares       { box-shadow: var(--glow-ares); }
+.glow-frost      { box-shadow: var(--glow-frost); }
+
+/* ── Panel header border glow ──────────── */
+.panel-header-zeus       { border-bottom: 2px solid var(--nord13); box-shadow: 0 2px 8px rgba(235,203,139,0.15); }
+.panel-header-hermes     { border-bottom: 2px solid var(--nord8);  box-shadow: 0 2px 8px rgba(136,192,208,0.15); }
+.panel-header-hephaestus { border-bottom: 2px solid var(--nord12); box-shadow: 0 2px 8px rgba(208,135,112,0.15); }
+.panel-header-apollo     { border-bottom: 2px solid var(--nord13); box-shadow: 0 2px 8px rgba(235,203,139,0.15); }
+.panel-header-athena     { border-bottom: 2px solid var(--nord14); box-shadow: 0 2px 8px rgba(163,190,140,0.15); }
+.panel-header-morpheus   { border-bottom: 2px solid var(--nord15); box-shadow: 0 2px 8px rgba(180,142,173,0.15); }
+
+/* ── HERA_GATE animated border ─────────── */
+@keyframes heraGate {
+  0%, 100% { border-color: var(--nord15); box-shadow: 0 0 6px rgba(180,142,173,0.3); }
+  50%       { border-color: var(--nord12); box-shadow: 0 0 12px rgba(208,135,112,0.4); }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--nord2);
+.hera-gate-pulse {
+  animation: heraGate 2s ease-in-out infinite;
+}
+
+/* ── Status dot pulse ──────────────────── */
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+.status-dot-pulse { animation: statusPulse 1.8s ease-in-out infinite; }
+
+/* ── Hermes stream scan ────────────────── */
+@keyframes hermesScan {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 -40px; }
+}
+
+/* ── God activity bar fill ─────────────── */
+@keyframes barFill {
+  from { width: 0%; }
+}
+
+/* ── Boot flash ────────────────────────── */
+@keyframes bootFlash {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── Typewriter caret ──────────────────── */
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.caret-blink { animation: caretBlink 1s step-end infinite; }
+
+/* ── Aurora shimmer (boot bg) ──────────── */
+@keyframes auroraDrift {
+  0%   { transform: translateX(-10%) translateY(0%) rotate(0deg); opacity: 0.06; }
+  50%  { transform: translateX(5%)  translateY(-5%) rotate(2deg); opacity: 0.12; }
+  100% { transform: translateX(-10%) translateY(0%) rotate(0deg); opacity: 0.06; }
+}
+.aurora-drift { animation: auroraDrift 12s ease-in-out infinite; }
+
+/* ── Decree state badge ────────────────── */
+.decree-badge {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 1px 5px;
+  text-transform: uppercase;
+}
+
+/* ── Glass panel ───────────────────────── */
+.glass-panel {
+  background: rgba(59, 66, 82, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(76, 86, 106, 0.6);
+}
+
+/* ── Settings panel slide ──────────────── */
+.settings-overlay {
+  background: rgba(46, 52, 64, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Slider overrides ──────────────────── */
+[data-slot="slider-thumb"] {
+  border-radius: 0 !important;
+  width: 10px !important;
+  height: 14px !important;
+}
+
+/* ── Focus ring override ───────────────── */
+*:focus-visible {
+  outline: 1px solid var(--nord8) !important;
+  outline-offset: 1px;
+}
+
+/* ── Density variants ──────────────────── */
+[data-density="compact"] {
+  --row-pad: 0.25rem;
+  --card-pad: 0.5rem;
+  --gap: 0.35rem;
+}
+[data-density="comfortable"] {
+  --row-pad: 0.45rem;
+  --card-pad: 0.75rem;
+  --gap: 0.5rem;
+}
+[data-density="spacious"] {
+  --row-pad: 0.65rem;
+  --card-pad: 1rem;
+  --gap: 0.75rem;
 }
