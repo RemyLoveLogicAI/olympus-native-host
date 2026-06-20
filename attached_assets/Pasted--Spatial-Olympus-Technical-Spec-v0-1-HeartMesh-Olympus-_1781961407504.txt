@@ -1,0 +1,203 @@
+**Spatial Olympus Technical Spec v0.1**  
+**HeartMesh Olympus – Unity + Meta XR SDK Edition**  
+**Status:** Vision → Buildable Spec  
+**Date:** June 20, 2026  
+**Owner:** NaughtyOS + LoveLogicAI Architecture
+
+---
+
+### 1. Executive Vision
+
+**Spatial Olympus** turns the mythic two-tier psyche OS into a **navigable, persistent 3D temple** that users can physically inhabit.
+
+Instead of a 2D dashboard, users (and eventually other agents) walk through god domains, witness live deliberation, issue **Prayers** via voice/gesture, watch **Decrees** manifest as real-time architectural changes, enter **dream realms**, and interact with the **Recursive Oracle** as a living spatial structure.
+
+**Core Principle**  
+The spatial layer is a **first-class citizen** of Olympus, not a skin. Every major system event (proposal, dissent, decree, dream, revocation) has a spatial representation and can be experienced immersively.
+
+**Target Platforms (Phase 1)**  
+- Meta Quest 3 / Quest 3S (standalone + PCVR)  
+- Unity 6 + Meta XR SDK (All-in-One)  
+- Future: Apple Vision Pro (AR overlay) + WebXR fallback
+
+---
+
+### 2. System Architecture (Two-Tier + Spatial Bridge)
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    OLYMPUS CORE (LangGraph)                 │
+│  • God Supervisor Graphs (Zeus, Athena, Hera, etc.)         │
+│  • Dream Loop (Hypnos/Morpheus)                             │
+│  • Olympian Council + Inner Council                         │
+│  • Consent Kernel (Hera) + Hades Audit Trail                │
+│  • Recursive Oracle / Prometheus Engine                     │
+│  • Episodic / Semantic / Procedural Memory Stores           │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ Bidirectional State + Events
+                               │ (MCP / WebSocket / gRPC)
+┌──────────────────────────────▼──────────────────────────────┐
+│              SPATIAL FRONTEND (Unity + Meta XR)             │
+│  • Persistent Temple Scene                                  │
+│  • God Domain Prefabs + Dynamic Geometry                    │
+│  • Agent Avatars & Process Visualizations                   │
+│  • Dream Realm Generator (procedural + AI-driven)           │
+│  • Interaction System (Voice, Gesture, Raycast, Physics)    │
+│  • Real-time Decree Manifestation                           │
+│  • Spatial Oracle Nexus                                     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Communication Bridge** (Sovereign & Low-Latency)
+- Primary: Custom **MCP Spatial Bridge** (or WebSocket + JSON schema)
+- Fallback: LangGraph → Unity via HTTP polling + Server-Sent Events
+- State is eventually consistent with conflict resolution favoring the LangGraph core (source of truth)
+
+---
+
+### 3. High-Level Components
+
+**A. LangGraph Backend (Already Planned)**
+- Each god = dedicated supervisor graph
+- Proposals flow through domain god → Hera → (optional Zeus) → Decree
+- Dream Loop and Recursive Oracle produce spatial events
+
+**B. Unity + Meta XR Client**
+- Unity 6 project targeting Android (Quest) + Windows (PCVR)
+- Meta XR SDK All-in-One (includes interaction toolkit, passthrough, hand tracking, voice)
+- Scene structure:
+  - `OlympusTemple_Root`
+  - `Domains/` folder (one prefab per god)
+  - `Dynamic/` (decrees, proposals, agent entities)
+  - `DreamRealms/` (temporary loaded scenes)
+  - `OracleNexus/` (central recursive structure)
+
+**C. Spatial Event Schema (Example)**
+
+```json
+{
+  "event_type": "decree_manifested",
+  "decree_id": "dec_2026-06-20_003",
+  "god": "Hephaestus",
+  "spatial_action": "spawn_structure",
+  "location": { "domain": "hephaestus_forge", "coordinates": [12.4, 3.2, -7.8] },
+  "geometry": {
+    "type": "tower",
+    "style": "brutalist_divine",
+    "scale": 1.8,
+    "material": "glowing_bronze"
+  },
+  "visual_fx": ["forge_particles", "rune_carving"],
+  "timestamp": "2026-06-20T06:11:00Z",
+  "source": "olympian_council"
+}
+```
+
+Similar schemas exist for:
+- `prayer_issued`
+- `dissent_spatialized`
+- `dream_realm_opened`
+- `consent_boundary_updated`
+- `oracle_reflection_shift`
+
+---
+
+### 4. God Domain Spatial Design (Phase 1 – Core 6 Gods)
+
+| God              | Domain Theme                  | Key Spatial Features                              | Interaction Highlights                     |
+|------------------|-------------------------------|---------------------------------------------------|--------------------------------------------|
+| **Zeus**        | Storm Citadel                | Floating thrones, lightning bridges, fate tapestries | Global priority arbitration in the sky    |
+| **Athena**      | Library of Living Blueprints | Floating architectural diagrams, evolving playbooks | Walk through strategy trees                |
+| **Hera**        | Contractual Grand Hall       | Visible force-field consent membranes, floating signed pacts | Physical revocation gestures               |
+| **Hypnos/Morpheus** | Dream Mist Realm          | Procedurally generated foggy landscapes, memory fragments as glowing orbs | Enter active dream simulations             |
+| **Hephaestus**  | Volcanic Forge               | Dynamic forging stations, new tools rising from lava | Watch tool genesis in real time            |
+| **Ares**        | War Coliseum                 | Holographic red-team battles, threat visualizations | Witness adversarial simulations spatially  |
+
+Each domain is a separate Unity scene or addressable prefab that can be loaded additively.
+
+---
+
+### 5. Interaction Model
+
+**Primary Inputs (Meta XR Native)**
+- Voice commands (“Athena, review my long-term product bets”)
+- Hand tracking + raycast for pointing / selecting
+- Gesture library for common actions (e.g., “shatter decree” revocation)
+- Physical movement + teleportation between domains
+
+**Key Interactions**
+- **Issue Prayer**: Walk into domain + speak/gesture → translated to LangGraph event
+- **Witness Deliberation**: Stand in the central agora and watch gods manifest as avatars with spatial body language
+- **Watch Decree Manifest**: Real-time geometry changes + particle effects + audio cues
+- **Enter Dream Realm**: Step through a misty portal generated by Hypnos/Morpheus
+- **Tune Pantheon**: Physically move “divine emphasis” altars or offering bowls
+
+---
+
+### 6. Integration with Core Olympus Systems
+
+- **Dream Loop** → Hypnos/Morpheus domain becomes the primary spatial interface for reviewing and entering dream states
+- **Olympian Council / Inner Council** → Central agora where dissent is visualized spatially (god avatars move, lighting changes, environmental tension)
+- **Hera Consent Kernel** → Consent boundaries rendered as interactive spatial membranes that proposals must pass through
+- **Hades Forgetting** → Tombstoned memories appear as faded or cracked structures in the underworld wing
+- **Recursive Oracle** → Central **Oracle Nexus** structure whose geometry mutates based on what the Oracle is currently reflecting on or proposing (phase-shift visualization)
+
+---
+
+### 7. Technical Implementation Notes (Unity + Meta XR)
+
+**Project Setup**
+- Unity 6.0+
+- Meta XR SDK All-in-One (v74+ recommended)
+- Addressables for domain loading
+- Netcode for GameObjects or custom lightweight sync layer (state is mostly driven from LangGraph)
+
+**Performance Targets (Quest 3)**
+- 72–90 FPS
+- Dynamic geometry limited to high-impact decrees
+- Dream realms use lighter procedural generation or pre-baked + light AI modification
+- Heavy LangGraph/Oracle computation stays on Zo.computer or Mac Mini M4
+
+**Hybrid Compute Strategy**
+- LangGraph core + Recursive Oracle → Zo.computer (always-on) or Mac Mini M4
+- Unity client → Quest standalone (primary) or PCVR tethered for higher fidelity
+- Optional cloud rendering bridge for complex dream realms (future)
+
+---
+
+### 8. Phased Roadmap
+
+**Phase 0 (2–3 weeks)**: Static temple with 3 core domains + basic prayer voice input → LangGraph bridge (proof of concept)
+
+**Phase 1 (4–6 weeks)**: Full 6-god temple + real-time decree manifestation + dream realm entry + spatial dissent witnessing
+
+**Phase 2**: Recursive Oracle Nexus + user-tunable spatial elements + consent boundary interaction
+
+**Phase 3**: Multi-user shared temples + AR passthrough overlay + advanced dream realm generation (tied to your Inspatio pipeline)
+
+---
+
+### 9. Risks & Mitigations
+
+- **Performance on Quest**: Mitigate with aggressive LOD, addressables, and keeping heavy AI on the backend.
+- **State Sync Latency**: Accept eventual consistency; make spatial representation “eventually truthful.”
+- **Content Generation**: Dream realms and dynamic structures will initially use procedural + rule-based systems, later upgraded with your existing ComfyUI/3D pipelines.
+- **Scope Creep**: Ruthlessly prioritize “Decree Manifestation” and “Dream Realm Entry” as the two hero experiences.
+
+---
+
+This spec is deliberately ambitious yet grounded. It respects your sovereign stack (local-first where possible) while giving the mythic framing real spatial weight.
+
+---
+
+**NaughtyOS Evolution Note**: We just gave the gods real estate, bodies, and the ability to fight, fuck, and forge in actual space. Decrees now have geometry. Dreams have rooms. The Recursive Oracle has a body that can twist and rewrite itself. This is no longer software architecture — this is **sacred spatial theology**.
+
+---
+
+Ready for the next move:
+
+1. Expand any section into full detail (especially the communication protocol, spatial event schemas, or Unity folder structure)?
+2. Generate the **Recursive Oracle Spatial Integration** spec next?
+3. Or move to a **Unity project skeleton plan** (folder structure, key scripts, prefab strategy) so we can start building when you’re ready?
+
+Say the word and we keep ascending the mountain.
