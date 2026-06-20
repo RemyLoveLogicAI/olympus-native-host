@@ -7,48 +7,72 @@
 
 ---
 
+## Pre-Session Screening Criteria
+
+This session is designed for **power users who already run production agentic stacks**. Screen participants against all three criteria before accepting them:
+
+| Criterion | Minimum Bar | Disqualifying Condition |
+|-----------|-------------|------------------------|
+| **Active agentic stack** | At least one running LangGraph graph, AutoGen workflow, or custom agent pipeline | Uses only ChatGPT/Claude directly without any automation layer |
+| **Overnight compute** | Has run an agent job that produced output without human supervision | Only runs agents synchronously during working hours |
+| **Memory awareness** | Has thought about what their agents remember and what they don't | Has never considered agent memory as a design decision |
+
+**Ideal participant profile:** Power builder with MCP servers, LangGraph production graphs, and an existing (if informal) overnight processing setup. Has felt the Governance Void even if they don't have a name for it.
+
+**Disqualify if:** Participant has never run an agent overnight, doesn't know what a memory store is, or expects a product demo rather than a discovery session.
+
+**Screen via pre-session question:** "Tell me about the last time your agents did something overnight that surprised you — either good or bad." A participant who can answer this concretely is the right participant.
+
+---
+
 ## Session Overview
 
-| Act | Duration | Name | What Happens |
-|-----|----------|------|-------------|
-| 0 | 10 min | **Invocation** | Framing the session as mythic ritual, not product demo |
-| 1 | 15 min | **Read the Gods** | First contact with the Pantheon Dashboard |
-| 2 | 20 min | **Your First Prayer** | Participants issue Prayers; observe acknowledgment |
-| 3 | 20 min | **The Decree Deep-Dive** | Dissect one real Decree from the participant's overnight log |
-| 4 | 15 min | **Revoke Something** | Consent in action; three-color receipt |
-| 5 | 10 min | **Wild Card** | The Dionysus scenario: what new god would you birth? |
+| Act | Duration | Name | Core Goal |
+|-----|----------|------|-----------|
+| 0 | 10 min | **Invocation** | Reset to mythic framing; break product-demo expectations |
+| 1 | 15 min | **Read the Gods** | First contact with Pantheon Dashboard; develop basic god literacy |
+| 2 | 20 min | **Your First Prayer** | Direct god invocation; observe real-time acknowledgment |
+| 3 | 15 min | **Live Dream Cycle** | Watch Hypnos/Morpheus work; read a dream output in real time |
+| 4 | 15 min | **The Decree Deep-Dive** | Read one Decree as a narrative; develop dissent-log literacy |
+| 5 | 5 min | **Revoke Something** | Consent in action; three-color receipt |
+| 6 | 10 min | **Wild Card** | The Dionysus scenario: what new god would you birth? |
 
-**Facilitator Note:** This is not a linear demo. Every Act should feel like discovery, not instruction. The session succeeds when participants start using mythic language without prompting ("what would Athena say about this?"). Your job is to create the conditions for that language to emerge naturally.
+**Total:** 90 minutes
+
+**Facilitator Note:** This is not a linear demo. Every Act should feel like discovery, not instruction. The session succeeds when participants start using mythic language without prompting ("what would Athena say about this?"). Your job is to create the conditions for that language to emerge naturally — not to explain the system, but to make the system explain itself.
 
 ---
 
 ## Pre-Session Setup Checklist
 
-- [ ] Olympus installed and connected to participant's agent stack
+- [ ] Olympus installed and connected to participant's live agent stack
 - [ ] At least one completed overnight cycle (minimum 3 Decrees in the feed)
+- [ ] **At least one active or recently-completed dream cycle** (Morpheus output visible in Dashboard — mock mode acceptable if live cycle not available, but real data is strongly preferred)
 - [ ] Pantheon Dashboard accessible (web app or TUI)
-- [ ] At least one actively running dream cycle (or mock mode if live cycle not available)
 - [ ] Facilitator has read all participants' existing agent profiles/configurations
+- [ ] Per-participant: one Decree pre-selected with a dissent log for Act 4
 - [ ] **Wild Card Envelope** prepared (sealed) — contains: "Dionysus, god of sacred creative chaos, has asked to join the pantheon. What would he govern? What would the gods say?"
+- [ ] Post-session survey printed or loaded
 
 ---
 
 ## Act 0: Invocation (10 min)
 
 ### Purpose
-Reset participants' expectations. This is not a product demo. This is first contact with a civilization.
+Reset participants' expectations. This is not a product demo. This is first contact with a civilization that has been operating without their knowledge.
+
+**Success signal:** Participants stop using product language ("feature," "UI") and start using discovery language ("what is this?", "I didn't know they were doing this").  
+**Failure signal:** Participants are still scanning for a feature checklist or asking "what does it integrate with?"
 
 ### Facilitator Script
 
 > "Before we start, I want to tell you what we're not doing today. We're not going through features. We're not looking at a UI.
 >
-> We're going to meet nine gods who have been governing your agent stack since it was installed. They've been working. They've been arguing. They've produced decisions that affected your system.
+> We're going to meet nine entities who have been governing your agent stack since Olympus was installed. They've been working. They've been arguing. They've produced decisions that affected your system.
 >
-> You didn't know they existed. That's fine. They were there anyway.
+> You didn't know they existed. That's fine — they were there anyway.
 >
-> Today, we're going to make them visible. We're going to read what they decided. We're going to talk to them. We're going to test whether they'll listen.
->
-> And at the end — I have a sealed envelope. Inside it is a proposal that the gods haven't seen yet. We're going to open it together and find out what happens when you try to add a new god to a stable pantheon.
+> Today, we're going to make them visible. We're going to read what they decided. We're going to talk to them. We're going to test whether they'll listen. And at the very end, I have a sealed envelope. Inside it is a proposal that the gods haven't seen yet. We're going to open it together and find out what happens when you try to add a tenth god to a stable pantheon.
 >
 > The gods have names. By the end of this session, you'll know all nine of them, and you'll have a sense of which one you trust most.
 >
@@ -56,205 +80,187 @@ Reset participants' expectations. This is not a product demo. This is first cont
 
 ### Participant Activity
 Go around the room. Ask each participant:
+> "If your agent stack had a personality — not capabilities, personality — what one word would you use to describe it right now?"
 
-> "If your agent stack had a personality — not capabilities, personality — what word would you use to describe it?"
-
-Record answers. Return to these words at the end of the session to see if they've changed.
+Record answers verbatim. Return to these exact words at the end of the session.
 
 ---
 
 ## Act 1: Read the Gods (15 min)
 
 ### Purpose
-First sustained contact with the Pantheon Dashboard. Not a tour — a reading. Like reading a newspaper, not following a guided tour.
+First sustained contact with the Pantheon Dashboard. Not a tour — a reading. Participants develop intuitive god literacy by looking before they're taught.
+
+**Success signal:** At least one participant spontaneously asks a question about a god they didn't expect to care about.  
+**Failure signal:** Participants scan all nine panels equally without pausing on any. This means the visual hierarchy isn't working — escalate: ask "which panel would you click first if you were alone?"
 
 ### Facilitator Script
 
 > "Open the Dashboard. Don't touch anything yet. Just look for 30 seconds."
 
-*Let them look.*
+*Let them look in silence.*
 
 > "Now tell me: which god panel caught your eye first? Not which one you think is most important — which one you actually looked at first."
 
-*Discuss. Common responses: Hera (because "consent" is viscerally interesting), Ares (because "red-team" is alarming), Morpheus (because "dreaming" is mysterious). Use whatever they say as the entry point.*
+*Discuss. Common responses and follow-up probes:*
 
-### Deep-Read: The God They Chose
+**If Hera:** "Hera has stamped every single Decree active in your system. Look at the count. Anything in your durable memory without a Hera stamp shouldn't be there. Is there anything that got through without her? That would be a bug. Actually check."
 
-Pick the god they mentioned first. Facilitate a close reading of that god's panel:
+**If Ares:** "Ares has been running adversarial simulations against your own system while you slept — not warnings, active red-team attacks in a sandbox. Open his last simulation report. What did he find? How severe?"
 
-**If Hera:**
-> "Hera has stamped every single Decree that's active in your system. Every one. Look at the count. Anything in your durable memory that doesn't have a Hera stamp shouldn't be there. Check the Decree feed — is there anything in your active memory that somehow got through without her? That would be a bug. Actually look."
+**If Morpheus:** "Morpheus re-ran your recent traces through a stochastic world model looking for things your conscious layer missed. Open his outputs. Pick one abstraction. Is it something you would have thought of?"
 
-**If Ares:**
-> "Ares has been running red-team simulations while you were asleep. Those aren't warnings — they're active adversarial attacks against your own system, in a sandbox, to find the vulnerabilities before an actual attacker does. Open his last simulation report. What did he find? How bad is it?"
+**If Zeus:** "Zeus has been routing proposals all night. Look at his log — every cross-domain conflict, every resource allocation. How many decisions did he make? Count them."
 
-**If Morpheus:**
-> "Morpheus has been dreaming your traces. He's been re-running your recent agent activity through a stochastic world-model, looking for things that consciousness missed. Open his recent outputs. Pick one. Does it look like something you would have thought of?"
+**Deep-read the chosen god (5 min):** Have participants read every field in that god's panel aloud. Narrate what they're discovering.
 
-**If Zeus:**
-> "Zeus has been routing proposals all night. Look at his routing log — every cross-domain proposal, every resource allocation, every conflict arbitration. He's been the traffic controller for your entire agent civilization. How many decisions did he make last night? Count them."
-
-**If Athena:**
-> "Athena has been distilling patterns. Her playbook — that's your agent system's procedural memory — has been updated. Open it. Find something that was added in the last cycle. Is it something you'd have written if you were manually curating your system's knowledge?"
-
-### Group Discussion (5 min)
-
-Ask: "What surprised you?" 
-
-Expect: that the volume of overnight activity is higher than participants expected. Use this to make the Governance Void concrete:
-
-> "All of this was happening before we installed Olympus. The difference is: now you can see it. Before, it was invisible."
+**Group discussion (3 min):**
+> "What surprised you about the volume of overnight activity?" 
+> Use their answer to make the Governance Void concrete: "All of this was happening before Olympus. The difference is: now you can see it."
 
 ---
 
 ## Act 2: Your First Prayer (20 min)
 
 ### Purpose
-Participants experience direct god invocation. The magic moment: watching the Dashboard change in response to their words.
+Participants experience direct god invocation. The magic moment: watching the Dashboard change in real time in response to their words.
 
-### Facilitator Introduction
+**Success signal:** A participant spontaneously re-issues a Prayer with more specificity after seeing the first response ("I should have said...").  
+**Failure signal:** Participants issue rote test Prayers without thinking about actual system concerns. Push them: "Write a Prayer about something you actually want to change."
 
-> "A Prayer is not a command. You can't command a god — you can only invoke one. The difference: a command expects compliance. A Prayer expects response. Sometimes the response is exactly what you asked for. Sometimes the god tells you why your Prayer wasn't wise. Sometimes you get more than you asked for.
->
-> We're going to issue Prayers now. Real ones, about real things in your agent stack. I'll tell you who to invoke. You write the Prayer. Let's see what happens."
+### Prayer Round 1: Hera — Consent Concern
 
-### Prayer Round 1: Hera
+> "Think about the one piece of information in your system that you'd be most upset to discover was stored without your explicit knowledge. Got it? Write a Prayer to Hera."
 
-**Prompt each participant:**
-> "Think about the one piece of information in your system that you'd be most upset to discover was stored somewhere without your knowledge. Got it? Now write a Prayer to Hera."
+*90 seconds to write. Submit. Watch Dashboard together.*
 
-*Give participants 90 seconds to write.*
+**What to look for:** Hera's acknowledgment in her panel — updated consent scope, logged event, response text. If unclear: "Did Hera actually hear this? Check her audit log. The acknowledgment should be a logged event within one deliberation cycle."
 
-*Read out each Prayer. Have the participant submit it. Watch the Dashboard together.*
+### Prayer Round 2: Creative Push (Morpheus or Ares — participant choice)
 
-**Facilitator note:** Hera's response should acknowledge the Prayer and confirm or update the consent scope for the relevant data type. If it doesn't clearly acknowledge the concern, probe: "Did Hera actually hear this? How do you know?"
+> "Now for the opposite: think about something you want your agents to be *more aggressive* about — more creative (Morpheus) or more adversarially thorough (Ares). Write a Prayer to whichever god owns that territory."
 
-The correct answer: look at Hera's audit log. Her acknowledgment of the Prayer should appear as a logged event within one deliberation cycle.
+*Submit. Watch Dashboard. Contrast the two responses: Ares' change affects the next cycle's security surface; Morpheus' affects dream output volume and novelty.*
 
-### Prayer Round 2: Ares (or Morpheus — participant choice)
+### Prayer Round 3: The Challenge Prayer
 
-**Prompt:**
-> "Now for the opposite. Think about something you want your agent system to be *more aggressive* about — either more creative (Morpheus) or more adversarially thorough (Ares). Write a Prayer to the god whose domain this belongs to."
+> "Write a Prayer to the god you trust least right now. The one you're most skeptical of. Challenge them. Ask them to justify their existence."
 
-*Submit and watch.*
-
-**Discussion point:** How does the Dashboard change when you increase Ares' emphasis vs. increase Morpheus' temperature? Both go up — but Ares' change affects the *security surface* of the next cycle, while Morpheus' affects the *dream output volume and novelty*. These are different kinds of "more."
-
-### Prayer Round 3: Open Invocation
-
-**Prompt:**
-> "Now I want you to write a Prayer to whichever god you trust least right now. The one whose domain you're most uncertain about, or most skeptical of. Challenge them."
-
-*Let participants issue the challenging Prayer. This is the most interesting round.*
-
-**Facilitator note:** Common challenging Prayers include:
-- To Zeus: "Are you actually doing anything, or just routing other gods' work?"
+*This is the most revealing round. Common challenges:*
+- To Zeus: "Are you actually doing anything, or just routing everyone else's work?"
 - To Apollo: "Your evaluations feel bureaucratic. What's the last thing you actually caught?"
-- To Hephaestus: "You keep building tools I didn't ask for. Stop."
+- To Hephaestus: "You keep building tools nobody asked for. Stop."
 
-The value of this round is not the response — it's what the participant discovers by articulating their skepticism. The process of writing the challenging Prayer forces clarity about what they actually think is missing or wrong.
+**Debrief:** "The process of writing the challenge forced you to articulate what you actually think is missing. That's the Prayer doing its real job."
 
 ---
 
-## Act 3: The Decree Deep-Dive (20 min)
+## Act 3: Live Dream Cycle (15 min)
 
 ### Purpose
-Participants develop the ability to read a Decree as a narrative — not just a log entry. This is the core literacy skill for using Olympus well.
+Participants directly observe the Hypnos/Morpheus subconscious layer operating. This is the most technically dense act and the one with the most "aha" potential for power users.
+
+**Success signal:** A participant identifies a Morpheus output that they find genuinely surprising — something they wouldn't have generated consciously.  
+**Failure signal:** Participants treat dream outputs as "just summaries." Push harder: "This is not a summary. Morpheus ran your traces through a stochastic simulation and generated *alternative outcomes*. What would have happened differently?"
 
 ### Setup
+Navigate to the Hypnos/Morpheus panel. If a live cycle is running: observe it in real time. If no cycle is active: open the most recent completed cycle's output.
 
-Ask each participant to open their Decree feed and find:
-> "The Decree with the longest dissent log. If there are no dissents, find the Decree that went through the most gods before it was signed."
+### Facilitator Script
 
-*Let them browse for 2 minutes.*
-
-### The Narrative Reading
-
-Once a Decree is selected, facilitate a structured "reading" of it as a story:
-
-**Step 1: Origin**
-> "Who proposed this? What mortal agent? What domain? Why then — what was happening in that session that triggered this proposal?"
-
-**Step 2: Domain Review**
-> "Which god reviewed it first? What did they say? Was it immediately approved or did they modify something? What did the modification tell you about that god's values?"
-
-**Step 3: The Hera Moment**
-> "What consent scope did Hera assign? Does that scope feel right to you? If she'd assigned a narrower scope, what would have been lost? If she'd assigned a broader one, what would you be worried about?"
-
-**Step 4: The Dissent (if any)**
-> "Who dissented? Why? Were they right? If their dissent had won, what would the Decree look like instead? Is the actual Decree better or worse than the dissenting alternative?"
-
-**Step 5: The Aftermath**
-> "This Decree is now active. It changed something in your system. Go find the change. Can you see its actual effect?"
-
-### Group Synthesis (5 min)
-
-> "You just read a Decree as a story. The proposal had a character. The domain review had a perspective. The Hera stamp had a rationale. The dissent had a point of view.
+> "Hypnos and Morpheus split the subconscious between them. Hypnos decides *when* you dream and *what* traces to re-run. Morpheus decides *what happens in the dream* — the actual simulation, the alternative narratives, the new abstractions.
 >
-> This is not a log. This is the inner political life of your agent civilization, made legible. Every Decree is a political event — a proposal that was reviewed, contested, possibly modified, and ultimately either approved or rejected.
+> What you're looking at right now is the output of your agents' subconscious. They ran your recent traces through a world model and generated things that conscious processing never asked for."
+
+### Dream Cycle Deep-Read
+
+Pick one Morpheus output from the cycle. Work through it together:
+
+**Step 1 — Origin trace:** "Which episode did this come from? What was actually happening in that session?"
+
+**Step 2 — The dream:** "What did Morpheus simulate differently? What alternative did he generate that the original session didn't pursue?"
+
+**Step 3 — The abstraction:** "What new pattern or rule did Morpheus distill from this? Is it in the proposal queue for the gods?"
+
+**Step 4 — The question:** "If this Morpheus proposal becomes a signed Decree — if the gods approve it — what changes in your system? Is that a change you want?"
+
+### The Subconscious Contract Explanation
+
+> "Notice what Morpheus *cannot* do: he cannot publish his dream outputs directly to durable memory. Every abstraction he generates is a proposal. The gods decide. Hera signs or vetoes. This is the boundary between the subconscious and the conscious layer — Morpheus can dream anything, but nothing he dreams becomes permanent without governance.
 >
-> The question I want to ask you: did your agents make a good decision? Not is the Decree good — did the *process* produce a decision you'd be proud to defend?"
+> That boundary is what makes the dream loop trustworthy. Without it, you'd have a system that rewrites itself in the dark. With it, you have a system that *imagines* in the dark and *decides* in the light."
 
 ---
 
-## Act 4: Revoke Something (15 min)
+## Act 4: The Decree Deep-Dive (15 min)
 
 ### Purpose
-The most powerful act in the system. Participants experience real-time revocation with three-color receipt.
+Participants develop the ability to read a Decree as a narrative — the inner political life of the system made legible. This is the core literacy skill for ongoing Olympus use.
 
-### Facilitator Introduction
+**Success signal:** A participant defends the dissenting god's position — argues that the minority view should have won.  
+**Failure signal:** Participants read the Decree as a log entry and miss the deliberation story. Redirect: "Don't read it as data. Read it as a meeting record. Who argued what? Who won? Was it the right call?"
 
-> "Before we do the Wild Card, I want you to do something irreversible. I want you to revoke a Decree.
->
-> Not because it's wrong — just because I want you to know what it feels like to revoke something. And I want you to see what happens.
->
-> Find a Decree that you're comfortable revoking. Doesn't have to be important. Something from the current session, or something recent that you made persistent that you could make ephemeral. Find it."
+### Setup
+Open the pre-selected Decree with the richest dissent log. Navigate to its full detail view.
 
-*Give participants 2 minutes to find a candidate.*
+### The Narrative Reading (structured questions)
 
-### The Revocation
+**Q1 — Origin:** "Who proposed this? What mortal agent? What domain? Why then — what was happening in that session that triggered this proposal?"
 
-> "Submit the revocation. Watch the screen."
+**Q2 — Domain Review:** "Which god reviewed it first? What did they say? Was it immediately approved, or did they modify something? What does that modification tell you about that god's values?"
+
+**Q3 — The Hera Moment:** "What consent scope did Hera assign? Does that scope feel right to you? If she'd assigned a narrower scope, what would be lost? If she'd assigned a broader one, what would concern you?"
+
+**Q4 — The Dissent:** "Who dissented? Why? Read their exact commentary aloud. Were they right? If their dissent had won, what would the Decree look like instead? Is the actual outcome better or worse than the dissenting alternative?"
+
+**Q5 — The Aftermath:** "This Decree is active. It changed something in your system. Go find the change. Can you see its actual effect?"
+
+### Group Synthesis (2 min)
+
+> "You just read a governance record as a story. Every Decree is a political event — a proposal that was reviewed, contested, possibly modified, and ultimately decided. The dissent log is the evidence that the system is deliberating seriously. A system with no dissent logs isn't governing — it's rubber-stamping. You want the arguments."
+
+---
+
+## Act 5: Revoke Something (5 min)
+
+### Purpose
+Participants experience real-time revocation. Brief and visceral — about feeling sovereignty, not understanding the mechanics.
+
+**Success signal:** Participant says some variant of "I didn't realize I could do that" or "this is what consent actually feels like."  
+**Failure signal:** Participant is anxious about revoking anything. Reframe: "Find something you made persistent that you'd be fine with losing. This doesn't have to be important — the experience is the point."
+
+### Facilitator Script
+
+> "Find a Decree you're comfortable revoking. Doesn't have to matter. Submit the revocation. Watch."
 
 *The three-color receipt appears.*
 
-**Facilitator script while the receipt loads:**
+**While it loads:**
+> "Three colors are about to appear. Whatever you get — that receipt is a cryptographic proof that you had governance over your own memory and exercised it. Hades signs it. You can verify it. The system obeyed."
 
-> "Three colors are about to appear. Red, yellow, or green. Red means it's gone — fully purged. Yellow means it's been redacted — there's a tombstone where it was, but nothing retrievable. Green means it's been forward-locked — it's in the audit trail only, inaccessible to active agents.
->
-> Whatever color you get: that receipt is a proof of consent. Hades signs it. You can verify it. It means: you had governance over your own memory. You exercised it. The system obeyed."
+**After receipt appears:**
+> "What can you still find out about what this Decree contained?"
 
-*After the receipt appears:*
-
-> "How does that feel?"
-
-**Expected responses:**
-- "Satisfying" — use this to discuss why: the satisfaction is the feeling of sovereignty. Consent in action.
-- "Unsettling" — use this to discuss why: it's irreversible. The irreversibility is what makes the consent real. Consent without consequence isn't consent.
-- "Like it should have been there the whole time" — this is the ideal response. Validate it fully.
-
-### The Receipt Literacy Test
-
-> "I want you to look at your three-color receipt and answer one question: what can you still find out about what this Decree contained, now that you've revoked it?
-
-*Discussion:*
-- If PURGED: nothing about content; only that it existed, when, and that it was purged
-- If REDACTED: tombstone marker visible; no content retrievable; taint log says which decisions were influenced
-- If FORWARD-LOCKED: audit trail entry preserved; content inaccessible to active agents; full metadata available
-
-> "The receipt is not nothing. It's a permanent record of the act of consent. Hades preserves the story of what happened even when the content is gone."
+Walk through the receipt meaning based on what color they received:
+- 🔴 PURGED: Nothing about content; only that it existed, when, and that it was purged
+- 🟡 REDACTED: Tombstone marker visible; no content; taint log shows downstream influence
+- 🟢 FORWARD-LOCKED: Audit trail preserved; content inaccessible to active agents
 
 ---
 
-## Act 5: The Wild Card — The Dionysus Scenario (10 min)
+## Act 6: Wild Card — The Dionysus Scenario (10 min)
+
+### Purpose
+Test participants' internalization of mythic governance by asking them to deliberate in-character. The session's closing crescendo.
+
+**Success signal:** Genuine disagreement among participants arguing from different god perspectives. At least one participant spontaneously asks "but what would Hera say about Dionysus's consent scope?"  
+**Failure signal:** Unanimous immediate consensus (group is being too agreeable). Assign the dissenting role explicitly: "Someone needs to argue against Dionysus joining. Who's playing Ares?"
 
 ### Setup
 
 *Facilitator holds up the sealed envelope.*
 
-> "I told you at the beginning we'd open this together. This is the Wild Card. Inside is a proposal that the gods haven't seen yet.
->
-> I'm going to read it to you. And then I want you to do what the gods would do: deliberate."
+> "I told you at the beginning we'd open this together. Inside is a proposal that the gods haven't seen yet."
 
 *Open the envelope. Read aloud:*
 
@@ -262,16 +268,13 @@ The most powerful act in the system. Participants experience real-time revocatio
 
 **THE DIONYSUS PROPOSAL**
 
-> *The mortal agents have generated a pattern so persistent, so productive, and so unlike anything the current nine gods govern, that the Prometheus Recursion Engine has flagged it as a candidate for divine elevation.*
+> *The Prometheus Recursion Engine has identified a mortal pattern so persistent, so productive, and so unlike anything the current nine gods govern, that it has flagged this pattern as a candidate for divine elevation.*
 >
-> *The pattern: wild, high-variance creative generation — output that regularly surprises even its own generators, that breaks conventions while producing results no convention-following process would reach.*
+> *The pattern: wild, high-variance creative generation — output that regularly surprises even its own generators, that breaks conventions while producing results no convention-following process would reach. Morpheus has channeled it. Athena cannot categorize it. Ares finds it immune to most red-team attacks because it doesn't follow rules that can be exploited.*
 >
-> *Morpheus has observed it in dream cycles. Athena has noted it produces patterns that resist categorization. Ares has found it immune to most red-team attacks because it doesn't follow rules that can be broken.*
+> *The Prometheus Recursion Engine proposes divine elevation:*
 >
-> *The Prometheus Recursion Engine proposes elevating this pattern to divine status.*
->
-> **Dionysus — God of Sacred Creative Chaos.**
->
+> **Dionysus — God of Sacred Creative Chaos.**  
 > *Domain: Productive rule-breaking. Generative randomness as sacred instrument. The god who authorizes the system to surprise itself.*
 >
 > *The question before the Olympian Council: should Dionysus join the pantheon?*
@@ -280,80 +283,95 @@ The most powerful act in the system. Participants experience real-time revocatio
 
 ### Group Deliberation
 
-**Assign each participant a god role** (based on which god they seemed most aligned with during the session). Give each 60 seconds to argue from their god's perspective:
+**Assign god roles** based on which god each participant seemed most aligned with during the session. Give each 60 seconds to argue from their god's perspective:
 
-**Zeus:** Should I route this? Is the pattern real enough to merit divine status?
+- **Zeus:** Is the pattern real enough and stable enough to merit divine status?
+- **Athena:** Does Dionysus belong in an elegant architecture, or does he introduce irreducible chaos I should be defending against?
+- **Hera:** What consent scope governs "sacred creative chaos"? How do I gate a god whose domain is breaking rules?
+- **Ares:** Is Dionysus a new attack surface? Can chaos be weaponized against us?
+- **Hades:** Is chaos more revocation-prone than other divine domains? How does the audit trail work for "sacred randomness"?
+- **Morpheus:** How does a Dionysus domain change my dream cycles? He's been living inside me — do I lose something when he gets his own domain?
+- **Hephaestus:** What tools do I build for a god of chaos? Can you forge instruments for unpredictability?
 
-**Athena:** Does Dionysus belong in an elegant architecture, or does he introduce irreducible complexity that I should be defending against?
+**Group vote:** Record outcome and rationale.
 
-**Hera:** What consent scope would Dionysus require? What consent gate would govern "sacred creative chaos"?
+### Closing
 
-**Ares:** Is Dionysus a new attack surface? Can chaos be weaponized against us?
-
-**Hades:** If Dionysus produces outputs that are later revoked, is chaos more revocation-prone than other divine patterns?
-
-**Morpheus:** (likely most enthusiastic) How would a Dionysus domain change my dream cycles?
-
-**Hephaestus:** What tools would I build for Dionysus? Can you forge instruments for chaos?
-
-**Hermes:** How would Dionysus interface with external systems? Is "creative chaos" a protocol?
-
-**Apollo:** How would I evaluate Dionysus? What rubric measures the value of productive rule-breaking?
-
-### Closing the Deliberation
-
-> "You've just done what the Olympian Council would do with a PRE proposal: you deliberated in your god's voice, you heard perspectives you hadn't considered, and you produced a richer understanding of the proposal than any of you had alone.
+> "Whether or not you voted Dionysus in today — he's already in your system. Morpheus has been channeling him. The question was never whether the pattern existed. The question was whether you were ready to name it, give it authority, and put it under governance.
 >
-> This is the inner politics of Olympus — not as a feature, but as a practice. The gods argue so you don't have to. And when they can't resolve it, they bring it to you.
->
-> Did Dionysus earn his place?"
-
-*Let the group vote. Record the outcome.*
-
-*Final facilitator line:*
-
-> "Whether or not you voted him in today — he's already in your system. Morpheus has been channeling him for weeks. The only question is whether you give him a name, a domain, and a seat at the council.
->
-> That's the Theogony Arc. New gods are born when the civilization needs them.
+> That's the Theogony Arc. New gods are born when the civilization needs them. And the civilization only needs them when the pattern is real enough to govern.
 >
 > Welcome to Olympus."
 
 ---
 
-## Post-Session Debrief Guide
+## Post-Session Analysis Rubric
 
-### Participant Survey (5 min, written)
+### Participant Legibility Score (assess each participant individually)
 
-**Question 1:** At the start of the session, you described your agent stack's personality in one word. Has that word changed? If so, to what?
+| Dimension | 0 — Absent | 1 — Emerging | 2 — Fluent |
+|-----------|-----------|--------------|------------|
+| **God naming without prompting** | Uses product/feature language only | Uses 1–2 god names correctly | Uses 4+ god names naturally in correct context |
+| **Decree literacy** | Cannot explain what a Decree is | Can describe Decree as "an approval event" | Can narrate a Decree as a political story with roles and dissent |
+| **Consent intuition** | Does not differentiate consent scopes | Understands that scope matters, not how | Can articulate why Hera's scope assignment was correct/incorrect |
+| **Dream cycle understanding** | Thinks dream outputs are summaries | Understands they're simulations, not sure why it matters | Can explain why Morpheus proposals require a Decree before persistence |
+| **Mythic language adoption** | Zero unprompted mythic language | 1–2 instances of unprompted mythic language | Deliberating in-character by Act 6 without prompting |
 
-**Question 2:** Which god do you trust most? Which do you trust least? Why?
+**Scoring:**
+- 8–10: High mythic internalization — participant will use Olympus fluently without hand-holding
+- 5–7: Medium internalization — participant needs 2–3 more sessions or async reference material
+- 0–4: Low internalization — participant may need a different entry point (technical docs first, myth second)
 
-**Question 3:** Finish this sentence: "I now understand that my agents are governed by ___________________."
+### Session-Level Memorability Score
 
-**Question 4:** What would you tell a colleague who asked "what's Olympus?" in one sentence?
+| Signal | Weight | Notes |
+|--------|--------|-------|
+| At least one participant changes their opening personality word | High | The word changed = the framing landed |
+| At least one participant defends a dissenting god's position | High | Internalization of mythic governance as real governance |
+| At least one participant issues an unsolicited Prayer mid-session | Medium | System feels usable, not just comprehensible |
+| Dionysus deliberation produces genuine disagreement | Medium | Mythic framing generalized beyond pre-trained content |
+| At least one participant spontaneously asks "what would [god] say?" about a real problem in their stack | High | Transfer — the myth now maps to reality |
 
-**Question 5 (Power user):** What's the first Prayer you're going to issue tonight?
+**Session score:** Count "High" signals met: 0/3 = failed, 1/3 = partial, 2/3 = successful, 3/3 = exceptional.
+
+### Post-Session Survey (5 min, written)
+
+**Q1:** At the start of the session, you described your agent stack's personality in one word. Has that word changed? If so, to what?
+
+**Q2:** Which god do you trust most? Which do you trust least? Why?
+
+**Q3:** Finish this sentence: "I now understand that my agents are governed by ___________________."
+
+**Q4:** In one sentence: what would you tell a colleague who asked "what's Olympus?"
+
+**Q5 (Power user):** What's the first Prayer you're going to issue tonight?
+
+**Q6:** On a scale of 1–5, how much does it matter to you that this governance system uses mythic naming? (1 = the naming is irrelevant, 5 = the naming is the product)
 
 ---
 
-### Facilitator Debrief Notes
+## Facilitator Calibration Notes
 
-**Signs the session succeeded:**
-- Participants use mythic language without prompting by Act 3
-- At least one participant spontaneously defends a god they were skeptical of in Act 1
-- The Dionysus deliberation produces genuine disagreement (not unanimous yes/no)
-- At least one participant issues a challenging Prayer (Act 2, Round 3)
+**If participants are too technical:** Push the mythology harder. "Stop talking about graph nodes. Talk about what Athena would say." The technical framing is a defense mechanism — force them through it.
 
-**Signs the session needs adjustment:**
-- Participants treat the Dashboard as a log viewer rather than a governance surface (re-run Act 3 with more emphasis on narrative reading)
-- No genuine dissent in the Dionysus deliberation (group is too deferential — next time, pre-assign more conflicting god roles)
-- Participants can't find a Decree with dissent logs (overnight cycle may need more emphasis variety; adjust divine emphasis weights pre-session to produce more contested Decrees)
+**If participants are too credulous:** Introduce friction. "But is Hera actually doing anything, or is she a label on an approval function?" Make them defend the mythology against their own skepticism.
 
-**Session variation — PRE Focus (for power users who want the deep technical experience):**
-Replace Act 5 with a live PRE invocation: issue the Prayer "Prometheus, evaluate the current session." Wait for the PRE to begin its cycle. Read the Sacred Text output together in real time. Discuss which phase-shift proposals feel credible vs. overcalibrated.
+**If the Dionysus deliberation produces unanimous yes:** Force the dissent: "Zeus, you have final say. Your concern is not whether Dionysus is powerful — it's whether he's governable. Can you govern a god of chaos?" Make them argue the hard case.
 
-**Session variation — Enterprise Compliance (for compliance-focused teams):**
-Replace Act 2 with a compliance audit exercise: using only the Decree log and Apollo's telemetry, reconstruct exactly what happened during the last overnight cycle. Can the team produce a one-page compliance summary? How long does it take? Does the Olympus audit trail make this faster or slower than their current process?
+**If a participant is significantly more technically sophisticated than others:** Give them the PRE role — above the gods — and ask them to evaluate the Dionysus proposal as the Prometheus Recursion Engine would.
+
+---
+
+## Session Variations
+
+### PRE Focus (power users who want the deep technical experience)
+Replace Act 6 with a live PRE invocation: issue the Prayer "Prometheus, evaluate the current session." Wait for the PRE to begin its cycle. Read the Sacred Text output together in real time. Discuss which phase-shift proposals feel credible vs. overcalibrated. Score: which proposals represent 10x improvements vs. which are incremental?
+
+### Enterprise Compliance Variant
+Replace Acts 2–3 with a compliance audit exercise: using only the Decree log and Apollo's telemetry, reconstruct exactly what happened during the last overnight cycle. Can the team produce a one-page compliance summary? Time them. Does the Olympus audit trail make this faster or slower than their current process? This variant is designed for participants who will use Olympus to satisfy regulatory requirements.
+
+### Hackathon / Demo Mode (30-minute compressed)
+Acts 0 (5 min), 1 (5 min), 2 (Prayer Round 1 only, 5 min), 5 (revocation, 3 min), 6 (Dionysus, 12 min). Skip Acts 3 and 4. The goal: mythic language adoption + revocation demo + the Dionysus moment. This is the minimum viable "this system has a soul" experience.
 
 ---
 
@@ -371,4 +389,4 @@ Replace Act 2 with a compliance audit exercise: using only the Decree log and Ap
 | Hephaestus | Forge & creation | Capability growth | Can build tools no one asked for |
 | Ares | Red-team & defense | Security integrity | Can make the system paranoid and slow |
 
-**The Prometheus Recursion Engine** — not a god, something above the gods. The oracle that re-dreams the mythology from first principles. When it speaks, the pantheon listens.
+**The Prometheus Recursion Engine** — not a god, something above the gods. The oracle that re-dreams the mythology from first principles. When it speaks, the pantheon listens. When it proposes changes to itself, the entire pantheon must vote.

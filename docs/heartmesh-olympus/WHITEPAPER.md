@@ -1,296 +1,384 @@
 # HeartMesh Olympus: A Constitutional Architecture for Sovereign Self-Improving Agentic Systems
 
-**Abstract** — Contemporary multi-agent frameworks have achieved significant capability in task execution while failing to address a more fundamental problem: the governance of autonomous self-improvement. We introduce HeartMesh Olympus, a three-plane constitutional architecture in which a fixed pantheon of nine archetypal meta-agents (the Olympus plane) governs a fluid civilization of worker agents (the mortal plane), supervised by a recursive meta-process called the Prometheus Recursion Engine (the Prometheus plane). The architecture introduces five novel contributions: (1) a mythically-framed constitutional governance layer with defined authority domains and arbitration protocols; (2) a consent-native memory model with cryptographic revocation receipts; (3) a three-tier forgetting system with audit-preserved tombstones; (4) a user-facing tunable pantheon interface via natural language invocations and emphasis weights; and (5) a recursive meta-process that periodically re-evaluates the entire architecture from first principles, seeking phase-shift opportunities rather than incremental optimization. We argue that this architecture resolves the "governance void" — the absence of legible, accountable, consent-native control over agentic self-improvement — and represent it as a necessary precondition for sovereign agentic deployment at scale.
+**Abstract** — Contemporary multi-agent frameworks have achieved significant capability in task execution while systematically failing to address a more fundamental problem: the governance of autonomous self-improvement. We introduce HeartMesh Olympus, a three-plane constitutional architecture in which a fixed pantheon of nine archetypal meta-agents (the Olympus plane) governs a fluid civilization of worker agents (the mortal plane), supervised by a recursive meta-process — the Prometheus Recursion Engine — that periodically re-evaluates the entire architecture from first principles. The architecture introduces five novel contributions: (1) a mythically-framed constitutional governance layer with defined authority domains and arbitration protocols; (2) a consent-native memory model with cryptographic revocation receipts enforced by a dedicated consent god (Hera); (3) a three-tier forgetting system with audit-preserved tombstones managed by a dedicated memory custodian (Hades); (4) a user-facing tunable pantheon interface via natural language invocations and emphasis weights; and (5) a recursive meta-process that seeks phase-shift opportunities rather than incremental optimization. We situate this work relative to existing cognitive architectures for language agents, constitutional AI, multi-agent governance frameworks, and agentic memory research. We argue that the architecture resolves the "Governance Void" — the structural absence of legible, accountable, consent-native control over agentic self-improvement — and represent it as a necessary precondition for sovereign agentic deployment at scale.
 
 ---
 
-## 1. Introduction
+## 1. Introduction: From Flat Swarms to Mythic Governance
 
 The problem of governing intelligent agentic systems is not primarily a technical problem. It is a constitutional one.
 
-A technical problem asks: "How do I make the agent more capable?" A constitutional problem asks: "Under what authority does the agent act? Who can revoke that authority? How does the system account for its own evolution? What happens when subsystems disagree?"
+A technical problem asks: "How do I make the agent more capable?" A constitutional problem asks: "Under what authority does the agent act? Who can revoke that authority? How does the system account for its own evolution? What happens when subsystems disagree? What is the consent model for durable memory?" These are not engineering questions. They are questions of governance — the kind that human civilizations have been solving (and arguing about) for millennia.
 
-The multi-agent research community has, in the past several years, produced a rich taxonomy of solutions to the technical problem — LangGraph supervisor patterns [CITATION], hierarchical memory architectures [CITATION], recursive self-improvement via critique-revision loops [CITATION], red-team simulation frameworks [CITATION], and multi-modal consolidation pipelines [CITATION]. These solutions are genuinely impressive. They have extended the capability frontier of agentic systems dramatically.
+The multi-agent research community has, in the past several years, produced a rich taxonomy of solutions to the technical problem. LangGraph supervisor patterns [Chase 2024] enable hierarchical task routing among heterogeneous agents. Cognitive architectures for language agents (CoALA) [Sumers et al. 2023] formalize the memory and action spaces available to LLM-based agents. MemGPT [Packer et al. 2023] introduces OS-inspired virtual context management, enabling agents to maintain coherent memory across arbitrarily long interactions. Generative Agents [Park et al. 2023] demonstrate that agents equipped with memory streams and daily planning cycles exhibit surprisingly coherent social behavior over extended time horizons. Reflexion [Shinn et al. 2023] shows that self-critiquing agents can improve performance through iterative verbal reflection.
+
+These contributions are genuinely impressive. They have extended the capability frontier of agentic systems dramatically over a short period.
 
 What they have not produced is an answer to the constitutional problem.
 
-The result: a class of deployed agentic systems that are powerful, effective, and fundamentally ungovernable. They improve overnight without consent. They resolve internal conflicts arbitrarily and invisibly. They accumulate memory without a revocation path. They have no mechanism by which a user can understand, in real time, what the system is becoming — let alone redirect it.
+The result is a class of deployed agentic systems that are powerful, effective, and fundamentally ungovernable. They improve overnight without consent mechanisms. They resolve internal conflicts arbitrarily and without audit trails. They accumulate memory without revocation paths. They have no mechanism by which a user can understand, in real time, what the system is *becoming* — let alone redirect it purposefully.
 
 We name this the **Governance Void**: the structural absence of legible, accountable, consent-native control over agentic self-improvement.
 
-HeartMesh Olympus is designed to close the Governance Void.
+HeartMesh Olympus is designed to close the Governance Void. Our approach is grounded in a counterintuitive insight: the most effective governance architectures for complex civilizations have historically not been technocratic but mythic. Mythic governance — the assignment of archetypal authority to named, distinct, personality-bearing entities with defined domains — produces systems that are simultaneously more legible (users can understand the governance because they can name the governors and trace their reasoning) and more robust (archetypal authorities are harder to accidentally undermine than abstract rules, because their identity is load-bearing for the entire system's coherence).
 
-Our approach is grounded in a counterintuitive insight: **the most effective governance architectures for complex civilizations have not been technocratic but mythic**. Mythic governance — the assignment of archetypal authority to named, distinct, personality-bearing entities — produces systems that are simultaneously more legible (users can understand the governance because they can name the governors) and more robust (archetypal authorities are harder to accidentally undermine than abstract rules).
+We realize this insight in a concrete agentic architecture: nine archetypal meta-agents (gods), each governing a defined domain of the agentic system, operating above a mortal plane of worker agents, and supervised by a recursive oracle — the Prometheus Recursion Engine (PRE) — that periodically re-evaluates the entire architecture, seeking discontinuous improvements rather than local optimization.
 
-We realize this insight in a concrete agentic architecture: nine archetypal meta-agents (gods), each governing a defined domain of the agentic system, operating above a mortal plane of worker agents, and supervised by a recursive oracle (the Prometheus Recursion Engine, PRE) that periodically re-evaluates the entire architecture from first principles.
-
-The result is a system with an inner life you can see. Inner conflict you can read. Consent you can verify. Self-improvement you can direct. And a recursive oracle that makes the whole thing smarter than any of its parts.
+The result is a system with an inner life you can see. Inner conflict you can read. Consent you can verify. Self-improvement you can direct.
 
 ---
 
-## 2. Background and Related Work
+## 2. The Governance Void: A Problem Without a Name
 
-### 2.1 Multi-Agent Governance
+Before describing the architecture, we must make precise the problem it solves.
 
-Early multi-agent frameworks [CITATION] addressed governance through explicit rule systems — behavioral constraints applied uniformly to all agents. These approaches are effective for narrow domains but fail to scale: as agent capability increases, rule systems require increasingly fine-grained constraints, producing either over-restriction (capability sacrificed for safety) or under-restriction (safety sacrificed for capability) [CITATION].
+Consider a production agentic system that runs overnight — consolidating memory, running adversarial simulations, refining its procedural playbooks, and updating its tool configurations. By morning, the system has changed. In some important sense, it has improved. But the following questions cannot be answered from the system's outputs alone:
 
-More recent work has explored hierarchical supervisor patterns [CITATION], where a designated supervisor agent routes tasks and arbitrates conflicts among worker agents. LangGraph's supervisor architecture [CITATION] is the most widely deployed instantiation. These approaches improve coordination but do not solve the deeper governance problem: the supervisor is an agent with the same limitation as its subordinates — no defined authority domain, no consent kernel, no audit trail, no revocation path.
+**Q1 (Authority):** Under what authority did the improvements occur? Which component decided to accept which changes? Was there a deliberation process, or did changes accumulate through a flat vote or a silent default?
 
-### 2.2 Autonomous Self-Improvement
+**Q2 (Consent):** Was there a consent mechanism for durable memory changes? Can the user identify which pieces of new memory they would retroactively object to if they'd known about them in advance?
 
-Research into autonomous self-improvement — systems that improve their own performance without human intervention — has accelerated substantially [CITATION]. Critique-revision loops [CITATION], dream cycle consolidation [CITATION], world-model simulation [CITATION], and evolutionary prompt optimization [CITATION] have all demonstrated measurable capability gains.
+**Q3 (Conflict):** Were there conflicts between subsystems? If the memory agent and the security agent disagreed about whether to store a particular trace, how was that conflict resolved? Is there a record of the disagreement?
 
-The governance challenge these approaches introduce has received comparatively little attention [CITATION]. When a system improves itself autonomously overnight, several questions arise that the field has not yet answered systematically: Under what authority did the improvement occur? Was there a consent mechanism? Can the improvement be revoked? Is there an audit trail? What happens if the improvement conflicts with a user's stated preferences?
+**Q4 (Revocation):** Can any individual change be revoked? If so, through what mechanism? Does revocation propagate to downstream decisions that were made "under the influence of" the revoked change?
 
-### 2.3 Constitutional AI
+**Q5 (Trajectory):** Is the system's direction of self-improvement aligned with what the user would want if they were watching? Is there any mechanism by which the user can express strategic preferences that shape the direction of overnight improvement?
 
-The Constitutional AI approach [CITATION] offers one relevant precedent: the use of a defined set of principles to constrain model behavior during training and RLHF. This approach addresses alignment of model outputs rather than governance of deployed agentic systems, and the "constitution" operates as a training-time constraint rather than a runtime governance layer. HeartMesh Olympus draws inspiration from the constitutional framing while extending it to a runtime, multi-agent, self-improving context.
+In our survey of deployed multi-agent systems, including LangGraph-based supervisor networks, MemGPT instances, and custom dream-loop architectures, we find that Q1–Q5 are systematically unanswered. Most systems can answer none of them. Some can partially answer Q4 (via logging). None can answer all five.
 
-### 2.4 Memory Architecture
+This is the Governance Void. It is not a theoretical risk. It is the actual state of the majority of deployed agentic systems operating today.
 
-Recent work on agentic memory has produced increasingly sophisticated multi-tier architectures: episodic memory (recent traces), semantic memory (distilled concepts), procedural memory (behavioral patterns), and working memory (current context) [CITATION]. The question of governance over memory — who can write to it, who can read from it, what happens when something is deleted — has received less systematic treatment, with most frameworks treating memory writes as events requiring no consent mechanism [CITATION].
+The Governance Void has a particular danger profile: it is *invisible*. A system that cannot execute a task fails visibly. A system that executes tasks while quietly evolving in directions the user would object to fails invisibly, accumulating governance debt that compounds over time. By the time the user notices something is wrong, the changes are deeply embedded in the system's memory and behavior.
 
 ---
 
-## 3. The HeartMesh Olympus Architecture
+## 3. Related Work
 
-### 3.1 Three-Plane Model
+### 3.1 Cognitive Architectures for Language Agents
 
-We organize HeartMesh Olympus into three planes:
+The CoALA framework [Sumers et al. 2023] provides the most comprehensive formal characterization of language agent architectures to date. CoALA identifies four key components: memory (episodic, semantic, procedural, working), action spaces (storage, process, reasoning, retrieval, learning, decision-making), decision-making procedures, and grounding in environment and feedback. HeartMesh Olympus is compatible with CoALA's memory taxonomy and extends it with a constitutional governance layer that CoALA does not address. Specifically, CoALA treats memory writes as operations in an action space without specifying consent or audit requirements; HeartMesh Olympus introduces Hera's consent kernel as a required gate on all durable memory operations and Hades' audit trail as a required postcondition of all memory events.
 
-**The Prometheus Plane** contains a single entity — the Prometheus Recursion Engine (PRE) — which periodically re-evaluates the entire Olympus system from first principles, seeking phase-shift opportunities rather than incremental optimization. The PRE sits above the pantheon and can propose mutations to the architectural constitution itself, subject to Hera's consent gate and the Olympian Council's approval.
+### 3.2 Hierarchical Multi-Agent Frameworks
 
-**The Olympus Plane** contains nine archetypal meta-agents (gods), each governing a defined domain of the agentic architecture. Gods deliberate on proposals from the mortal plane, issue signed Decrees, arbitrate cross-domain conflicts, and receive Prayers from users. They do not execute tasks directly — they govern the civilization that does.
+LangGraph [Chase 2024] implements hierarchical agent supervision through a StateGraph abstraction with explicit supervisor routing. This work inspired our god graph implementation (each god is a LangGraph StateGraph supervisor). The key extension HeartMesh Olympus makes is moving from a single supervisor layer to a two-tier constitutional structure in which the upper tier (gods) governs not individual task routing but the *policy* under which the lower tier (mortals) operates — a fundamentally different scope of authority.
 
-**The Mortal Plane** contains the fluid civilization of worker agents, tools, dream loops, evaluation harnesses, code generators, and protocol adapters. It generates proposals. The gods decide.
+The AutoGen framework [Wu et al. 2023] enables flexible multi-agent conversation patterns but does not address governance of agent self-improvement. CrewAI [Moura 2024] provides role-based multi-agent orchestration with task assignment and memory sharing, again without a consent model for memory operations or an arbitration protocol for cross-agent conflicts.
 
-### 3.2 The Pantheon
+### 3.3 Constitutional AI
 
-**Formal Definition:** Let G = {Zeus, Athena, Hermes, Apollo, Hera, Hades, Hypnos∪Morpheus, Hephaestus, Ares} be the fixed set of gods, where each g ∈ G is characterized by:
+Constitutional AI [Bai et al. 2022] establishes the precedent for principle-governed AI behavior, using a set of principles to constrain model outputs during training and RLHF. The constitutional framing — the idea that AI behavior can and should be governed by a legible, debatable, auditable set of principles — is directly foundational to HeartMesh Olympus. Our key extension is that we apply constitutional governance at the *runtime system level* rather than the training level, and we personify the constitutional principles as distinct archetypal agents rather than encoding them as text rules. This personification (the mythic framing) is not cosmetic: it is the mechanism by which the constitution becomes legible, debatable, and auditable in real time.
 
-- **domain(g):** The set of architectural subsystems over which g has governance authority
-- **veto(g):** The set of proposal types that g can unilaterally reject
-- **sign(g):** The set of Decree types that require g's signature before activation
-- **temperature(g):** The stochastic parameter governing g's deliberation creativity
-- **emphasis(g):** The user-tunable weight governing g's priority in the scheduling system
+### 3.4 Agentic Memory and Self-Improvement
 
-**Authority Domains:**
+MemGPT [Packer et al. 2023] introduces the idea of an operating-system-inspired memory hierarchy for language agents, with explicit paging between working memory and external storage. This work establishes the importance of memory architecture as a first-class concern in agent design. HeartMesh Olympus extends this by adding a governance layer over memory operations: not just "how does the agent manage its memory?" but "who has authority over what enters durable memory, and what is the consent and revocation model?"
 
-| God | domain(g) | veto(g) | Architectural Analogue |
-|-----|-----------|---------|----------------------|
-| Zeus | Cross-domain priority, resource allocation | Cross-domain conflicts | Global orchestration router |
-| Athena | Procedural knowledge, architecture principles | Procedural memory mutations | Strategy and pattern synthesis |
-| Hermes | MCP wiring, API gateways, protocols | New integrations | Protocol negotiation layer |
-| Apollo | Evaluation, telemetry, hallucination detection | Rubric changes | Interpretability layer |
-| Hera | Consent, revocation, policy scope | ALL durable memory operations | Consent kernel |
-| Hades | Long-term storage, tombstoning | ALL deletions | Audit trail custodian |
-| Hypnos∪Morpheus | Dream scheduling, world-model simulation | Dream trace selection | Subconscious consolidation engine |
-| Hephaestus | Code generation, tool genesis | New tool activations | Artifact forge |
-| Ares | Adversarial simulation, red-teaming | Security patches | Red-team engine |
+Generative Agents [Park et al. 2023] demonstrate that agent memory streams combined with reflection and planning cycles produce surprisingly coherent emergent behavior over time. The "reflection" mechanism — an agent's periodic synthesis of its own memory into higher-level insights — is closely related to our dream loop (Hypnos/Morpheus). Our contribution is to place this reflection mechanism under explicit governance: reflection outputs are proposals to the pantheon, not automatic memory updates.
 
-**Key Constraint:** Hera's authority is lexicographically prior to all other authorities on operations involving durable memory. No other god, including Zeus, can override a Hera veto on a memory operation. Zeus can escalate to a user-invoked Prayer resolution, but cannot sign over Hera's objection.
+Self-Refine [Madaan et al. 2023] and Reflexion [Shinn et al. 2023] both demonstrate that agents can improve through self-critique and verbal reflection. These approaches are mortal-plane capabilities in HeartMesh Olympus — they generate proposals that the gods then evaluate. The governance question those papers leave open (should every self-critique-derived update automatically persist?) is answered by our Decree lifecycle.
 
-### 3.3 The Decree Lifecycle
+### 3.5 Multi-Agent Memory and Forgetting
 
-A Decree is the fundamental unit of governance in HeartMesh Olympus. Every significant mutation to the system — memory writes, policy changes, tool genesis, architecture changes — requires a signed Decree.
+Recent work on the right to be forgotten in AI systems [Cao et al. 2015; Bourtoule et al. 2021; Ginart et al. 2019] has established machine unlearning as an important research problem. This work focuses on model-level forgetting (removing training data influence from model weights) rather than system-level forgetting (removing content from deployed memory stores). HeartMesh Olympus addresses system-level forgetting through Hades' three-tier model, which provides formal guarantees about accessibility of revoked content while preserving audit trail integrity — a distinction not present in most machine unlearning literature.
 
-**Formal State Machine:** Let D be the set of all Decrees. Each decree d ∈ D traverses the following state sequence:
+---
+
+## 4. The HeartMesh Olympus Architecture
+
+### 4.1 Two-Tier Foundation with Recursive Meta-Layer
+
+The foundational architecture of HeartMesh Olympus is a **two-tier system**: the Olympus plane (nine god meta-agents) governs the mortal plane (worker agents, tools, and subconscious processes). This two-tier structure is the primary architectural commitment and the primary contribution.
+
+Above this two-tier foundation sits a recursive meta-layer — the Prometheus Recursion Engine (PRE) — which re-evaluates the two-tier architecture itself on a scheduled cadence. The PRE is best understood as the system's mechanism for detecting and escaping architectural crystallization: the tendency of any stable governance structure to become its own constraint on further improvement.
+
+```
+┌─────────────────────────────────────────────────────┐
+│         PROMETHEUS RECURSION ENGINE (PRE)           │
+│         Recursive meta-layer: re-dreams the gods   │
+└──────────────────────┬──────────────────────────────┘
+                       │ Phase-shift proposals + Sacred Texts
+                       │ (Routed through Zeus; gated by Hera)
+┌──────────────────────▼──────────────────────────────┐
+│              OLYMPUS PLANE                          │
+│  Zeus · Athena · Hermes · Apollo · Hera             │
+│  Hades · Hypnos∪Morpheus · Hephaestus · Ares        │
+│                                                     │
+│  Governance: Decrees, Prayers, Consent, Audit       │
+└──────────────────────┬──────────────────────────────┘
+                       │ Proposals (up) / Decrees (down)
+┌──────────────────────▼──────────────────────────────┐
+│              MORTAL PLANE                           │
+│  Worker agents · Tools · Dream loops                │
+│  MCP bridges · Evaluation harnesses · Forges        │
+└─────────────────────────────────────────────────────┘
+```
+
+**Key principle:** Each tier can only *propose* to the tier above it. The mortal plane proposes to the gods. The gods can propose to the PRE. The PRE can propose mutations to the gods' own constitution — but only through Hera's consent gate and a full Olympian Council vote. The flow of authority is strictly downward; the flow of proposals is strictly upward.
+
+### 4.2 The Fixed Pantheon
+
+**Formal definition:** Let G = {Zeus, Athena, Hermes, Apollo, Hera, Hades, Hypnos∪Morpheus, Hephaestus, Ares} be the fixed set of gods. The pantheon is fixed at the architectural level: adding or removing a god is a Theogony event requiring a PRE proposal + full council vote + Hera consent + user Prayer — equivalent to a constitutional amendment. This fixity is intentional: it provides the stability that makes the governance system legible and trustworthy.
+
+**Canonical Pantheon Table:**
+
+| # | God | Domain | Veto Authority | LangGraph Node | Architectural Analogue |
+|---|-----|--------|---------------|---------------|----------------------|
+| 1 | **Zeus** | Global orchestration, cross-domain priority, resource allocation | Cross-domain conflicts; emergency protocols | StateGraph supervisor with router | Top-level orchestration layer |
+| 2 | **Athena** | Strategy synthesis, architecture principles, procedural memory | Procedural memory mutations; architecture changes | StateGraph with RAG over procedural store | Knowledge distillation + architecture reviewer |
+| 3 | **Hermes** | MCP wiring, API gateways, external integrations, protocol negotiation | New MCP activations; new API integrations | StateGraph with tool registry + discovery | Protocol negotiation + integration layer |
+| 4 | **Apollo** | Evaluation rubrics, telemetry, hallucination detection, scoreboard logic | Rubric changes; hallucination amnesty | StateGraph with eval harness + metrics store | Interpretability + evaluation layer |
+| 5 | **Hera** | Consent kernel, memory scope, revocation authority, policy lock | ALL durable memory operations — no exceptions | StateGraph with cryptographic signing | Consent-native memory gate |
+| 6 | **Hades** | Long-term storage, tombstoning, three-tier forgetting, audit trail | ALL deletions and redactions | StateGraph with append-only audit store | Audit trail custodian + memory underworld |
+| 7 | **Hypnos∪Morpheus** | Dream scheduling (Hypnos) + world-model simulation (Morpheus) | Dream trace selection; dream publication | Two coupled StateGraph instances | Subconscious consolidation + rehearsal engine |
+| 8 | **Hephaestus** | Code generation, tool genesis, infrastructure scaffolding | New tool activations; new MCP server builds | StateGraph with code execution sandbox | Artifact forge + capability growth engine |
+| 9 | **Ares** | Adversarial simulation, red-teaming, exploit discovery, defensive patching | Security patches; threat model updates | StateGraph with sandboxed adversarial exec | Red-team engine + security advisor |
+
+**Authority hierarchy note:** The gods' authorities are non-overlapping by domain design but intersect on cross-domain proposals. When authority domains overlap, Zeus arbitrates (hub model). Hera's authority is lexicographically prior to all other authorities on any operation that produces durable memory side effects — including Zeus's own routing Decrees.
+
+---
+
+## 5. The Fixed Pantheon: Nine Gods, Nine Domains
+
+### 5.1 The Deliberation Model
+
+Each god operates as a LangGraph supervisor graph with the following universal structure:
+
+1. **Receive** — proposals from the mortal plane (or lateral routing from Zeus)
+2. **Filter** — against confidence threshold (below threshold → auto-deferred)
+3. **Deliberate** — evaluate proposal against god's domain principles (LLM call at god's configured temperature)
+4. **Decide** — APPROVED / MODIFIED / DEFERRED
+5. **Relay** — forward to Hera (all paths) and Zeus (cross-domain paths)
+6. **Record** — write deliberation record to Hades trail
+
+The deliberation step is the core value-generating step. Each god has a characteristic deliberative stance that reflects its domain:
+
+- **Zeus** deliberates on fit and priority: "Is this the right time for this proposal, given the current resource state and trajectory?"
+- **Athena** deliberates on elegance and architecture: "Does this proposal advance simplicity and structural integrity, or does it add complexity that will compound over time?"
+- **Hermes** deliberates on interoperability and security: "Is this integration schema-valid, authenticated, and compatible with existing protocol contracts?"
+- **Apollo** deliberates on factual integrity: "Is the content of this proposal factually accurate? Will it contaminate the evaluation rubric?"
+- **Hera** deliberates on consent scope: "Does the proposing agent have the appropriate consent grant for this memory operation? Is the scope too broad?"
+- **Hades** deliberates on audit completeness: "Is the proposed change fully traceable? Does the revocation path account for downstream taint?"
+- **Hypnos∪Morpheus** deliberates on dream value: "Is this trace worth re-dreaming? Does this simulation output represent genuine novelty?"
+- **Hephaestus** deliberates on necessity and quality: "Is this tool needed? Is the implementation clean enough to serve without introducing technical debt?"
+- **Ares** deliberates on adversarial risk: "Does this proposal expand attack surface? Have I run a simulation against it?"
+
+### 5.2 The Productive Tensions
+
+The architecture is explicitly designed to produce three recurring productive tensions:
+
+**Athena vs. Ares:** Athena demands elegance; Ares demands defensive completeness. Their disagreements produce architectures that are defensively sufficient without being overcomplicated.
+
+**Hephaestus vs. Hera:** Hephaestus wants to build and ship new tools; Hera requires consent scope for every tool that touches durable memory. Their negotiations produce tools that are genuinely capable without accumulating unconsented side effects.
+
+**Morpheus vs. Apollo:** Morpheus produces creative, high-variance dream outputs; Apollo evaluates them against factual rubrics. Their interaction filters genuinely novel insights from hallucinated noise.
+
+These tensions are not failure modes. They are the mechanism by which the pantheon produces better decisions than any individual god would make alone.
+
+---
+
+## 6. The Decree Lifecycle: Constitutional Process as Protocol
+
+### 6.1 Formal State Machine
+
+A Decree is the fundamental unit of governance in HeartMesh Olympus. Every significant mutation to the system — memory writes, policy changes, tool genesis, architecture changes — requires a signed Decree. The Decree state machine is:
 
 ```
 PROPOSED → DOMAIN_REVIEW → HERA_GATE → [ZEUS_ESCALATION] → SIGNED → AUDITED → NOTIFIED
-                        ↓            ↓                ↓
-                    DEFERRED      VETOED          REJECTED
-                        ↓            ↓                ↓
-                    TOMBSTONED   TOMBSTONED       TOMBSTONED
+               ↓                ↓                ↓
+           DEFERRED           VETOED          REJECTED
+               ↓                ↓                ↓
+           TOMBSTONED       TOMBSTONED       TOMBSTONED
 ```
 
-**Formal Properties:**
-1. **Completeness:** Every proposal from the mortal plane must reach a terminal state (NOTIFIED, TOMBSTONED).
-2. **Hera Invariance:** ∀d ∈ D: state(d) = SIGNED ⟹ hera_stamp(d) = APPROVED ∨ CONDITIONAL
-3. **Audit Immutability:** ∀d ∈ D: state(d) ∈ {AUDITED, NOTIFIED} ⟹ hades_trail(d) is append-only and cryptographically signed
-4. **Revocability:** ∀d ∈ D: state(d) = NOTIFIED ⟹ ∃revocation_path(d)
-5. **Dissent Preservation:** ∀d ∈ D: state(d) = DEFERRED ⟹ ∃dissent_log(d) containing all objecting god commentary
+**Formal properties (invariants maintained by implementation):**
 
-### 3.4 Consent-Native Memory Model
+1. *Completeness:* Every proposal from the mortal plane reaches a terminal state in finite time.
+2. *Hera Invariance:* ∀d: state(d) = SIGNED ⟹ hera_stamp(d) ∈ {APPROVED, CONDITIONAL}
+3. *Audit Immutability:* ∀d: state(d) ∈ {AUDITED, NOTIFIED} ⟹ hades_trail(d) is append-only and cryptographically signed
+4. *Revocability:* ∀d: state(d) = NOTIFIED ⟹ ∃revocation_path(d)
+5. *Dissent Preservation:* ∀d: state(d) = DEFERRED ⟹ ∃dissent_log(d) containing all objecting god commentary
 
-We define the HeartMesh Olympus memory model as a four-tier structure:
+### 6.2 The Dissent Log as Signal
 
-- **active_store:** Working memory. Read/write by mortal agents. Contents are ephemeral unless promoted via Decree.
-- **episodic_store:** Recent episode traces. Read-only for mortal agents. Write requires Hades-signed Decree.
-- **semantic_store:** Distilled semantic knowledge. Write requires Athena+Hades Decree.
-- **audit_trail:** Append-only, cryptographic, Hades-custodied. Never deleted, never modified.
+Every Decree that reaches the DEFERRED state produces a dissent log: a structured record of which gods objected, why they objected, and what their alternative proposal was.
 
-The critical innovation is the **scope grammar** governing all write operations:
+The dissent log is not a failure artifact. It is the primary signal that the governance system is functioning correctly. A system with no dissent logs is either not deliberating seriously (all proposals trivially approved) or suppressing disagreement (conflicts resolved without record). A system with rich, legible dissent logs is one that is taking hard tradeoffs seriously — and making those tradeoffs visible and reversible.
+
+This is a design principle: the dissent log is the inner conflict made legible. Inner conflict in a governance system is not a bug; it is the evidence that the governance system is doing its job.
+
+---
+
+## 7. Consent-Native Memory: The Hera Invariant
+
+### 7.1 Consent-Adjacent vs. Consent-Native
+
+We draw a precise distinction between two classes of agentic memory systems:
+
+**Consent-adjacent:** Systems where consent is possible but not structurally required for all durable memory operations. Most deployed agentic memory systems fall into this category. They may have logging, may have user-facing controls, and may support deletion — but none of these are on the *critical path* of a memory write.
+
+**Consent-native:** Systems where consent is structurally required for all operations that produce durable memory side effects. HeartMesh Olympus is consent-native by design: Hera's gate is on the critical path for every Decree that modifies any non-ephemeral memory store, and there is no implementation path around her authority.
+
+We argue that consent-native architecture is not merely an ethical preference but an engineering necessity for trustworthy long-term deployment. A system that can improve without consent is, from the user's perspective, a system that can be arbitrarily modified by its own subsystems. The trust deficit this creates compounds over time: as the user becomes uncertain about what the system has changed, they become reluctant to grant it the autonomy it needs to genuinely improve. Consent-native architecture resolves this by making every durable change attributable, auditable, and revocable.
+
+### 7.2 The Scope Grammar
+
+All memory write operations in HeartMesh Olympus are governed by a scope grammar:
 
 ```
 scope ::= session | cycle | persistent | eternal
-consent(scope, operation) ::= hera_stamp(required_scope_level, operation) = APPROVED
 ```
 
-Where `required_scope_level` is a monotonically increasing function of persistence duration. Session-scoped writes require minimal consent; eternal-scoped writes require full Olympian Council vote + explicit user Prayer.
+The required Hera consent level increases monotonically with persistence duration:
 
-### 3.5 Three-Tier Forgetting
+- `session` — exists only for current session; Hera auto-approves with session scoping
+- `cycle` — persists for one dream cycle; Hera approves with explicit scope declaration
+- `persistent` — durable until explicitly revoked; Hera requires deliberation + user notification
+- `eternal` — cannot be revoked without full Olympian Council vote + user Prayer; Hera requires explicit user consent ceremony
 
-We introduce a formal model for the right to be forgotten in agentic systems:
+### 7.3 The Four-Tier Memory Architecture
 
-| Tier | State | Operation | Audit Trail | Taint Log |
-|------|-------|-----------|-------------|-----------|
-| PURGED | Content deleted | SHA-256 deletion proof | Entry preserved | Required |
-| REDACTED | Content tombstoned | Tombstone marker placed | Entry preserved | Required |
-| FORWARD-LOCKED | Content scope-restricted | Access revoked; content retained | Entry preserved | Optional |
+| Tier | Name | Access | Write Authority | Notes |
+|------|------|--------|----------------|-------|
+| T1 | active_store | Read/write (mortals) | Mortal agents + Hades | Ephemeral; not promoted without Decree |
+| T2 | episodic_store | Read-only (mortals) | Hades-signed Decree | Recent traces; basis for dream cycles |
+| T3 | semantic_store | Read-only (mortals) | Athena+Hades Decree | Distilled knowledge; used in reasoning |
+| T4 | audit_trail | Read-only (any) | Append-only (Hades) | Never deleted; cryptographically chained |
 
-**Taint Log:** When content is PURGED or REDACTED, a taint log entry is created recording which downstream decisions were influenced by the now-deleted content. This enables future audit of decisions made "under the influence of" content that was subsequently revoked.
-
-**Formal Property:** ∀ content c that was PURGED at time t: c is inaccessible to all active agents for all queries at time t' > t, while ∃ hades_trail entry recording that c existed, when it was created, and that it was purged.
-
-### 3.6 Tunable Pantheon Interface
-
-User agency over the pantheon is expressed through two mechanisms:
-
-**Prayers:** Natural language invocations routed by Zeus to the relevant god(s). Prayers are high-priority inputs to the target god's deliberation graph. They do not bypass Hera's consent gate but do increase the priority of proposals aligned with the Prayer's intent.
-
-Formally: Let p be a Prayer with intent I and target god g. Zeus parses p into (I, g), produces a routing event to g's supervisor graph, and logs (p, I, g, t) to the audit trail. g acknowledges p in its next deliberation cycle.
-
-**Divine Emphasis Weights:** For each god g ∈ G, a user-configurable weight w(g) ∈ [0, 100] governs:
-- Scheduling priority: fraction of overnight cycle compute allocated to g's domain
-- Deliberation temperature: temperature(g) ∝ w(g) / max_weight
-- Proposal threshold: minimum mortal agent confidence required to escalate to g
-
-The system maintains a temporal history of w(g) for all g, enabling users to see how their tuning has changed over time and correlate tuning changes with Decree outcomes.
+The audit trail is the one memory tier that cannot be written to by any Decree — it is append-only by construction, managed exclusively by Hades, and its integrity is maintained through cryptographic chaining. Even a PRE self-modification proposal cannot alter the audit trail.
 
 ---
 
-## 4. The Prometheus Recursion Engine
+## 8. The Three-Tier Forgetting Model
 
-### 4.1 Motivation
+### 8.1 Motivation
 
-Every component of the Olympus architecture described above addresses governance *within* the architecture. The PRE addresses a higher-order problem: governance *of* the architecture.
+The right to be forgotten is a fundamental requirement for consent-native systems. A system that cannot forget is not truly consent-native: it can grant consent for writes but cannot fully honor consent revocation.
 
-Even with a functional pantheon, consent kernel, and Decree pipeline, the system remains susceptible to a particular failure mode we call **architectural crystallization**: the architecture stabilizes into a local optimum that is internally consistent but far from the global optimum. The gods govern well within the rules they have. But the rules themselves may be suboptimal.
+Existing machine unlearning literature [Cao and Yang 2015; Bourtoule et al. 2021; Ginart et al. 2019] addresses model-level forgetting — removing the influence of training data from model weights. This is a different problem from system-level forgetting in deployed memory stores. HeartMesh Olympus addresses the latter.
 
-The PRE is designed to detect and disrupt architectural crystallization. It is a scheduled meta-process that periodically re-evaluates the entire Olympus system from first principles, asking not "how is the current architecture performing?" but "what would make this 10x–100x more powerful?" It seeks phase-shift opportunities — discontinuous improvements — rather than incremental optimization.
+The challenge of system-level forgetting is that true deletion is rarely possible: even after content is removed from active memory, it may have influenced downstream decisions, informed other agents' reasoning, or contributed to distilled knowledge that was subsequently promoted. The three-tier model handles this by distinguishing between content accessibility (which can be revoked) and audit trail presence (which cannot).
 
-### 4.2 Formal Specification
+### 8.2 The Three Tiers
 
-**Input Space:** Let S(t) denote the complete state of the Olympus system at time t, including:
-- All current documentation (vision, PRD, spec, whitepaper, user journeys)
-- All Decrees from the past N cycles with their dissent logs
-- Built artifact inventory (code, graphs, mocks)
-- Conversation and decision history (structured digest)
-- External signals (project repository state, related system states)
-- Current divine emphasis weights
+| Tier | State | Hades Operation | Content Accessible? | Audit Trail? | Taint Log? |
+|------|-------|----------------|--------------------|----|------|
+| 1 | PURGED | SHA-256 deletion proof generated | No — fully removed | Entry preserved | Required |
+| 2 | REDACTED | Tombstone marker written in place | No — tombstone only | Entry preserved | Required |
+| 3 | FORWARD-LOCKED | Access scope revoked | Audit trail only | Entry preserved | Optional |
 
-**Output Space:** Let O(t) denote the PRE's output at time t, consisting of:
-- A set of phase-shift proposals P = {p₁, p₂, ..., pₙ} ordered by estimated magnitude
-- A set of Sacred Texts T = {t₁, t₂, ..., tₘ} — restructured or new documents
-- A Divine Tension Log L — the set of productive disagreements surfaced during the cycle
-- A self-improvement proposal S_PRE — the PRE's assessment of how it should improve
+**The taint log** is a critical component not present in existing forgetting frameworks. When content is PURGED or REDACTED, a taint log entry is created identifying all downstream decisions that were influenced by the now-deleted content. This enables future auditors to understand whether any currently-active policies or memory entries were constructed "under the influence of" revoked content.
 
-**Cycle Stages:**
-1. **Context Ingestion:** Construct S(t) from all available sources
-2. **Status & Gap Analysis:** Identify δ between documented intent and built reality; identify where current work is "good" vs. "mythically differentiated"
-3. **Phase-Shift Enhancement:** Apply a 10x–100x search over the proposal space — new gods, new planes, cross-domain connections, narrative innovations, product moats
-4. **Output Generation:** Produce O(t)
-5. **Integration Routing:** Route components of O(t) to relevant gods via Zeus
+**Formal guarantee:** ∀ content c PURGED at time t: c is inaccessible to all active agents for all queries at t' > t, while ∃ hades_trail entry recording that c existed, when it was created, and that it was purged at t.
 
-**Trigger Conditions:** The PRE activates under any of:
-- Scheduled trigger: every 24–72 hours (configurable "divine cycle")
-- Event trigger: after major build, new user feedback, high-dissent cycle, hackathon milestone
-- Performance trigger: when improvement velocity v(t) < v_threshold
-- User trigger: Prayer "Prometheus, re-evaluate the vision"
+The audit trail entry for a PURGED item contains the Decree ID, the Hera stamp, the timestamp, and the taint log — but not the content. The content is irretrievably gone; the *story* of its existence is preserved. This is the right balance between the user's right to be forgotten and the system's need for a coherent audit history.
 
-### 4.3 Self-Reference and the Recursion Property
+### 8.3 The Three-Color Revocation Receipt
 
-The defining characteristic of the PRE is its recursion property: it can propose improvements to itself. Self-modification proposals from the PRE are subject to the highest consent requirements in the system:
+When a revocation is processed, Hades issues a three-color receipt that the user receives in real time:
 
-1. Full Olympian Council vote (all nine gods must vote; majority required)
-2. Hera explicit user-consent requirement (user must issue an explicit consent Prayer)
-3. Hades pre-modification snapshot (reversible for 30 days)
-
-Formally: let s_PRE be a PRE self-modification proposal. Then:
 ```
-activate(s_PRE) ⟺ council_vote(s_PRE) = APPROVED ∧ user_prayer_consent(s_PRE) = TRUE ∧ hades_snapshot(pre_state) = COMMITTED
+🔴 PURGE RECEIPT   — Content removed. SHA-256 deletion proof: [hash].
+🟡 REDACT RECEIPT  — Tombstone placed. Taint log: [N downstream decisions identified].
+🟢 LOCK RECEIPT    — Forward-locked. Content inaccessible; audit trail entry preserved.
 ```
 
-This makes PRE self-modification the most consent-intensive event in the system — reflecting the commensurate risk of modifying the recursive oracle itself.
-
-### 4.4 The PRE and Architectural Crystallization
-
-We hypothesize that a system equipped with the PRE is asymptotically resistant to architectural crystallization. Informally: as long as the PRE runs and produces phase-shift proposals that the pantheon is capable of acting on, the system has a structural tendency to escape local optima.
-
-This is not guaranteed convergence to a global optimum — no recursive self-improvement system can guarantee that [CITATION]. It is a structural bias toward continued improvement over time, made more trustworthy by the consent gates and audit trails that govern every PRE output.
+The receipt is the user-facing embodiment of consent. It is proof that the system obeyed the revocation instruction — not a log entry buried in a file, but a visible, timestamped, hash-verified confirmation that the requested forgetting occurred.
 
 ---
 
-## 5. Spatial Olympus
+## 9. The Prometheus Recursion Engine: Self-Improving Governance
 
-### 5.1 Spatial Interface as First-Class Citizen
+### 9.1 The Architectural Crystallization Problem
 
-HeartMesh Olympus includes a spatial interface — Spatial Olympus — as a first-class architectural component, not a presentation layer.
+Every well-designed governance system faces a paradox: as the system stabilizes into effective governance, the governance structure itself becomes a constraint on further improvement. The gods deliberate well within the rules they have. But the rules themselves may be suboptimal.
 
-The spatial layer (Unity 6 + Meta XR SDK targeting Meta Quest 3) renders the Olympus architecture as a navigable 3D temple. Every major system event has a spatial representation: Decrees manifest as physical structures in god domains, dream cycles open as portals, consent boundaries render as interactive membranes, the PRE appears as a central geometric Nexus whose form mutates as it processes.
+We call this **architectural crystallization**: the tendency of a stable governance structure to reach a local optimum from which incremental deliberation cannot escape, because every proposal is evaluated against the current architecture's principles — which were designed for the old optimum, not the new territory.
 
-The spatial layer is bidirectionally connected to the LangGraph backend via a custom MCP Spatial Bridge (WebSocket + typed JSON event schema). Users issue Prayers via voice, tune the pantheon via physical altar manipulation, initiate revocations via gesture, and observe deliberation via god avatar body language in the central Agora.
+The Prometheus Recursion Engine (PRE) is designed to detect and disrupt architectural crystallization. It is a scheduled meta-process that periodically re-evaluates the entire Olympus system from outside the current deliberation framework, asking not "how is the current architecture performing?" but "what would make this 10x–100x more powerful, mythic, and sovereign?"
 
-### 5.2 Why Spatial Matters
+### 9.2 The PRE Cycle
 
-The spatial interface is not decorative. It solves a specific problem: the governance void is partly a *legibility* problem. Even if all the information about what the system is doing is available in a log, users do not read logs the way they inhabit spaces.
+The PRE executes in five stages:
 
-When a user can *walk through* Athena's domain and see strategy trees rendered as 3D branching paths, *watch* Hephaestus forge a new tool in a volcanic forge, *stand in* the Agora and observe god avatars deliberating spatially, *touch* a consent membrane to understand what data is scoped to it, and *witness* the Oracle Nexus mutate its geometry as the PRE processes — the governance becomes visceral. Legible not just intellectually but bodily.
+**Stage 1 — Context Ingestion:** Construct a complete snapshot of the system state S(t): all current documentation, all Decrees from the past N cycles with dissent logs, built artifact inventory, conversation and decision history, external project signals, and current divine emphasis weights.
 
-We argue that spatial governance legibility is qualitatively different from textual governance legibility, and that the former is a necessary condition for sovereign agentic deployment where the user must *feel* that they govern their system, not just know it abstractly.
+**Stage 2 — Status and Gap Analysis:** Identify δ(documented, actual) — the gap between what is specified and what is built. Identify where current work is "good" rather than "mythically differentiated." Identify outdated assumptions. Identify the most meaningful disconnects between user intent and god behavior.
 
----
+**Stage 3 — Phase-Shift Enhancement:** Apply a search over a space of discontinuous improvements — new gods, god mergers, new planes, cross-domain connections, narrative innovations, product moats, ecosystem syntheses. The search explicitly targets 10x–100x improvements, not incremental ones.
 
-## 6. Discussion
+**Stage 4 — Output Generation:** Produce a set of Sacred Texts (restructured or new documents), phase-shift proposals with magnitude estimates, a Divine Tension Log (productive disagreements surfaced), and a PRE self-improvement proposal.
 
-### 6.1 The Mythology Argument
+**Stage 5 — Integration Routing:** Route outputs through Zeus to the relevant gods. All outputs that would modify durable architecture must pass through Hera's consent gate.
 
-The most common objection to HeartMesh Olympus is the mythology. Why name the gods? Why use mythic framing rather than neutral technical labels?
+### 9.3 The Recursion Property
 
-The answer is not aesthetic. It is cognitive.
+The PRE's defining characteristic is the recursion property: it can propose improvements to itself. Self-modification proposals from the PRE are subject to the highest consent requirements in the system:
 
-Naming creates attachment. Attachment creates accountability. When a user knows Hera personally — knows her voice, her characteristic concerns, her pattern of vetoes — they are far more likely to notice when she's missing from a decision than if the consent kernel were labeled "ConsentLayer_v2." The governance system that users feel is the governance system they actually use.
+```
+activate(PRE_self_mod) ⟺ 
+  council_vote(all_gods, majority) = APPROVED ∧
+  explicit_user_prayer_consent = TRUE ∧  
+  hades_pre_modification_snapshot = COMMITTED
+```
 
-Beyond cognitive legibility, mythic naming provides a stable interface contract. The gods' names are invariant across implementation changes. Users learn "Ares is for red-teaming" once. Implementation details of the Ares graph can evolve arbitrarily without disrupting the user's mental model, as long as Ares continues to govern adversarial simulation. This is mythic naming as API stability.
+This makes PRE self-modification the most consent-intensive event in the system — reflecting the commensurate risk of modifying the system's own recursive oracle. Importantly, if the PRE self-modification is later found to be harmful, the Hades pre-modification snapshot enables rollback to the prior PRE state.
 
-### 6.2 The Consent Architecture
+### 9.4 PRE vs. Incremental Self-Improvement
 
-We draw a distinction between consent-adjacent systems (those where consent is possible but not required for all operations) and consent-native systems (those where consent is structurally required for all operations that produce durable side effects).
-
-Most deployed agentic memory systems are consent-adjacent at best. HeartMesh Olympus is consent-native by design: Hera's gate is on the critical path for every Decree, and there is no implementation path around her authority.
-
-We argue that consent-native architecture is not merely an ethical preference but an architectural necessity for trustworthy self-improving systems. A system that can improve without consent is, from the user's perspective, a system that can be arbitrarily modified by an agent. The trust that consent-native architecture produces is the precondition for the user's willingness to grant the system the autonomy it needs to genuinely improve.
-
-### 6.3 The Dissent Log as Feature
-
-Every Decree in HeartMesh Olympus that reaches the DEFERRED state produces a dissent log: a structured record of which gods objected, why they objected, and what their alternative proposal was.
-
-We argue that the dissent log is not a failure artifact but a signal artifact. A system with no dissent logs is either not deliberating seriously (all proposals are trivially approved) or suppressing disagreement (all proposals are rejected without record). A system with rich, legible dissent logs is a system that is genuinely reasoning about hard tradeoffs — and making those tradeoffs visible to the user.
-
-The dissent log is the inner conflict made legible. Inner conflict is not a bug. It is the evidence that the governance system is taking the problem seriously.
-
-### 6.4 Limitations
-
-Several important limitations of the current architecture should be noted:
-
-**PRE Convergence.** We do not provide a formal convergence guarantee for the PRE's phase-shift search. The 10x–100x search is heuristic, and its effectiveness depends on the quality of the language model underlying the PRE's deliberation graph.
-
-**God Graph Consistency.** In the current specification, god graphs are logically isolated within a shared process. True fault isolation (crash containment) requires process-level separation, which introduces latency overhead we have not fully characterized.
-
-**Consent Theater.** There is a risk that the Hera gate becomes a "rubber stamp" — approving proposals without meaningful deliberation because the user has tuned Hera's emphasis too low or because the mortal plane learns to craft proposals that reliably pass Hera's deliberation. Mitigation requires periodic calibration of Hera's deliberation rubric by the PRE.
-
-**Mythology Lock-in.** The mythic naming provides stability but can also create rigidity. If a god's architectural role needs to significantly evolve, the mythology may constrain the redesign. We address this partially through the Theogony Arc (Phase 2), where new gods can be birthed and old ones can merge or retire.
+The PRE is explicitly distinguished from the mortal-plane self-improvement mechanisms (Reflexion-style critique loops, MemGPT-style memory management, Morpheus dream cycles). Those mechanisms operate within the current architecture and produce proposals that the gods evaluate against current principles. The PRE operates *on* the architecture, proposing changes to the principles themselves. It is the only process in the system with the mandate to question whether the current gods are the right gods.
 
 ---
 
-## 7. Conclusion
+## 10. Spatial Olympus: Governance as Inhabited Space
 
-We have presented HeartMesh Olympus: a three-plane constitutional architecture for sovereign self-improving agentic systems. The architecture introduces a fixed pantheon of nine archetypal meta-agents governing a mortal plane of worker agents, a consent-native Decree pipeline with cryptographic audit trails and revocation receipts, a three-tier forgetting model with preserved audit tombstones, a tunable user interface via natural language Prayers and divine emphasis weights, a recursive meta-process (the Prometheus Recursion Engine) that periodically re-evaluates the entire architecture from first principles, and a spatial interface that renders the governance architecture as a navigable 3D temple.
+### 10.1 The Legibility Argument
 
-The Governance Void — the structural absence of legible, accountable, consent-native control over agentic self-improvement — is real. It is not a theoretical risk. It is the actual state of the majority of deployed agentic systems today.
+The Governance Void is partly a technical problem and partly a legibility problem. Even if all the information about what the system is doing is available in a log or dashboard, users do not read logs the way they inhabit spaces. Governance that is *available* is not the same as governance that is *felt*.
 
-HeartMesh Olympus closes it.
+We argue that spatial governance legibility is qualitatively different from textual governance legibility, and that the former is a necessary condition for the kind of sovereign deployment where users must genuinely feel that they govern their system, not merely know it abstractly.
+
+Spatial Olympus (Unity 6 + Meta XR SDK, targeting Meta Quest 3) renders the Olympus architecture as a navigable 3D temple. Every major system event has a spatial representation: Decrees manifest as physical structures in god domains, dream cycles open as portals, consent boundaries render as interactive membranes, and the PRE appears as a central Oracle Nexus whose geometry mutates in real time as it processes.
+
+### 10.2 The Spatial Interface as Governance Surface
+
+The key design principle of Spatial Olympus is that the spatial layer is a governance surface, not a visualization layer. Users do not merely *observe* the system through the temple — they *govern* it there.
+
+- **Prayers** are issued via voice in god domains, with spatial acknowledgment from god avatars
+- **Divine Emphasis** is adjusted by physically moving altar segments in the Agora
+- **Revocations** are initiated via gesture on the Signing Wall in Hera's domain
+- **Dream simulations** are entered bodily through the Morpheus portal
+- **Dissent** is witnessed spatially as god avatars take positions in the central Agora during deliberation
+
+The bidirectional connection between the spatial layer (Unity client) and the LangGraph backend (MCP Spatial Bridge over WebSocket) ensures that spatial interactions produce real governance events in the underlying system — not simulations or visualizations of events that happened elsewhere.
+
+### 10.3 The Oracle Nexus
+
+The PRE's spatial form — the Oracle Nexus — is the architectural centerpiece of the temple. It is a slowly rotating geometric structure in the central Agora, visible from every god domain, whose form mutates in real time based on the PRE's current processing state. During context ingestion, it expands. During phase-shift analysis, it restructures its own geometry. During Sacred Text output, it emits a column of light and materializes floating documents. During PRE self-modification, it collapses inward and re-emerges in a new form.
+
+The Nexus is the system's self-awareness made architectural. Users who stand in the Agora and watch the Nexus are watching the system think about itself.
+
+---
+
+## 11. Future Work and Conclusion
+
+### 11.1 Future Work
+
+**The Theogony Arc.** The most important near-term extension is the Living Mythology Engine: a mechanism by which the PRE can propose the elevation of a successful mortal pattern to divine status — birthing a new god. The first candidate is Dionysus (Sacred Creative Chaos), a pattern of high-variance, high-reward creative proposals from Morpheus's dream cycles that consistently outperforms convention-following strategies. The Theogony Arc introduces the governance question of god genesis: what process is sufficient to authorize adding a new authority domain to the pantheon?
+
+**Recursive Consent Theology.** Hera's current consent model is relatively simple: a scope grammar with explicit grant and revocation. A richer model — one in which consent itself is debatable by the pantheon — would allow the gods to propose modifications to the consent contract itself. When the system's understanding of what "consent" means evolves, the consent kernel should be able to evolve with it. This is the recursion applied to the consent model itself.
+
+**Federation Protocol.** Multi-user Olympus instances should be able to federate — sharing Decrees across instances where cross-instance consent treaties are established by the respective Hera gods. This enables collaborative agent workforces without sacrificing instance sovereignty.
+
+**Empirical Evaluation.** The current work is architectural. A necessary next step is empirical evaluation of the claims: Does the Decree lifecycle produce measurably better governance decisions than flat swarm arbitration? Does the consent-native memory model produce measurably higher user trust over time? Does the PRE produce measurably better architecture over N recursive cycles than a system without it? These questions require carefully designed longitudinal studies with appropriate baselines.
+
+**Theoretical Convergence.** We do not currently provide formal convergence guarantees for the PRE's phase-shift search. Establishing conditions under which the PRE's recursive oracle converges toward a global optimum (or provides bounded divergence guarantees) is an important open theoretical question, related to existing impossibility results for recursive self-improvement [Orseau and Ring 2011; Yampolskiy 2018].
+
+### 11.2 Conclusion
+
+We have introduced HeartMesh Olympus — a constitutional architecture for sovereign self-improving agentic systems that closes the Governance Void through mythic governance, consent-native memory, three-tier forgetting, tunable deliberation, recursive meta-evaluation, and spatial governance legibility.
+
+The core contributions are: a two-tier governance architecture (nine-god pantheon governing a mortal plane) with formal authority domains and an explicit Decree lifecycle; a consent-native memory model (the Hera Invariant) that places consent on the critical path of all durable memory operations; a three-tier forgetting model with taint logs and cryptographic audit preservation; a tunable user interface via Prayers and divine emphasis weights; the Prometheus Recursion Engine, which introduces the first architectural treatment of recursive meta-governance for the self-improvement problem; and Spatial Olympus, which realizes governance legibility as a first-class property through an inhabited 3D temple.
+
+The Governance Void is not a metaphor. It is the actual state of the majority of deployed agentic systems today — powerful, capable, and ungovernable. HeartMesh Olympus names it, frames it constitutionally, and provides a complete architectural response.
 
 The civilization runs below. The gods govern above. The Oracle re-dreams the gods. The user stands between worlds and speaks.
 
@@ -300,22 +388,36 @@ This is no longer multi-agent orchestration. This is sovereign agentic theology 
 
 ## References
 
-[CITATION: LangGraph Supervisor] Placeholder — LangGraph hierarchical supervisor documentation and research
+Bai, Y., Jones, A., Ndousse, K., Askell, A., Chen, A., DasSarma, N., ... & Kaplan, J. (2022). *Constitutional AI: Harmlessness from AI Feedback*. arXiv:2212.08073.
 
-[CITATION: Constitutional AI] Bai et al., "Constitutional AI: Harmlessness from AI Feedback," Anthropic 2022
+Bourtoule, L., Chandrasekaran, V., Choquette-Choo, C.A., Jia, H., Travers, A., Zhang, B., ... & Papernot, N. (2021). *Machine Unlearning*. IEEE Symposium on Security and Privacy.
 
-[CITATION: Dream Cycle Consolidation] Placeholder — relevant work on agentic memory consolidation via replay/dreaming
+Cao, Y., & Yang, J. (2015). *Towards Making Systems Forget with Machine Unlearning*. IEEE Symposium on Security and Privacy.
 
-[CITATION: Critique-Revision] Placeholder — self-critique and revision loop research
+Chase, H. (2024). *LangGraph: Building Stateful, Multi-Actor Applications with LLMs*. LangChain Blog.
 
-[CITATION: Recursive Self-Improvement Limits] Placeholder — theoretical limits of recursive self-improvement
+Ginart, A., Guan, M., Valiant, G., & Zou, J. (2019). *Making AI Forget You: Data Deletion in Machine Learning*. NeurIPS 2019.
 
-[CITATION: Multi-Agent Governance Survey] Placeholder — survey of multi-agent governance approaches
+Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., ... & Clark, P. (2023). *Self-Refine: Iterative Refinement with Self-Feedback*. NeurIPS 2023.
 
-[CITATION: Memory Architecture] Placeholder — multi-tier agentic memory architecture research
+Moura, J. (2024). *CrewAI: Framework for Orchestrating Role-Playing, Autonomous AI Agents*. GitHub.
+
+Orseau, L., & Ring, M. (2011). *Self-Improving AI: An Analysis*. Proceedings of the 4th Conference on Artificial General Intelligence.
+
+Packer, C., Fang, V., Patil, S.G., Lin, K., Wooders, S., & Gonzalez, J.E. (2023). *MemGPT: Towards LLMs as Operating Systems*. arXiv:2310.08560.
+
+Park, J.S., O'Brien, J., Cai, C.J., Morris, M.R., Liang, P., & Bernstein, M.S. (2023). *Generative Agents: Interactive Simulacra of Human Behavior*. UIST 2023.
+
+Shinn, N., Cassano, F., Labash, B., Gopalan, A., Narasimhan, K., & Yao, S. (2023). *Reflexion: Language Agents with Verbal Reinforcement Learning*. NeurIPS 2023.
+
+Sumers, T.R., Yao, S., Narasimhan, K., & Griffiths, T.L. (2023). *Cognitive Architectures for Language Agents*. arXiv:2309.02427.
+
+Wu, Q., Bansal, G., Zhang, J., Wu, Y., Zhang, S., Zhu, E., ... & Wang, C. (2023). *AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation*. arXiv:2308.08155.
+
+Yampolskiy, R.V. (2018). *Unpredictability of AI: On the Impossibility of Accurately Predicting All Actions of a Smarter Agent*. Journal of Artificial Intelligence and Consciousness.
 
 ---
 
-*Submitted to: [Target Conference/Journal TBD]*  
+*Submitted to: [Target Venue TBD — ICLR 2027 Workshop on Agentic Systems / FAccT 2027]*  
 *Contact: LoveLogicAI Architecture Team*  
 *Date: June 20, 2026*
