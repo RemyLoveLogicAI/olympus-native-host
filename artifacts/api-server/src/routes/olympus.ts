@@ -1,0 +1,288 @@
+import { Router, type IRouter } from "express";
+import { eq, desc, and } from "drizzle-orm";
+import { db, godsTable, decreesTable, eventsTable, dreamEntriesTable } from "@workspace/db";
+import {
+  GetBootStateResponse,
+  ListGodsResponse,
+  ListEventsResponse,
+  ListDecreesResponse,
+  GetMorningBriefResponse,
+  SubmitPrayerResponse,
+  GetDreamLogResponse,
+  GetOlympusSummaryResponse,
+  ListEventsQueryParams,
+  ListDecreesQueryParams,
+  EmitEventBody,
+  CreateDecreeBody,
+  UpdateDecreeBody,
+  UpdateDecreeParams,
+} from "@workspace/api-zod";
+
+const router: IRouter = Router();
+
+// ── In-memory boot state (advances on /boot-advance calls) ──────────────────
+const STAGE_ORDER = ["WAKE", "SUMMON", "ORIENT", "RECALL", "BRIEF", "READY"] as const;
+const STAGE_MESSAGES: Record<string, string> = {
+  WAKE:   "System kernel initializing. Memory subsystems online.",
+  SUMMON: "Calling gods to council. Pantheon assembling.",
+  ORIENT: "Gods loading domain state and last-cycle context.",
+  RECALL: "Morpheus surfacing dream candidates. Memory sync.",
+  BRIEF:  "Morning Brief generating. Zeus reviewing overnight decrees.",
+  READY:  "Olympus is live. All systems operational.",
+};
+
+let bootStageIndex = 5; // start READY for immediate use
+let bootCompletedAt: string | null = new Date().toISOString();
+
+// ── GET /olympus/boot-state ─────────────────────────────────────────────────
+router.get("/olympus/boot-state", async (_req, res) => {
+  const gods = await db.select().from(godsTable);
+  const onlineCount = gods.filter(g => g.status !== "blocked").length;
+  const stage = STAGE_ORDER[bootStageIndex];
+  const data = GetBootStateResponse.parse({
+    stage,
+    stageIndex: bootStageIndex,
+    progress: (bootStageIndex + 1) / STAGE_ORDER.length,
+    message: STAGE_MESSAGES[stage],
+    completedAt: bootCompletedAt,
+    godsOnline: onlineCount,
+    workersActive: 23,
+  });
+  res.json(data);
+});
+
+// ── GET /olympus/gods ───────────────────────────────────────────────────────
+router.get("/olympus/gods", async (_req, res) => {
+  const gods = await db.select().from(godsTable);
+  const data = ListGodsResponse.parse(gods.map(g => ({
+    ...g,
+    lastDecision: g.lastDecision ?? null,
+    lastDecisionTime: g.lastDecisionTime ?? null,
+  })));
+  res.json(data);
+});
+
+// ── GET /olympus/events ─────────────────────────────────────────────────────
+router.get("/olympus/events", async (req, res) => {
+  const query = ListEventsQueryParams.parse(req.query);
+  const limit = query.limit ?? 50;
+
+  let rows;
+  if (query.surface) {
+    rows = await db.select().from(eventsTable)
+      .where(eq(eventsTable.surface, query.surface))
+      .orderBy(desc(eventsTable.timestamp))
+      .limit(limit);
+  } else {
+    rows = await db.select().from(eventsTable)
+      .orderBy(desc(eventsTable.timestamp))
+      .limit(limit);
+  }
+  const data = ListEventsResponse.parse(rows.map(r => ({ ...r, god: r.god ?? null })));
+  res.json(data);
+});
+
+// ── POST /olympus/events ────────────────────────────────────────────────────
+router.post("/olympus/events", async (req, res) => {
+  const body = EmitEventBody.parse(req.body);
+  const GOD_COLORS: Record<string, string> = {
+    zeus: "#EBCB8B", hera: "#D08770", athena: "#A3BE8C",
+    hephaestus: "#D08770", hermes: "#88C0D0", apollo: "#EBCB8B",
+    morpheus: "#B48EAD", hades: "#4C566A", ares: "#BF616A",
+  };
+  const id = `evt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const now = new Date().toISOString();
+  const color = (body.god && GOD_COLORS[body.god]) ?? "#88C0D0";
+
+  await db.insert(eventsTable).values({
+    id, type: body.type, surface: body.surface, content: body.content,
+    god: body.god ?? null, color, timestamp: now, isAnomaly: false,
+  });
+
+  const [row] = await db.select().from(eventsTable).where(eq(eventsTable.id, id));
+  res.status(201).json({ ...row, god: row.god ?? null });
+});
+
+// ── GET /olympus/decrees ────────────────────────────────────────────────────
+router.get("/olympus/decrees", async (req, res) => {
+  const query = ListDecreesQueryParams.parse(req.query);
+  const limit = query.limit ?? 20;
+
+  const conditions = [];
+  if (query.god) conditions.push(eq(decreesTable.god, query.god));
+  if (query.state) conditions.push(eq(decreesTable.state, query.state));
+
+  const rows = conditions.length > 0
+    ? await db.select().from(decreesTable).where(and(...conditions)).orderBy(desc(decreesTable.proposedAt)).limit(limit)
+    : await db.select().from(decreesTable).orderBy(desc(decreesTable.proposedAt)).limit(limit);
+
+  const data = ListDecreesResponse.parse(rows.map(r => ({
+    ...r,
+    heraStamp: r.heraStamp ?? null,
+    dissent: r.dissent ?? null,
+    signedAt: r.signedAt ?? null,
+    revocationColor: r.revocationColor ?? null,
+  })));
+  res.json(data);
+});
+
+// ── POST /olympus/decrees ───────────────────────────────────────────────────
+router.post("/olympus/decrees", async (req, res) => {
+  const body = CreateDecreeBody.parse(req.body);
+  const id = `dcr-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const now = new Date().toISOString();
+
+  await db.insert(decreesTable).values({
+    id, god: body.god, domain: body.domain, content: body.content,
+    state: "PROPOSED", heraStamp: null, dissent: null,
+    consentScope: body.consentScope, proposedAt: now,
+    signedAt: null, revocationColor: null,
+  });
+
+  const [row] = await db.select().from(decreesTable).where(eq(decreesTable.id, id));
+  res.status(201).json({
+    ...row,
+    heraStamp: row.heraStamp ?? null,
+    dissent: row.dissent ?? null,
+    signedAt: row.signedAt ?? null,
+    revocationColor: row.revocationColor ?? null,
+  });
+});
+
+// ── PATCH /olympus/decrees/:id ──────────────────────────────────────────────
+router.patch("/olympus/decrees/:id", async (req, res) => {
+  const { id } = UpdateDecreeParams.parse(req.params);
+  const body = UpdateDecreeBody.parse(req.body);
+
+  const updates: Partial<typeof decreesTable.$inferInsert> = {};
+  if (body.state !== undefined) updates.state = body.state;
+  if (body.heraStamp !== undefined) updates.heraStamp = body.heraStamp;
+  if (body.dissent !== undefined) updates.dissent = body.dissent;
+  if (body.revocationColor !== undefined) updates.revocationColor = body.revocationColor;
+  if (body.state === "SIGNED") updates.signedAt = new Date().toISOString();
+
+  await db.update(decreesTable).set(updates).where(eq(decreesTable.id, id));
+  const [row] = await db.select().from(decreesTable).where(eq(decreesTable.id, id));
+  if (!row) { res.status(404).json({ error: "Decree not found" }); return; }
+
+  res.json({
+    ...row,
+    heraStamp: row.heraStamp ?? null,
+    dissent: row.dissent ?? null,
+    signedAt: row.signedAt ?? null,
+    revocationColor: row.revocationColor ?? null,
+  });
+});
+
+// ── GET /olympus/morning-brief ──────────────────────────────────────────────
+router.get("/olympus/morning-brief", async (_req, res) => {
+  const decrees = await db.select().from(decreesTable).orderBy(desc(decreesTable.proposedAt));
+  const signed = decrees.filter(d => d.state === "SIGNED");
+  const blocked = decrees.filter(d => d.state === "VETOED" || d.state === "REJECTED");
+  const pending = decrees.filter(d => ["PROPOSED", "DOMAIN_REVIEW", "HERA_GATE"].includes(d.state));
+  const heraBlocked = decrees.filter(d => d.state === "HERA_GATE").length;
+
+  const dreams = await db.select().from(dreamEntriesTable).orderBy(desc(dreamEntriesTable.dreamedAt)).limit(5);
+
+  const data = GetMorningBriefResponse.parse({
+    cycleId: `cycle-${new Date().toISOString().slice(0, 10)}`,
+    dreamDuration: "6h 42m",
+    dreamsRun: dreams.length,
+    dreamsConverged: dreams.filter(d => d.confidence > 0.7).length,
+    proposed: decrees.length,
+    signed: signed.length,
+    blocked: blocked.length,
+    pendingReview: pending.length,
+    signedDecrees: signed.slice(0, 5).map(r => ({
+      ...r,
+      heraStamp: r.heraStamp ?? null,
+      dissent: r.dissent ?? null,
+      signedAt: r.signedAt ?? null,
+      revocationColor: r.revocationColor ?? null,
+    })),
+    pendingItems: pending.slice(0, 3).map(d => ({
+      id: d.id,
+      description: d.content.slice(0, 80),
+      type: "decree",
+    })),
+    heraBlocked,
+    oraclePulse: "Elevated creative signal. Sub-agent coalition forming.",
+    generatedAt: new Date().toISOString(),
+  });
+  res.json(data);
+});
+
+// ── POST /olympus/prayer ────────────────────────────────────────────────────
+router.post("/olympus/prayer", async (req, res) => {
+  const body = req.body as { text: string; targetGod?: string };
+  const text = (body.text ?? "").toLowerCase();
+
+  let routedTo = "hermes";
+  let message = "Prayer received and routed via Hermes.";
+  let decreePending = false;
+
+  if (text.includes("decree") || text.includes("approve") || text.includes("sign")) {
+    routedTo = "zeus"; message = "Routed to Zeus for council deliberation."; decreePending = true;
+  } else if (text.includes("ethic") || text.includes("consent") || text.includes("scope")) {
+    routedTo = "hera"; message = "Hera is reviewing the ethical dimensions.";
+  } else if (text.includes("worker") || text.includes("forge") || text.includes("task")) {
+    routedTo = "hephaestus"; message = "Hephaestus is dispatching to the forge.";
+  } else if (text.includes("dream") || text.includes("simulate") || text.includes("scenario")) {
+    routedTo = "morpheus"; message = "Morpheus will dream this scenario tonight."; decreePending = true;
+  } else if (text.includes("oracle") || text.includes("predict") || text.includes("signal")) {
+    routedTo = "apollo"; message = "Apollo reads the auguries. Signal pending.";
+  } else if (body.targetGod) {
+    routedTo = body.targetGod;
+    message = `Prayer delivered to ${body.targetGod}.`;
+  }
+
+  const data = SubmitPrayerResponse.parse({
+    acknowledged: true,
+    routedTo,
+    message,
+    decreePending,
+  });
+  res.json(data);
+});
+
+// ── GET /olympus/dream-log ──────────────────────────────────────────────────
+router.get("/olympus/dream-log", async (_req, res) => {
+  const rows = await db.select().from(dreamEntriesTable).orderBy(desc(dreamEntriesTable.dreamedAt)).limit(20);
+  const data = GetDreamLogResponse.parse(rows);
+  res.json(data);
+});
+
+// ── GET /olympus/summary ────────────────────────────────────────────────────
+router.get("/olympus/summary", async (_req, res) => {
+  const gods = await db.select().from(godsTable);
+  const decrees = await db.select().from(decreesTable);
+  const dreams = await db.select().from(dreamEntriesTable).limit(1);
+
+  const onlineGods = gods.filter(g => g.status !== "blocked").length;
+  const pendingDecrees = decrees.filter(d => ["PROPOSED", "DOMAIN_REVIEW", "HERA_GATE"].includes(d.state)).length;
+  const signedToday = decrees.filter(d => {
+    if (d.state !== "SIGNED" || !d.signedAt) return false;
+    return d.signedAt.startsWith(new Date().toISOString().slice(0, 10));
+  }).length;
+  const heraQueue = decrees.filter(d => d.state === "HERA_GATE").length;
+
+  const startTime = Date.now() - 4 * 60 * 60 * 1000 - 12 * 60 * 1000;
+  const uptimeSecs = Math.floor((Date.now() - startTime) / 1000);
+  const h = Math.floor(uptimeSecs / 3600);
+  const m = Math.floor((uptimeSecs % 3600) / 60);
+
+  const data = GetOlympusSummaryResponse.parse({
+    godsOnline: onlineGods,
+    workersActive: 23,
+    pendingDecrees,
+    signedToday,
+    memoryDriftWarnings: 1,
+    heraQueueDepth: heraQueue,
+    morpheusDreaming: dreams.length > 0,
+    oraclePulse: "Elevated creative signal. Sub-agent coalition forming.",
+    uptime: `${h}h ${m}m`,
+  });
+  res.json(data);
+});
+
+export default router;

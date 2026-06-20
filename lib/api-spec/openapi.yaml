@@ -1,22 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Olympus Terminal API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: olympus
+    description: Olympus Terminal operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +24,213 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /olympus/boot-state:
+    get:
+      operationId: getBootState
+      tags: [olympus]
+      summary: Get current boot stage and system status
+      responses:
+        "200":
+          description: Boot state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BootState"
+
+  /olympus/gods:
+    get:
+      operationId: listGods
+      tags: [olympus]
+      summary: List all gods with current status and active decrees
+      responses:
+        "200":
+          description: List of gods
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GodStatus"
+
+  /olympus/events:
+    get:
+      operationId: listEvents
+      tags: [olympus]
+      summary: Get recent runtime events
+      parameters:
+        - name: surface
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Event feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OlympusEvent"
+    post:
+      operationId: emitEvent
+      tags: [olympus]
+      summary: Emit a new runtime event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OlympusEventInput"
+      responses:
+        "201":
+          description: Event emitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OlympusEvent"
+
+  /olympus/decrees:
+    get:
+      operationId: listDecrees
+      tags: [olympus]
+      summary: Get decree feed with optional filters
+      parameters:
+        - name: god
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Decree feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Decree"
+    post:
+      operationId: createDecree
+      tags: [olympus]
+      summary: Propose a new decree
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecreeInput"
+      responses:
+        "201":
+          description: Decree proposed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Decree"
+
+  /olympus/decrees/{id}:
+    patch:
+      operationId: updateDecree
+      tags: [olympus]
+      summary: Update decree state (approve, veto, revoke)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecreeUpdate"
+      responses:
+        "200":
+          description: Decree updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Decree"
+
+  /olympus/morning-brief:
+    get:
+      operationId: getMorningBrief
+      tags: [olympus]
+      summary: Get the current Morning Brief
+      responses:
+        "200":
+          description: Morning brief
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MorningBrief"
+
+  /olympus/prayer:
+    post:
+      operationId: submitPrayer
+      tags: [olympus]
+      summary: Submit a natural language prayer to the pantheon
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrayerInput"
+      responses:
+        "200":
+          description: Prayer acknowledged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrayerResponse"
+
+  /olympus/dream-log:
+    get:
+      operationId: getDreamLog
+      tags: [olympus]
+      summary: Get Morpheus dream log entries
+      responses:
+        "200":
+          description: Dream log
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DreamEntry"
+
+  /olympus/summary:
+    get:
+      operationId: getOlympusSummary
+      tags: [olympus]
+      summary: Dashboard summary — gods online, decree counts, pending items
+      responses:
+        "200":
+          description: Olympus summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OlympusSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +238,253 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    BootState:
+      type: object
+      properties:
+        stage:
+          type: string
+          enum: [WAKE, SUMMON, ORIENT, RECALL, BRIEF, READY]
+        stageIndex:
+          type: integer
+        progress:
+          type: number
+        message:
+          type: string
+        completedAt:
+          type: ["string", "null"]
+        godsOnline:
+          type: integer
+        workersActive:
+          type: integer
+      required: [stage, stageIndex, progress, message, godsOnline, workersActive]
+
+    GodStatus:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        domain:
+          type: string
+        surface:
+          type: string
+        status:
+          type: string
+          enum: [active, deliberating, idle, blocked]
+        emphasis:
+          type: integer
+        temperature:
+          type: number
+        activeDecrees:
+          type: integer
+        pendingProposals:
+          type: integer
+        lastDecision:
+          type: ["string", "null"]
+        lastDecisionTime:
+          type: ["string", "null"]
+        hasDissent:
+          type: boolean
+        color:
+          type: string
+      required: [id, name, domain, surface, status, emphasis, temperature, activeDecrees, pendingProposals, hasDissent, color]
+
+    OlympusEvent:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        surface:
+          type: string
+        content:
+          type: string
+        god:
+          type: ["string", "null"]
+        color:
+          type: string
+        timestamp:
+          type: string
+        isAnomaly:
+          type: boolean
+      required: [id, type, surface, content, color, timestamp, isAnomaly]
+
+    OlympusEventInput:
+      type: object
+      properties:
+        type:
+          type: string
+        surface:
+          type: string
+        content:
+          type: string
+        god:
+          type: string
+      required: [type, surface, content]
+
+    Decree:
+      type: object
+      properties:
+        id:
+          type: string
+        god:
+          type: string
+        domain:
+          type: string
+        content:
+          type: string
+        state:
+          type: string
+          enum: [PROPOSED, DOMAIN_REVIEW, HERA_GATE, SIGNED, AUDITED, NOTIFIED, DEFERRED, VETOED, REJECTED, TOMBSTONED]
+        heraStamp:
+          type: ["string", "null"]
+          enum: [APPROVED, CONDITIONAL, VETOED, null]
+        dissent:
+          type: ["string", "null"]
+        consentScope:
+          type: string
+          enum: [session, cycle, persistent, eternal]
+        proposedAt:
+          type: string
+        signedAt:
+          type: ["string", "null"]
+        revocationColor:
+          type: ["string", "null"]
+          enum: ["RED", "YELLOW", "GREEN", null]
+      required: [id, god, domain, content, state, consentScope, proposedAt]
+
+    DecreeInput:
+      type: object
+      properties:
+        god:
+          type: string
+        domain:
+          type: string
+        content:
+          type: string
+        consentScope:
+          type: string
+          enum: [session, cycle, persistent, eternal]
+      required: [god, domain, content, consentScope]
+
+    DecreeUpdate:
+      type: object
+      properties:
+        state:
+          type: string
+        heraStamp:
+          type: string
+        dissent:
+          type: string
+        revocationColor:
+          type: string
+
+    MorningBrief:
+      type: object
+      properties:
+        cycleId:
+          type: string
+        dreamDuration:
+          type: string
+        dreamsRun:
+          type: integer
+        dreamsConverged:
+          type: integer
+        proposed:
+          type: integer
+        signed:
+          type: integer
+        blocked:
+          type: integer
+        pendingReview:
+          type: integer
+        signedDecrees:
+          type: array
+          items:
+            $ref: "#/components/schemas/Decree"
+        pendingItems:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              description: { type: string }
+              type: { type: string }
+            required: [id, description, type]
+        heraBlocked:
+          type: integer
+        oraclePulse:
+          type: string
+        generatedAt:
+          type: string
+      required: [cycleId, dreamDuration, dreamsRun, dreamsConverged, proposed, signed, blocked, pendingReview, signedDecrees, pendingItems, heraBlocked, oraclePulse, generatedAt]
+
+    PrayerInput:
+      type: object
+      properties:
+        text:
+          type: string
+        targetGod:
+          type: ["string", "null"]
+      required: [text]
+
+    PrayerResponse:
+      type: object
+      properties:
+        acknowledged:
+          type: boolean
+        routedTo:
+          type: string
+        message:
+          type: string
+        decreePending:
+          type: boolean
+      required: [acknowledged, routedTo, message, decreePending]
+
+    DreamEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        cycleId:
+          type: string
+        scenario:
+          type: string
+        narrative:
+          type: string
+        speculative:
+          type: boolean
+        confidence:
+          type: number
+        candidateType:
+          type: string
+        dreamedAt:
+          type: string
+      required: [id, cycleId, scenario, narrative, speculative, confidence, candidateType, dreamedAt]
+
+    OlympusSummary:
+      type: object
+      properties:
+        godsOnline:
+          type: integer
+        workersActive:
+          type: integer
+        pendingDecrees:
+          type: integer
+        signedToday:
+          type: integer
+        memoryDriftWarnings:
+          type: integer
+        heraQueueDepth:
+          type: integer
+        morpheusDreaming:
+          type: boolean
+        oraclePulse:
+          type: string
+        uptime:
+          type: string
+      required: [godsOnline, workersActive, pendingDecrees, signedToday, memoryDriftWarnings, heraQueueDepth, morpheusDreaming, oraclePulse, uptime]

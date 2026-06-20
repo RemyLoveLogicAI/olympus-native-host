@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/olympus-terminal/"
+title = "Olympus Terminal"
+version = "1.0.0"
+id = "artifacts/olympus-terminal"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/olympus-terminal/" ]
+localPort = 24382
+
+[services.development]
+run = "pnpm --filter @workspace/olympus-terminal run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/olympus-terminal", "run", "build" ]
+publicDir = "artifacts/olympus-terminal/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24382"
+BASE_PATH = "/olympus-terminal/"

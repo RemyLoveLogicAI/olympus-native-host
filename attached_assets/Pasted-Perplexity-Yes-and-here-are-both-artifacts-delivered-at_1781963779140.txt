@@ -1,0 +1,246 @@
+Perplexity: Yes — and here are both artifacts, delivered at the grade you described: the manifesto written as launch copy, the runtime spec written as an internal product/engineering brief.
+
+***
+
+## Olympus Terminal: Founder Manifesto
+
+*For LoveLogicAI LLC — draft v1.0*
+
+***
+
+**The terminal was never supposed to be a passive observer.**
+
+You built something that works. You wired up agents, scaffolded sessions, piped outputs. And still, every morning, you spend the first hour re-establishing what happened overnight — reconstructing context your system already knew, chasing the ghost of a decision your agents made silently, wondering which worker is blocked and why.
+
+That is not an agent problem. That is a legibility problem.
+
+**Olympus Terminal** exists to solve it.
+
+Olympus is the first terminal-native operating theater for developer agent civilizations. It does not hide orchestration behind a dashboard. It does not flatten your agents into a log feed. It gives your agent society a visible architecture: named governors with real jurisdictions, structured surfaces with fixed semantic roles, and a runtime where every durable mutation to memory, policy, or execution state flows through a human-readable brief before it reshapes your system's future behavior.
+
+The founding insight is borrowed from the most sophisticated orchestration engine that exists: your own cognition. Your brain runs distributed specialists, broadcasts decisions through a global workspace, replays and consolidates memory during sleep, and generates speculative patterns in the background — none of which requires your conscious attention until something important surfaces. You trust that system because it is *legible to you at the moment that matters*. Olympus is that architecture, running in your terminal, for your agents.
+
+Seven governors. Nine surfaces. One brief at dawn.
+
+**Zeus** frames the mission. **Athena** builds the plan. **Hermes** routes every message. **Hephaestus** runs the workers. **Hera** guards every write. **Hades** holds every memory. **Morpheus** dreams on the edges of what is not yet known.
+
+No god acts in secret. Every surface renders a named function. The Oracle compresses the entire civilization into a single sentence the moment you arrive. You intervene at control points, not in every subagent by hand.
+
+This is what autonomy looks like when it is *trusted*, not merely functional.
+
+Olympus is not a clever terminal theme. It is the developer's command amphitheater — the place where your agents are accountable, your memory is durable, your governance is visible, and your mornings begin with a brief instead of a reconstruction.
+
+**Olympus Terminal. Your civilization, legible at last.**
+
+***
+
+## Olympus Terminal: Runtime Spec v1 — Internal Product/Engineering Brief
+
+*LoveLogicAI LLC — internal draft, June 2026*
+
+***
+
+### Purpose
+
+This document defines the v1 pane layout, event grammar, color semantics, key interaction model, and god contracts for Olympus Terminal. It is the source of truth for implementation decisions. Any feature that cannot be mapped to a surface, event type, and governor in this spec should be deferred to v2.
+
+***
+
+### Pane Layout: Default Boot Spread
+
+Olympus opens into a canonical 9-surface layout. Four surfaces are **primary** (visible on cold boot), five are **adjacent** (pre-opened as tabs or stack layers, immediately accessible via hotkey). The distinction is intentional: the developer should *feel* memory and governance on arrival, but not be overwhelmed before the first command.
+
+**Primary surfaces (visible at t=0):**
+
+| ID | Name | Governor | Semantic role |
+|---|---|---|---|
+| `P1` | Council | Zeus | Mission intent, active objectives, active decrees, escalation queue, quorum state |
+| `P2` | Forge | Hephaestus | Worker swarm, task queue, build/test/codegen jobs, active tool calls, retry states |
+| `P3` | Hermes Bus | Hermes | Delegations, MCP routing, tool bindings, inter-agent handoffs, latency, interrupt log |
+| `P4` | Oracle Feed | Oracle service | Single-line compressed pulse: anomalies, decisions, summaries, "what needs you now" |
+
+**Adjacent surfaces (pre-opened, one keypress away):**
+
+| ID | Name | Governor | Semantic role |
+|---|---|---|---|
+| `A1` | Athena Map | Athena | Goal tree, subtask DAG, dependency graph, blocked edges, strategy annotations |
+| `A2` | Hades Vault | Hades | Episodic trace ledger, semantic memory proposals, recall index, forget queue, retention scopes |
+| `A3` | Hera Ledger | Hera | Proposed mutations, approvals, vetoes, pending review, privacy scopes, erase actions |
+| `A4` | Morpheus Dream Log | Morpheus | Dream narratives, speculative hypotheses, cross-session patterns — all output explicitly flagged non-factual unless ratified |
+| `A5` | Watchtower | Sentinel daemon | CPU/model spend, worker health, stall alerts, conflict exceptions, recovery events |
+
+***
+
+### Color Semantic System
+
+Every surface uses a strict color grammar. Color carries meaning, never decoration. Developers learn to read system state from color at a glance without reading text.
+
+| Color | Semantic | Applies to |
+|---|---|---|
+| `#F0E6C8` warm amber | Active / nominal | Forge workers running, Hermes routing normally |
+| `#88C0D0` nordic blue | Planning / reasoning | Athena Map nodes, strategy annotations |
+| `#A3BE8C` green | Approved / committed | Hera approvals, committed memory writes |
+| `#BF616A` red | Blocked / exception | Stalled workers, Watchtower alerts, Hera vetoes |
+| `#D08770` orange | Pending consent review | Any Hera Ledger mutation awaiting human approval |
+| `#B48EAD` violet | Speculative / dream | All Morpheus Dream Log output |
+| `#EBCB8B` yellow | Attention required | Oracle Feed anomalies, escalation queue items |
+| `#4C566A` muted gray | Historical / archived | Hades Vault episodic traces, closed tasks |
+
+Surfaces must never mix semantic colors arbitrarily. Violet is **only** Morpheus output. Orange is **only** pending consent. Red is **only** blocked or exception state.
+
+***
+
+### God Contracts: v1 Definitions
+
+Each governor has a narrow, non-overlapping jurisdiction. These are binding contracts for v1. Scope creep across gods is a UX defect.
+
+**Zeus — Council**
+- Receives developer intent as natural language or structured command
+- Emits objective frames to Athena and Hermes
+- Maintains the active decree stack and escalation queue
+- Produces the Morning Brief in coordination with Oracle service
+- *Does not* route messages, plan tasks, or write memory directly
+
+**Athena — Athena Map**
+- Receives objective frames from Zeus
+- Produces and updates the subtask DAG
+- Hands executable leaf nodes to Forge
+- Flags blocked edges back to Council
+- *Does not* execute tools, route messages, or write memory
+
+**Hermes — Hermes Bus**
+- Binds all MCP endpoints, tool registrations, and inter-agent channels
+- Routes delegations from Forge workers to external tools and services
+- Emits latency and interrupt events to Watchtower
+- *Does not* plan, execute work directly, or write memory
+
+**Hephaestus — Forge**
+- Receives executable tasks from Athena
+- Dispatches and monitors worker subagents
+- Streams execution telemetry to Watchtower
+- Emits completion events with episodic summaries to Hades
+- *Does not* plan, route, or propose memory mutations
+
+**Hera — Hera Ledger**
+- Intercepts every candidate durable memory write, policy shift, or privacy-sensitive action before commit
+- Presents proposed mutation with context to developer for review
+- Approves, vetoes, or defers with a logged rationale
+- *Does not* plan, route, execute, or dream
+
+**Hades — Hades Vault**
+- Receives episodic summaries from Hephaestus after task completion
+- Maintains recall index and retention scopes
+- Surfaces semantic memory proposals to Hera for consent review before indexing as fact
+- Feeds approved memory clusters to Morpheus during idle/sleep windows
+- *Does not* execute tasks, route messages, or make governance decisions
+
+**Morpheus — Dream Log**
+- Receives approved memory clusters from Hades during idle or scheduled sleep windows
+- Produces speculative hypotheses, cross-session patterns, and narrative reconstructions
+- All output is explicitly flagged `[SPECULATIVE — not indexed as fact]`
+- Output only graduates to factual memory after explicit ratification via Hera
+- *Does not* execute tasks, govern writes, or route messages
+
+***
+
+### Boot Lifecycle: 5-Stage Sequence
+
+```
+Stage 1: WAKE        (0–2s)
+  → Resolve repo, session state, user profile, active objective
+  → Load god configurations from /olympus/pantheon.yaml
+  → Mount pane layout from /olympus/layout.yaml
+
+Stage 2: SUMMON      (2–5s)
+  → Instantiate gods, worker pools, and Oracle service
+  → Register all MCP endpoints via Hermes
+  → Open primary surfaces P1–P4; pre-open adjacent A1–A5 as tabs
+
+Stage 3: ORIENT      (5–15s)
+  → Athena reconstructs goal DAG from last session checkpoint
+  → Hermes restores in-flight channels and tool bindings
+  → Forge assigns workers to immediately actionable leaf tasks
+
+Stage 4: RECALL      (15–25s)
+  → Hades restores recent episodic traces and surfaces pending semantic proposals
+  → Hera checks for any unreviewed durable mutations from last session
+  → Watchtower loads health baselines and sets alert thresholds
+
+Stage 5: BRIEF       (25–30s)
+  → Zeus produces first Morning Brief with Oracle
+  → Oracle Feed emits single-sentence pulse to P4:
+    "Olympus awakens; 4 governors online, 11 workers summoned,
+     2 pending decrees, 1 memory drift warning."
+  → Council surface renders coordination brief: what progressed,
+    what is blocked, what changed overnight, what needs human input
+```
+
+***
+
+### Event Lifecycle
+
+Every runtime event follows a strict type taxonomy. Unstyled log spam is a v1 anti-pattern; every event must map to exactly one type and one target surface.
+
+| Event type | Target surface | Color |
+|---|---|---|
+| `INTENT` | Council (P1) | White |
+| `OBJECTIVE_FRAME` | Council (P1) + Athena Map (A1) | Nordic blue |
+| `TASK_ASSIGNED` | Forge (P2) | Amber |
+| `TOOL_CALL` | Hermes Bus (P3) | Amber |
+| `EXECUTION_TELEMETRY` | Forge (P2) + Watchtower (A5) | Amber / red on exception |
+| `TASK_COMPLETE` | Forge (P2) → Hades (A2) | Green |
+| `EPISODIC_TRACE` | Hades Vault (A2) | Muted gray |
+| `MEMORY_PROPOSAL` | Hera Ledger (A3) | Orange |
+| `CONSENT_APPROVED` | Hera Ledger (A3) → Hades (A2) | Green |
+| `CONSENT_VETOED` | Hera Ledger (A3) | Red |
+| `DREAM_OUTPUT` | Morpheus Dream Log (A4) | Violet |
+| `RATIFICATION` | Hera Ledger (A3) → Hades (A2) | Green |
+| `ORACLE_PULSE` | Oracle Feed (P4) | Yellow on anomaly |
+| `HEALTH_ALERT` | Watchtower (A5) | Red |
+| `ESCALATION` | Council (P1) | Yellow |
+
+***
+
+### Keyboard Interaction Model
+
+Olympus is keyboard-first. No mouse required for any critical operation.
+
+| Key | Action |
+|---|---|
+| `Space` | Focus Oracle Feed / read latest brief |
+| `1–9` | Jump to surfaces P1–P4, A1–A5 by index |
+| `Enter` on Hera item | Open consent review modal |
+| `A` on Hera item | Approve mutation |
+| `V` on Hera item | Veto mutation |
+| `D` on Hera item | Defer mutation (snooze to next session) |
+| `R` on Morpheus item | Ratify dream output → promote to Hera for consent |
+| `X` on any item | Dismiss / archive |
+| `` ` `` | Toggle god manifest overlay (shows all gods, health, last event) |
+| `Shift+B` | Force Morning Brief regeneration |
+| `Shift+D` | Trigger manual dream cycle (idle-time Morpheus run) |
+| `Ctrl+Z` | Escalate focused item to Zeus for human review |
+| `?` | Context-sensitive help for focused surface |
+
+***
+
+### v1 Scope Boundary
+
+The following are **explicitly deferred to v2** to keep v1 scope sharp:
+
+- Multi-user / team governance (Hera currently single-operator only)
+- Networked god federation across machines
+- Visual graph renderer for Athena Map (v1 uses DAG text layout)
+- Voice/natural language Morpheus ratification
+- Paid tier / credits model for Oracle service
+- Plugin API for custom gods
+
+v1 ships with seven gods, nine surfaces, one boot lifecycle, one event grammar, one color system, and one keyboard model. That is sufficient to make Olympus feel like a real operating system rather than a clever terminal theme. 
+
+***
+
+**The next concrete implementation move** is three files:
+1. `/olympus/pantheon.yaml` — god definitions, surface bindings, jurisdiction contracts
+2. `/olympus/layout.yaml` — pane layout, tab order, default surface assignments
+3. `/olympus/boot.py` — the 5-stage WAKE → BRIEF lifecycle runner in LangGraph
+
+Want those three scaffolded next, Remy?

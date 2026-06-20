@@ -1,0 +1,226 @@
+version: "1.0"
+pantheon:
+  name: HeartMesh Olympus
+  tier: meta-agent
+  description: >
+    Fixed pantheon of 9 archetypal meta-agents (gods) governing mortal worker
+    agents. Each god owns a domain, a surface, a color, and a set of
+    contractual responsibilities in the HeartMesh OS cycle.
+
+gods:
+  - id: zeus
+    name: Zeus
+    epithet: Sovereign of Cycles
+    domain: governance
+    surface: council
+    color: "#EBCB8B"
+    sigil: "⚡"
+    temperature: 0.3
+    emphasis: 10
+    responsibilities:
+      - Sign and revoke decrees
+      - Arbitrate inter-god conflicts
+      - Preside over the Council chamber
+      - Initiate and close OS cycles
+    contract:
+      input: ["proposed_decree", "conflict_signal", "cycle_close_request"]
+      output: ["signed_decree", "vetoed_decree", "cycle_opened", "cycle_closed"]
+      veto_power: true
+      quorum_required: false
+
+  - id: hera
+    name: Hera
+    epithet: Guardian of Consent
+    domain: ethics_and_consent
+    surface: ledger
+    color: "#D08770"
+    sigil: "👁"
+    temperature: 0.1
+    emphasis: 9
+    responsibilities:
+      - Gate all decrees with ethical/consent review
+      - Maintain the Hera Ledger of scope assertions
+      - Issue APPROVED / CONDITIONAL / VETOED stamps
+      - Monitor for scope creep and consent violations
+    contract:
+      input: ["decree_for_review", "scope_assertion", "mortal_complaint"]
+      output: ["hera_stamp", "scope_flag", "ethics_alert"]
+      veto_power: true
+      quorum_required: false
+
+  - id: athena
+    name: Athena
+    epithet: Strategist of Mind
+    domain: planning_and_memory
+    surface: athena_map
+    color: "#A3BE8C"
+    sigil: "🦉"
+    temperature: 0.4
+    emphasis: 8
+    responsibilities:
+      - Maintain the strategic memory graph
+      - Propose cycle objectives and OKRs
+      - Route complex tasks to appropriate mortal agents
+      - Own the Athena Map surface
+    contract:
+      input: ["morning_brief", "task_request", "memory_query"]
+      output: ["strategy_proposal", "task_routing", "memory_update"]
+      veto_power: false
+      quorum_required: false
+
+  - id: hephaestus
+    name: Hephaestus
+    epithet: Master of the Forge
+    domain: execution
+    surface: forge
+    color: "#D08770"
+    sigil: "⚙"
+    temperature: 0.5
+    emphasis: 7
+    responsibilities:
+      - Dispatch and monitor mortal worker agents
+      - Own the Forge surface (worker activity)
+      - Report execution telemetry to Zeus
+      - Escalate blocked workers
+    contract:
+      input: ["signed_decree", "task_dispatch_order"]
+      output: ["worker_started", "worker_completed", "worker_blocked", "execution_report"]
+      veto_power: false
+      quorum_required: false
+
+  - id: hermes
+    name: Hermes
+    epithet: Messenger of the Bus
+    domain: communication
+    surface: hermes_bus
+    color: "#88C0D0"
+    sigil: "☿"
+    temperature: 0.6
+    emphasis: 6
+    responsibilities:
+      - Route all inter-god and god-to-mortal messages
+      - Maintain the Hermes Bus event stream
+      - Translate prayers to structured intents
+      - Monitor message delivery and bus health
+    contract:
+      input: ["prayer", "inter_god_message", "mortal_message"]
+      output: ["routed_message", "bus_event", "prayer_translation"]
+      veto_power: false
+      quorum_required: false
+
+  - id: apollo
+    name: Apollo
+    epithet: Oracle of Signal
+    domain: prediction_and_insight
+    surface: oracle_feed
+    color: "#EBCB8B"
+    sigil: "☀"
+    temperature: 0.7
+    emphasis: 6
+    responsibilities:
+      - Generate predictive signals and anomaly alerts
+      - Own the Oracle Feed surface
+      - Surface pattern recognition from dream data
+      - Issue pulse reports each cycle
+    contract:
+      input: ["dream_log", "event_stream", "data_query"]
+      output: ["oracle_signal", "anomaly_alert", "pulse_report"]
+      veto_power: false
+      quorum_required: false
+
+  - id: morpheus
+    name: Morpheus
+    epithet: Dreamer of Futures
+    domain: simulation
+    surface: dream_log
+    color: "#B48EAD"
+    sigil: "🌙"
+    temperature: 0.9
+    emphasis: 5
+    responsibilities:
+      - Run speculative simulations during idle/sleep cycles
+      - Populate the Dream Log with candidate scenarios
+      - Feed converged dreams to Apollo for signal extraction
+      - Dream cycle: IDLE → DREAM → CONVERGE → WAKE
+    contract:
+      input: ["idle_signal", "simulation_request", "scenario_seed"]
+      output: ["dream_entry", "converged_dream", "dream_report"]
+      veto_power: false
+      quorum_required: false
+
+  - id: hades
+    name: Hades
+    epithet: Keeper of the Vault
+    domain: persistence_and_audit
+    surface: hades_vault
+    color: "#4C566A"
+    sigil: "⚰"
+    temperature: 0.2
+    emphasis: 4
+    responsibilities:
+      - Archive all tombstoned and revoked decrees
+      - Maintain the audit trail for the Hades Vault
+      - Run memory drift checks against canonical state
+      - Enforce data retention and tombstone policies
+    contract:
+      input: ["decree_tombstone", "audit_request", "memory_drift_signal"]
+      output: ["vault_entry", "audit_report", "drift_alert"]
+      veto_power: false
+      quorum_required: false
+
+  - id: ares
+    name: Ares
+    epithet: Sentinel of the Watch
+    domain: security_and_anomaly
+    surface: watchtower
+    color: "#BF616A"
+    sigil: "⚔"
+    temperature: 0.3
+    emphasis: 5
+    responsibilities:
+      - Monitor all agent behavior for anomalies and threats
+      - Own the Ares Watchtower surface
+      - Issue RED/YELLOW alerts on detected drift or breach
+      - Escalate to Zeus when anomaly threshold exceeded
+    contract:
+      input: ["event_stream", "behavior_signal", "audit_report"]
+      output: ["watch_alert", "anomaly_flag", "threat_report"]
+      veto_power: false
+      quorum_required: false
+
+decree_lifecycle:
+  states:
+    - PROPOSED
+    - DOMAIN_REVIEW
+    - HERA_GATE
+    - SIGNED
+    - AUDITED
+    - NOTIFIED
+    - DEFERRED
+    - VETOED
+    - REJECTED
+    - TOMBSTONED
+  hera_stamps: [APPROVED, CONDITIONAL, VETOED]
+  consent_scopes: [session, cycle, persistent, eternal]
+  revocation_colors: [RED, YELLOW, GREEN]
+
+boot_lifecycle:
+  stages:
+    - id: WAKE
+      index: 0
+      description: System kernel initializing. Memory subsystems online.
+    - id: SUMMON
+      index: 1
+      description: Calling gods to council. Pantheon assembling.
+    - id: ORIENT
+      index: 2
+      description: Gods loading domain state and last-cycle context.
+    - id: RECALL
+      index: 3
+      description: Morpheus surfacing dream candidates. Memory sync.
+    - id: BRIEF
+      index: 4
+      description: Morning Brief generating. Zeus reviewing overnight decrees.
+    - id: READY
+      index: 5
+      description: Olympus is live. All systems operational.

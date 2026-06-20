@@ -1,0 +1,102 @@
+version: "1.0"
+layout:
+  name: olympus-default
+  description: >
+    Default pane layout for the Olympus Terminal. Primary 4-pane grid
+    with 5 adjacent surfaces accessible via keyboard toggle.
+
+primary_surfaces:
+  - id: council
+    god: zeus
+    label: Council Chamber
+    position: top-left
+    weight: 2
+    keyboard_key: "1"
+    description: Decree feed with approve/veto inline actions. Zeus presides.
+
+  - id: forge
+    god: hephaestus
+    label: The Forge
+    position: top-right
+    weight: 1
+    keyboard_key: "2"
+    description: Worker/mortal agent activity stream. Live dispatch telemetry.
+
+  - id: hermes_bus
+    god: hermes
+    label: Hermes Bus
+    position: bottom-left
+    weight: 1
+    keyboard_key: "3"
+    description: Real-time event bus. All inter-agent messages visible here.
+
+  - id: oracle_feed
+    god: apollo
+    label: Oracle Feed
+    position: bottom-right
+    weight: 1
+    keyboard_key: "4"
+    description: Predictive signals, anomaly alerts, and cycle pulse reports.
+
+adjacent_surfaces:
+  - id: athena_map
+    god: athena
+    label: Athena Map
+    keyboard_key: "5"
+    description: Strategic memory graph. Task routing and cycle OKRs.
+
+  - id: hades_vault
+    god: hades
+    label: Hades Vault
+    keyboard_key: "6"
+    description: Archived decrees, audit trail, memory drift reports.
+
+  - id: hera_ledger
+    god: hera
+    label: Hera Ledger
+    keyboard_key: "7"
+    description: Consent scope registry. Pending ethics reviews.
+
+  - id: dream_log
+    god: morpheus
+    label: Morpheus Dream Log
+    keyboard_key: "8"
+    description: Speculative simulations from idle cycles. Dream candidates.
+
+  - id: watchtower
+    god: ares
+    label: Ares Watchtower
+    keyboard_key: "9"
+    description: Security alerts, anomaly flags, agent behavior surveillance.
+
+keyboard_model:
+  global:
+    "Ctrl+G": open god selector
+    "Ctrl+D": open decree composer
+    "Ctrl+B": toggle morning brief overlay
+    "Ctrl+P": focus prayer input
+    "Escape": dismiss modal or overlay
+  surface_select:
+    "1": council
+    "2": forge
+    "3": hermes_bus
+    "4": oracle_feed
+    "5": athena_map
+    "6": hades_vault
+    "7": hera_ledger
+    "8": dream_log
+    "9": watchtower
+
+status_bar:
+  fields:
+    - label: "OLYMPUS"
+      value: "v0.1"
+    - label: "cycle"
+      source: boot_state.stage
+    - label: "gods"
+      source: "summary.godsOnline/9"
+    - label: "workers"
+      source: "summary.workersActive"
+    - label: "uptime"
+      source: "summary.uptime"
+  position: top

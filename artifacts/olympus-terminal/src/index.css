@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-border: var(--border);
+
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-popover-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--background);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--background);
+
+  --color-god-zeus: var(--god-zeus);
+  --color-god-hera: var(--god-hera);
+  --color-god-athena: var(--god-athena);
+  --color-god-hephaestus: var(--god-hephaestus);
+  --color-god-hermes: var(--god-hermes);
+  --color-god-apollo: var(--god-apollo);
+  --color-god-morpheus: var(--god-morpheus);
+  --color-god-hades: var(--god-hades);
+  --color-god-ares: var(--god-ares);
+
+  --font-sans: 'JetBrains Mono', monospace;
+  --font-serif: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root, .dark {
+  /* Nord Backgrounds */
+  --nord0: #2E3440;
+  --nord1: #3B4252;
+  --nord2: #434C5E;
+  --nord3: #4C566A;
+
+  /* Nord Snow Storm */
+  --nord4: #D8DEE9;
+  --nord5: #E5E9F0;
+  --nord6: #ECEFF4;
+
+  /* Nord Frost */
+  --nord7: #8FBCBB;
+  --nord8: #88C0D0;
+  --nord9: #81A1C1;
+  --nord10: #5E81AC;
+
+  /* Nord Aurora */
+  --nord11: #BF616A; /* Red / Ares */
+  --nord12: #D08770; /* Orange / Hephaestus / Hera */
+  --nord13: #EBCB8B; /* Yellow / Zeus / Apollo */
+  --nord14: #A3BE8C; /* Green / Athena */
+  --nord15: #B48EAD; /* Purple / Morpheus */
+
+  --background: var(--nord0);
+  --foreground: var(--nord4);
+  --card: var(--nord1);
+  --card-foreground: var(--nord5);
+  --popover: var(--nord1);
+  --popover-foreground: var(--nord5);
+  --primary: var(--nord8);
+  --primary-foreground: var(--nord0);
+  --secondary: var(--nord2);
+  --secondary-foreground: var(--nord5);
+  --muted: var(--nord1);
+  --muted-foreground: var(--nord9);
+  --accent: var(--nord2);
+  --accent-foreground: var(--nord5);
+  --destructive: var(--nord11);
+  --destructive-foreground: var(--nord6);
+  --border: var(--nord3);
+  --input: var(--nord2);
+  --ring: var(--nord8);
+
+  --god-zeus: var(--nord13);
+  --god-hera: var(--nord12);
+  --god-athena: var(--nord14);
+  --god-hephaestus: var(--nord12);
+  --god-hermes: var(--nord8);
+  --god-apollo: var(--nord13);
+  --god-morpheus: var(--nord15);
+  --god-hades: var(--nord3);
+  --god-ares: var(--nord11);
+
+  --radius: 0; /* Monospace interfaces usually have sharp corners */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-mono antialiased bg-background text-foreground tracking-tight;
+  }
+}
+
+/* Scrollbar styling for terminal feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--nord0);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--nord3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nord2);
+}

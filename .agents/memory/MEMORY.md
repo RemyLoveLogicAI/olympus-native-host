@@ -1,0 +1,1 @@
+- [Olympus Terminal architecture](olympus-terminal.md) — React+Vite terminal OS; Nord palette; 9-surface pane layout; LangGraph boot stubs in olympus/; PostgreSQL via Drizzle.
