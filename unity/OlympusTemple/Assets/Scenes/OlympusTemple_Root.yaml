@@ -1,0 +1,71 @@
+# OlympusTemple_Root — Scene Layout Specification
+# Unity 6 Scene | Phase 0 — Static Temple + 3 God Domains
+# Open this file as reference when composing the scene in Unity Editor.
+#
+# HIERARCHY:
+#
+# OlympusTemple_Root [Scene]
+# ├── [PERSISTENT MANAGERS]
+# │   ├── SpatialBridgeManager
+# │   │   ├── SpatialBridge.cs           (serverUrl: ws://host/api/olympus/spatial-ws)
+# │   │   └── EventDispatcher.cs         (drag domain refs into Inspector)
+# │   └── DecreeMaterializer
+# │       └── DecreeMaterializer.cs      (set zeusAnchor, heraAnchor, hephaestusAnchor)
+# │
+# ├── [ENVIRONMENT]
+# │   ├── Lighting
+# │   │   ├── SkyLight (Directional, 3500K ambient)
+# │   │   └── AgoraAmbient (Point, purple, intensity 0.3)
+# │   ├── TempleFloor (Plane, scale 50x1x50, marble material)
+# │   └── TempleColumns (8x stone column prefabs arranged in circle, r=15)
+# │
+# ├── [CENTRAL AGORA]  position=(0, 0, 0)
+# │   ├── OracleNexus                    [OracleNexus.cs]
+# │   │   ├── NexusMesh (Icosphere, scale 1.5)
+# │   │   └── NexusLight (Point, purple)
+# │   ├── PrayerLectern                  [PrayerInteraction.cs]
+# │   │   ├── LecternMesh (Cube 0.5x0.9x0.3)
+# │   │   └── LecternLight (Spot, upward)
+# │   ├── PantheonTuningRing             [AltarTuner.cs]
+# │   │   └── Segments[9] (Cylinder segments arranged in circle)
+# │   └── CouncilRing (circle of 9 avatar pedestals)
+# │
+# ├── [ZEUS — STORM CITADEL]  position=(0, 12, -25)  [ZeusDomain.cs]
+# │   ├── FloatingThronePlatform
+# │   │   └── ThroneChair
+# │   ├── FateTapestry (Quad 8x5, facing south toward agora)
+# │   ├── PriorityQueueOrbs[5] (sphere array, rising stack)
+# │   ├── LightningBridges[2] (LineRenderer toward Hera and Athena)
+# │   ├── LightningParticles
+# │   └── ZeusDomainLight (Directional child, blue)
+# │
+# ├── [HERA — GRAND HALL]  position=(-20, 0, 0)  [HeraDomain.cs]
+# │   ├── ConsentMembranes[3]
+# │   │   ├── SessionMembrane   (Quad 4x3, blue translucent)
+# │   │   ├── PersistentMembrane(Quad 4x3, gold translucent)
+# │   │   └── EternalMembrane   (Quad 4x3, crimson translucent)
+# │   ├── SigningWall (Quad 8x5, stone material)
+# │   │   └── SignedDecreeAnchor (child Transform for spawning entries)
+# │   ├── VetoChamber
+# │   └── RevocationAltar      [RevocationGesture.cs on child decrees]
+# │
+# └── [HEPHAESTUS — VOLCANIC FORGE]  position=(20, 0, 0)  [HephaestusDomain.cs]
+#     ├── ForgeFireParticles[2] (fire particle systems)
+#     ├── ForgeSparkParticles
+#     ├── HammerRig            [Animator with Forge trigger]
+#     ├── ForgeGlowLight       (Point, orange, initially disabled)
+#     ├── ToolGalleryWall      (Quad 6x4, tools hang here as children)
+#     ├── LavaChute            (Cylinder + lava particles)
+#     └── DeprecationPit       (Plane at y=-2 + smoke particles)
+#
+# PERFORMANCE NOTES (Quest 3 target: 72 FPS):
+# - All domains: static batching enabled on non-dynamic geometry
+# - Particle max counts: forge fire=50, sparks=200, prayer rise=80
+# - OracleNexus mesh: icosphere LOD0=128 tris, LOD1=32 tris
+# - Domain lights: baked except forge glow (dynamic per decree)
+# - Addressables: domains loaded by region (Zeus elevates, others at floor level)
+#
+# SPATIAL BRIDGE CONFIG:
+#   serverUrl: ws://localhost:3001/api/olympus/spatial-ws   (development)
+#   serverUrl: wss://your-deploy/api/olympus/spatial-ws    (production)
+#   reconnectDelay: 3s

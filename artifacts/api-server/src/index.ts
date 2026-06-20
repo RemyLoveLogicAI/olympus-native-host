@@ -1,6 +1,7 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 import { attachPtyWebSocket } from "./lib/pty";
+import { installSpatialWS } from "./routes/spatial";
 import { db, godsTable } from "@workspace/db";
 
 const rawPort = process.env["PORT"];
@@ -18,12 +19,10 @@ if (Number.isNaN(port) || port <= 0) {
 }
 
 async function startServer() {
-  // Check if DB needs seeding
   try {
     const gods = await db.select().from(godsTable);
     if (gods.length === 0) {
       logger.info("Gods table empty. Running seed...");
-      // Import seed script dynamically to avoid top-level await issues if any
       await import("./seed");
     }
   } catch (err) {
@@ -40,6 +39,7 @@ async function startServer() {
   });
 
   attachPtyWebSocket(server);
+  installSpatialWS(server);
 }
 
 startServer().catch(err => {
