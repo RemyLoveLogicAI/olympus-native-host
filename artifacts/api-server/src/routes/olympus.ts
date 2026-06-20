@@ -22,6 +22,7 @@ import {
   GetAuditLogQueryParams,
   ResetGodEmphasisParams,
 } from "@workspace/api-zod";
+import { emitNotification } from "../lib/notifications";
 
 const router: IRouter = Router();
 
@@ -167,6 +168,17 @@ router.post("/olympus/decrees", async (req, res) => {
   });
 
   const [row] = await db.select().from(decreesTable).where(eq(decreesTable.id, id));
+
+  emitNotification({
+    category: "olympian",
+    type: "decree_issued",
+    title: "Decree proposed",
+    body: `${body.god} proposed a decree in ${body.domain}.`,
+    god: body.god,
+    severity: "high",
+    data: { decreeId: id, state: "PROPOSED" },
+  });
+
   res.status(201).json({
     ...row,
     heraStamp: row.heraStamp ?? null,
@@ -206,6 +218,18 @@ router.patch("/olympus/decrees/:id", async (req, res) => {
   await db.update(decreesTable).set(updates).where(eq(decreesTable.id, id));
   const [row] = await db.select().from(decreesTable).where(eq(decreesTable.id, id));
   if (!row) { res.status(404).json({ error: "Decree not found" }); return; }
+
+  if (body.state === "SIGNED") {
+    emitNotification({
+      category: "olympian",
+      type: "decree_issued",
+      title: "Decree signed",
+      body: `Decree ${id} signed${row.god ? ` by ${row.god}` : ""}.`,
+      god: row.god ?? null,
+      severity: "high",
+      data: { decreeId: id, state: "SIGNED" },
+    });
+  }
 
   res.json({
     ...row,
@@ -336,6 +360,17 @@ router.post("/olympus/prayer", async (req, res) => {
     message,
     decreePending,
   });
+
+  emitNotification({
+    category: "olympian",
+    type: "prayer_received",
+    title: "Prayer received",
+    body: message,
+    god: routedTo,
+    severity: "info",
+    data: { routedTo, decreePending },
+  });
+
   res.json(data);
 });
 

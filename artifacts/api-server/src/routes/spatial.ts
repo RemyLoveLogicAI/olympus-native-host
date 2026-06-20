@@ -42,8 +42,13 @@ export function installSpatialWS(httpServer: HttpServer) {
   wss = new WebSocketServer({ noServer: true });
 
   httpServer.on("upgrade", (req: IncomingMessage, socket, head) => {
-    const url = req.url ?? "";
-    if (!url.includes("/olympus/spatial-ws")) return;
+    // Use the parsed pathname (query stripped) and an exact suffix match so this
+    // handler can never overlap with the other WS endpoints (/olympus/pty,
+    // /olympus/notifications, /olympus/control). A fuzzy `includes()` match let a
+    // crafted path satisfy two handlers at once, causing a second
+    // handleUpgrade() on the same socket (a process-crash DoS).
+    const pathname = new URL(req.url ?? "", "http://localhost").pathname;
+    if (!pathname.endsWith("/olympus/spatial-ws")) return;
 
     wss!.handleUpgrade(req, socket, head, (ws) => {
       wss!.emit("connection", ws, req);

@@ -2,6 +2,8 @@ import app from "./app";
 import { logger } from "./lib/logger";
 import { attachPtyWebSocket } from "./lib/pty";
 import { installSpatialWS } from "./routes/spatial";
+import { installNotificationsWS } from "./lib/notifications";
+import { installControlWS } from "./routes/control";
 import { db, godsTable } from "@workspace/db";
 
 const rawPort = process.env["PORT"];
@@ -40,6 +42,8 @@ async function startServer() {
 
   attachPtyWebSocket(server);
   installSpatialWS(server);
+  installNotificationsWS(server);
+  installControlWS(server);
 }
 
 startServer().catch(err => {
