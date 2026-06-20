@@ -23,7 +23,7 @@ Serve the pre-built spatial-3d dist through the **existing working API server** 
    app.use("/spatial-3d", express.static(spatialDist));
    app.use("/spatial-3d", (_req, res) => res.sendFile(path.join(spatialDist, "index.html")));
    ```
-2. Update `artifacts/spatial-3d/.replit-artifact/artifact.toml`: set `localPort = 8080` (same as api-server). Multiple artifacts can share the same local port — the proxy differentiates by path.
+2. Keep `artifacts/spatial-3d/.replit-artifact/artifact.toml` `localPort = 5000` (NOT 8080). The old note saying "set localPort=8080 same as api-server" was **wrong** — sharing localPort causes a port race where spatial-3d steals PORT=8080 from the API server on startup. Use `verifyAndReplaceArtifactToml` to change it; never edit artifact.toml directly.
 3. Rebuild the API server: `pnpm --filter @workspace/api-server run build`.
 4. Restart the API server workflow (not the spatial-3d workflow).
 

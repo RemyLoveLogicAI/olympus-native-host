@@ -155,11 +155,115 @@ router.get("/olympus/decrees", async (req, res) => {
 });
 
 // ── POST /olympus/decrees ───────────────────────────────────────────────────
+// Runs through the full Python Pantheon pipeline (PROPOSED → HERA_GATE → SIGNED → AUDITED).
+// Falls back to a direct DB insert if the Pantheon service is unavailable.
 router.post("/olympus/decrees", async (req, res) => {
   const body = CreateDecreeBody.parse(req.body);
+
+  // ── Try the Python Pantheon pipeline first ─────────────────────────────────
+  try {
+    const pyRes = await fetch(`${PANTHEON_URL}/pantheon/decrees`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mortalAgentId: "terminal-ui",
+        godDomain: body.god,
+        proposalType: "MEMORY_MUTATION",
+        title: body.content.slice(0, 120),
+        body: body.content,
+        affectsMemory: true,
+        confidence: 0.75,
+        consentScope: body.consentScope,
+      }),
+    });
+
+    if (!pyRes.ok) {
+      // Propagate real Python errors (4xx/5xx) — only fall back on network errors
+      const errData = await pyRes.json().catch(() => ({ error: "Pantheon error" }));
+      return res.status(pyRes.status).json(errData);
+    }
+
+    if (pyRes.ok) {
+      const pyData = await pyRes.json() as {
+        decree?: {
+          id?: string;
+          state?: string;
+          godDomain?: string;
+          title?: string;
+          body?: string;
+          proposedAt?: string;
+          signedAt?: string | null;
+          heraStamp?: { decision?: string } | null;
+          dissentLog?: string | null;
+        };
+        pipelineLog?: string[];
+      };
+      const d = pyData.decree;
+      if (d?.id) {
+        const heraStamp = d.heraStamp?.decision ?? null;
+
+        // Upsert into DB so all read routes work
+        await db.insert(decreesTable).values({
+          id: d.id,
+          god: body.god,
+          domain: body.domain,
+          content: body.content,
+          state: d.state ?? "PROPOSED",
+          heraStamp,
+          dissent: d.dissentLog ?? null,
+          consentScope: body.consentScope,
+          proposedAt: d.proposedAt ?? new Date().toISOString(),
+          signedAt: d.signedAt ?? null,
+          revocationColor: null,
+        }).catch(() => {});
+
+        // Emit pipeline event
+        const GOD_COLORS: Record<string, string> = {
+          zeus: "#EBCB8B", hera: "#D08770", athena: "#A3BE8C",
+          hephaestus: "#D08770", hermes: "#88C0D0", apollo: "#EBCB8B",
+          morpheus: "#B48EAD", hades: "#4C566A", ares: "#BF616A",
+        };
+        const evtId = `evt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        await db.insert(eventsTable).values({
+          id: evtId,
+          type: "DECREE",
+          surface: "PANTHEON",
+          content: pyData.pipelineLog?.at(-1) ?? `Decree "${d.title}" → ${d.state}`,
+          god: body.god ?? null,
+          color: GOD_COLORS[body.god ?? ""] ?? "#88C0D0",
+          timestamp: new Date().toISOString(),
+          isAnomaly: d.state === "VETOED" || d.state === "REJECTED",
+        }).catch(() => {});
+
+        // Update god's last decision
+        await db.update(godsTable).set({
+          lastDecision: d.state ?? "PROPOSED",
+          lastDecisionTime: new Date().toISOString(),
+        }).where(eq(godsTable.id, body.god)).catch(() => {});
+
+        // Return in the shape the frontend expects
+        return res.status(201).json({
+          id: d.id,
+          god: body.god,
+          domain: body.domain,
+          content: body.content,
+          state: d.state ?? "PROPOSED",
+          heraStamp,
+          dissent: d.dissentLog ?? null,
+          signedAt: d.signedAt ?? null,
+          revocationColor: null,
+          consentScope: body.consentScope,
+          proposedAt: d.proposedAt ?? new Date().toISOString(),
+        });
+      }
+    }
+  } catch {
+    // Pantheon service offline — fall through to direct DB insert
+  }
+
+  // ── Direct DB insert fallback ──────────────────────────────────────────────
   const id = `dcr-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const now = new Date().toISOString();
-
   await db.insert(decreesTable).values({
     id, god: body.god, domain: body.domain, content: body.content,
     state: "PROPOSED", heraStamp: null, dissent: null,
@@ -179,7 +283,7 @@ router.post("/olympus/decrees", async (req, res) => {
     data: { decreeId: id, state: "PROPOSED" },
   });
 
-  res.status(201).json({
+  return res.status(201).json({
     ...row,
     heraStamp: row.heraStamp ?? null,
     dissent: row.dissent ?? null,
@@ -331,10 +435,72 @@ router.get("/olympus/morning-brief", async (_req, res) => {
 });
 
 // ── POST /olympus/prayer ────────────────────────────────────────────────────
+// Forwards through the Python Pantheon (zeus.route_prayer) for real deliberation.
+// Falls back to keyword routing if the Pantheon service is unavailable.
+const PANTHEON_URL = process.env["PANTHEON_URL"] ?? "http://localhost:8008";
+
 router.post("/olympus/prayer", async (req, res) => {
   const body = req.body as { text: string; targetGod?: string };
-  const text = (body.text ?? "").toLowerCase();
 
+  try {
+    const pyRes = await fetch(`${PANTHEON_URL}/pantheon/prayer`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: body.text, targetGod: body.targetGod }),
+    });
+
+    if (!pyRes.ok) {
+      // Propagate real Python errors (4xx/5xx) — don't silently mock
+      const errData = await pyRes.json().catch(() => ({ error: "Pantheon error" }));
+      return res.status(pyRes.status).json(errData);
+    }
+
+    if (pyRes.ok) {
+      const pyData = await pyRes.json() as {
+        routing?: { routing?: Array<{ god?: string; realloc?: { new_weight?: number } }> };
+      };
+      const routing = pyData?.routing?.routing ?? [];
+      const routedTo = routing.map((r) => r.god).filter(Boolean).join(", ") || "hermes";
+      const firstGod = routing[0]?.god ?? null;
+
+      // Persist prayer as an event for the Oracle Feed
+      const eventId = `evt-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      await db.insert(eventsTable).values({
+        id: eventId,
+        type: "PRAYER",
+        surface: "ORACLE",
+        content: `Prayer → ${routedTo}: "${body.text.slice(0, 80)}"`,
+        god: firstGod,
+        color: "#88C0D0",
+        timestamp: new Date().toISOString(),
+        isAnomaly: false,
+      }).catch(() => {});
+
+      // Sync updated emphasis weights to DB
+      for (const route of routing) {
+        const godId = route.god;
+        const newWeight = route.realloc?.new_weight;
+        if (godId && newWeight !== undefined) {
+          await db.update(godsTable)
+            .set({ emphasis: Math.round(newWeight) })
+            .where(eq(godsTable.id, godId))
+            .catch(() => {});
+        }
+      }
+
+      return res.json(SubmitPrayerResponse.parse({
+        acknowledged: true,
+        routedTo,
+        message: `Routed via Zeus → ${routedTo}.`,
+        decreePending: routing.some((r) => ["zeus", "morpheus"].includes(r.god ?? "")),
+      }));
+    }
+  } catch {
+    // Pantheon service offline — fall through to keyword fallback
+  }
+
+  // ── Keyword fallback (Pantheon service not available) ──────────────────────
+  const text = body.text.toLowerCase();
   let routedTo = "hermes";
   let message = "Prayer received and routed via Hermes.";
   let decreePending = false;
@@ -371,7 +537,7 @@ router.post("/olympus/prayer", async (req, res) => {
     data: { routedTo, decreePending },
   });
 
-  res.json(data);
+  return res.json(data);
 });
 
 // ── GET /olympus/dream-log ──────────────────────────────────────────────────

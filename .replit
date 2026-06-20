@@ -9,6 +9,27 @@ args = ["pnpm", "store", "prune"]
 env = { "CI" = "true" }
 
 [workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Pantheon Python Service"
+
+[[workflows.workflow]]
+name = "Pantheon Python Service"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PANTHEON_PORT=8008 python3 -m olympus.api"
 
 [agent]
 stack = "PNPM_WORKSPACE"
@@ -19,6 +40,14 @@ path = "scripts/post-merge.sh"
 timeoutMs = 20000
 
 [[ports]]
+localPort = 5000
+externalPort = 5000
+
+[[ports]]
+localPort = 8008
+externalPort = 8008
+
+[[ports]]
 localPort = 8080
 externalPort = 8080
 
@@ -27,8 +56,12 @@ localPort = 8081
 externalPort = 80
 
 [[ports]]
-localPort = 8099
-externalPort = 8099
+localPort = 8082
+externalPort = 3003
+
+[[ports]]
+localPort = 22760
+externalPort = 3001
 
 [[ports]]
 localPort = 24382
