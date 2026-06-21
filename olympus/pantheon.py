@@ -119,12 +119,17 @@ class Pantheon:
         self.athena     = AthenaGraph()
         self.hermes     = HermesGraph()
         self.apollo     = ApolloGraph()
-        self.hypnos     = HypnosGraph()
         self.morpheus   = MorpheusGraph()
+        # HypnosGraph is instantiated as an internal subsystem that Morpheus
+        # delegates dream-scheduling to. It is NOT a member of the canonical
+        # 9-god council — the public Olympus council is 9 gods per SPEC_SHEET
+        # and pantheon.yaml. Hypnos is reachable through Morpheus only.
+        self._hypnos    = HypnosGraph()
         self.hephaestus = HephaestusGraph()
         self.ares       = AresGraph()
 
         # ── God registry for dynamic dispatch ──────────────────────────────
+        # Canonical 9-god council per SPEC_SHEET.md §PANTHEON and pantheon.yaml
         self._gods: dict[GodName, Any] = {
             "zeus":       self.zeus,
             "hera":       self.hera,
@@ -132,7 +137,6 @@ class Pantheon:
             "athena":     self.athena,
             "hermes":     self.hermes,
             "apollo":     self.apollo,
-            "hypnos":     self.hypnos,
             "morpheus":   self.morpheus,
             "hephaestus": self.hephaestus,
             "ares":       self.ares,

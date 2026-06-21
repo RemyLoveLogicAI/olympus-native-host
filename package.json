@@ -9,19 +9,23 @@
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+
+    "test": "pytest -q",
+    "test:verbose": "pytest -v",
+    "test:fast": "pytest -q -x --no-header",
+
+    "flow:verify": "bash scripts/flow-verify.sh",
+    "flow:verify:fast": "bash scripts/flow-verify.sh fast",
+    "flow:verify:python": "bash scripts/flow-verify.sh python",
+    "flow:verify:typescript": "bash scripts/flow-verify.sh typescript",
+    "flow:tdd:red": "bash scripts/flow-tdd.sh red",
+    "flow:tdd:green": "bash scripts/flow-tdd.sh green",
+    "flow:tdd:refactor": "bash scripts/flow-tdd.sh refactor",
+    "flow:loop": "bash scripts/flow-loop.sh",
+    "flow:doctor": "bash scripts/flow-verify.sh fast"
   },
   "private": true,
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "node-pty",
-      "esbuild",
-      "sharp",
-      "better-sqlite3",
-      "canvas",
-      "bcrypt"
-    ]
-  },
   "devDependencies": {
     "prettier": "^3.8.3",
     "typescript": "~5.9.3",

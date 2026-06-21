@@ -1,9 +1,25 @@
 [project]
 name = "repl-nix-workspace"
 version = "0.1.0"
-description = "Add your description here"
+description = "HeartMesh Olympus — Python governance layer (9 god graphs + Pantheon orchestrator + FastAPI bridge)."
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.138.0",
     "uvicorn[standard]>=0.49.0",
+    "pydantic>=2.0",
 ]
+
+[project.optional-dependencies]
+# `pip install -e .[test]` is the self-sufficient install for running the
+# verification-before-done gate locally and in CI. Mirrors the install steps
+# in .github/workflows/flow-verify.yml so local = CI.
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+dev = [
+    "repl-nix-workspace[test]",
+]
+
+[tool.setuptools.packages.find]
+include = ["olympus*"]

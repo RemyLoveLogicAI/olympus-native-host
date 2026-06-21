@@ -40,16 +40,15 @@ jobs:
           node-version: '24'
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
         with:
           version: 11
 
       - name: Install Python deps
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pytest-asyncio
-          # Mirror the project's runtime deps so import paths resolve in CI.
-          pip install fastapi 'uvicorn[standard]' pydantic
+          # Self-sufficient test install — mirrors local `pip install -e .[test]`.
+          pip install -e .[test]
 
       - name: Install Node deps
         run: pnpm install --frozen-lockfile

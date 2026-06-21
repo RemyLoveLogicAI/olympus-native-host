@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# ─────────────────────────────────────────────────────────────────────────────
+# .git/hooks/pre-commit — verification-before-done gate
+# ─────────────────────────────────────────────────────────────────────────────
+# Invoked by `git commit` BEFORE the commit is created. Exits non-zero to
+# block the commit; the message printed becomes part of git's stderr.
+#
+# Behavior:
+#   1. If no staged changes touch code (Python, TS/JS, JSON, YAML, deps),
+#      skip silently. Doc-only commits should not pay the test cost.
+#   2. Otherwise, run scripts/flow-verify.sh fast (pytest + tsc, skip lint).
+#   3. Lint is intentionally NOT in pre-commit — it is run in CI and via
+#      `make verify` on demand. Pre-commit's job is correctness, not style.
+#
+# Bypass (use sparingly):
+#   git commit --no-verify
+# ─────────────────────────────────────────────────────────────────────────────
+
+RED=$'\033[31m'; GREEN=$'\033[32m'; YELLOW=$'\033[33m'; CYAN=$'\033[36m'; DIM=$'\033[2m'; OFF=$'\033[0m'
+note()  { printf '%s▸%s %s\n' "$CYAN" "$OFF" "$*"; }
+ok()    { printf '%s✓%s %s\n' "$GREEN" "$OFF" "$*"; }
+fail()  { printf '%s✗%s %s\n' "$RED"   "$OFF" "$*" >&2; }
+warn()  { printf '%s!%s %s\n' "$YELLOW" "$OFF" "$*" >&2; }
+
+# Find repo root regardless of where git invokes the hook from.
+HOOK_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HOOK_DIR/../.." && pwd)"
+cd "$ROOT"
+
+# ─── 1. Decide whether this commit warrants a verify run ─────────────────────
+
+staged="$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null)"
+[ -z "$staged" ] && exit 0
+
+# Patterns that trigger verification. Anything else = docs/markdown only.
+code_pattern='\.(py|ts|tsx|js|jsx|mjs|cjs|json|ya?ml|toml|sql)$'
+config_pattern='^(pytest\.ini|pyproject\.toml|tsconfig.*\.json|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|Makefile|WORKFLOWS\.md|scripts/.*\.sh)$'
+
+triggering="$(printf '%s\n' "$staged" | grep -E "$code_pattern|$config_pattern" || true)"
+
+if [ -z "$triggering" ]; then
+    # Pure docs/scripts commit — no verify needed.
+    exit 0
+fi
+
+# ─── 2. Run the fast verification gate ───────────────────────────────────────
+
+note "pre-commit: changes touch code — running flow-verify.sh fast"
+echo
+echo "$triggering" | sed "s/^/${DIM}  staged: ${OFF}/"
+
+# Allow opt-out per-commit via env var (NOT recommended).
+if [ "${FLOW_SKIP:-0}" = "1" ]; then
+    warn "FLOW_SKIP=1 set — skipping verify (you are on your own)"
+    exit 0
+fi
+
+if ! bash "$ROOT/scripts/flow-verify.sh" fast; then
+    echo
+    fail "verification-before-done gate FAILED — commit blocked"
+    warn "fix the failures above, then re-run: git commit (no --no-verify)"
+    warn "bypass once with:               git commit --no-verify"
+    exit 1
+fi
+
+echo
+ok "verification-before-done PASSED — committing"
+exit 0
+
+# --- BEGIN BEADS INTEGRATION v1.0.5 ---
+# This section is managed by beads. Do not remove these markers.
+if command -v bd >/dev/null 2>&1; then
+  export BD_GIT_HOOK=1
+  _bd_timeout=${BEADS_HOOK_TIMEOUT:-300}
+  _bd_used_perl=0
+  if command -v timeout >/dev/null 2>&1; then
+    timeout "$_bd_timeout" bd hooks run pre-commit "$@"
+    _bd_exit=$?
+  elif command -v gtimeout >/dev/null 2>&1; then
+    gtimeout "$_bd_timeout" bd hooks run pre-commit "$@"
+    _bd_exit=$?
+  elif command -v perl >/dev/null 2>&1; then
+    _bd_used_perl=1
+    perl -e 'alarm shift; exec @ARGV' "$_bd_timeout" bd hooks run pre-commit "$@"
+    _bd_exit=$?
+  else
+    echo >&2 "beads: hook 'pre-commit' running without timeout; install coreutils or perl to enable BEADS_HOOK_TIMEOUT"
+    bd hooks run pre-commit "$@"
+    _bd_exit=$?
+  fi
+  if [ $_bd_exit -eq 124 ] || { [ $_bd_used_perl -eq 1 ] && [ $_bd_exit -eq 142 ]; }; then
+    echo >&2 "beads: hook 'pre-commit' timed out after ${_bd_timeout}s — continuing without beads"
+    _bd_exit=0
+  fi
+  if [ $_bd_exit -eq 3 ]; then
+    echo >&2 "beads: database not initialized — skipping hook 'pre-commit'"
+    _bd_exit=0
+  fi
+  if [ $_bd_exit -ne 0 ]; then exit $_bd_exit; fi
+fi
+# --- END BEADS INTEGRATION v1.0.5 ---

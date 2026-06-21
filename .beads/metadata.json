@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "Visionary_Blueprint_Hub",
+  "project_id": "712abfa5-dbea-4143-b21b-0c4584dc2750"
+}

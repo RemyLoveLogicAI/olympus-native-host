@@ -27,6 +27,11 @@ node_modules
 !.vscode/launch.json
 !.vscode/extensions.json
 
+# environment files
+.env
+.env.local
+.env.*.local
+
 # misc
 /.sass-cache
 /connect.lock
@@ -52,3 +57,30 @@ Thumbs.db
 
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+*.egg
+
+# CI / verification-before-done log files
+.flow-verify.*.log
+
+
+# Literal ${HOME} cache trees accidentally produced by non-expanded path vars
+${HOME}/
+# Node version manager cache
+.pnpm-store/
+
+# Auxly - AI Task Management (internal data)
+.auxly/
