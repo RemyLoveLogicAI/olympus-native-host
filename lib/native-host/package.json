@@ -1,0 +1,27 @@
+{
+  "name": "@olympus/native-host",
+  "version": "0.1.0",
+  "description": "Olympus Native Host and PAI orchestration tools",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovelogic/olympus-native-host.git"
+  },
+  "files": [
+    "dist",
+    "src/native",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "react": "^19.2.7",
+    "typescript": "^5.0.0"
+  }
+}

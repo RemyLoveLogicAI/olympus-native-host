@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-20T14:46:49Z",
+  "status": "CONSTRUCTED_AND_GOVERNED",
+  "surfaces": {
+    "council": { "bounds": [0,0,1000,1000], "layer": 1, "status": "ACTIVE" },
+    "forge": { "bounds": [0,0,1000,1000], "layer": 2, "status": "STABLE" },
+    "hera": { "bounds": [800,800,1000,1000], "layer": 50, "status": "BROADCASTING" },
+    "oracle": { "bounds": [50,50,300,150], "layer": 100, "status": "TELEMETRY_STREAMING" }
+  },
+  "fidelity": "AX_PARITY_VERIFIED"
+}

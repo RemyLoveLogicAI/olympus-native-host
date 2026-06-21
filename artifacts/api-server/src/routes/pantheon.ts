@@ -82,7 +82,7 @@ router.patch("/pantheon/gods/:id/emphasis", async (req: Request, res: Response) 
           ...(patch.weight !== undefined ? { emphasis: Math.round(patch.weight) } : {}),
           ...(patch.temperature !== undefined ? { temperature: patch.temperature } : {}),
         })
-        .where(eq(godsTable.id, id))
+        .where(eq(godsTable.id, id as string))
         .catch(() => {/* ignore if god row missing */});
     }
   }
@@ -107,7 +107,7 @@ router.delete("/pantheon/gods/:id/emphasis", async (req: Request, res: Response)
           ...(patch.weight !== undefined ? { emphasis: Math.round(patch.weight) } : {}),
           ...(patch.temperature !== undefined ? { temperature: patch.temperature } : {}),
         })
-        .where(eq(godsTable.id, id))
+        .where(eq(godsTable.id, id as string))
         .catch(() => {});
     }
   }
@@ -286,7 +286,7 @@ router.post("/pantheon/decrees/:id/revoke", async (req: Request, res: Response) 
         state: "TOMBSTONED",
         revocationColor: "RED",
       })
-      .where(eq(decreesTable.id, id))
+      .where(eq(decreesTable.id, id as string))
       .catch(() => {});
   }
 
