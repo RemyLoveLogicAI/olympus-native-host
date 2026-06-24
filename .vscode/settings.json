@@ -18,5 +18,6 @@
             "type": "official-skills",
             "value": "directory"
         }
-    ]
+    ],
+    "specstory.cloudSync.enabled": "never"
 }

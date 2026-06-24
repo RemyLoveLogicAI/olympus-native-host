@@ -1,6 +1,0 @@
-- [Olympus Terminal architecture](olympus-terminal.md) — React+Vite terminal OS; Nord palette; 9-surface pane layout; LangGraph boot stubs in olympus/; PostgreSQL via Drizzle.
-- [Custom Olympus skills](olympus-skills.md) — 4 custom skills in .agents/skills/: shadr (design system), brainstorm (Council of Nine), judgment (Quality+Assassin Judge), skill-discovery (frontier finder).
-- [Olympus god graphs implementation](olympus-god-graphs.md) — 9 god StateGraphs in olympus/gods/; Pantheon orchestrator; Hera gate invariant; Hades crypto chain.
-- [node-pty esbuild setup](node-pty-esbuild.md) — node-pty + ws must be external in esbuild; native binary needs manual node-gyp rebuild; pnpm.onlyBuiltDependencies must include node-pty.
-- [Spatial Olympus deployment workaround](spatial-3d-deployment.md) — artifact workflow circuit-breaker: serve spatial-3d dist via API server static middleware instead of its own workflow.
-- [WS upgrade routing](ws-upgrade-routing.md) — api-server has multiple `server.on('upgrade')` listeners; each must match parsed pathname with a distinct `endsWith` suffix (never raw-url `includes`) or a crafted path double-claims a socket → crash DoS.
