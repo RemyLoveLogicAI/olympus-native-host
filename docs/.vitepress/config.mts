@@ -8,7 +8,8 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'Guide', link: '/guide' },
       { text: 'Architecture', link: '/architecture' },
-      { text: 'Verification', link: '/verification' }
+      { text: 'Verification', link: '/verification' },
+      { text: 'Deployment', link: '/deployment' }
     ],
     sidebar: [
       {
@@ -16,7 +17,8 @@ export default defineConfig({
         items: [
           { text: 'Getting Started', link: '/guide' },
           { text: 'System Architecture', link: '/architecture' },
-          { text: 'Verification & Safety', link: '/verification' }
+          { text: 'Verification & Safety', link: '/verification' },
+          { text: 'Deployment & Publication', link: '/deployment' }
         ]
       }
     ],
