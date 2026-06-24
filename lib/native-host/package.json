@@ -1,5 +1,5 @@
 {
-  "name": "@lovelogicai/native-host",
+  "name": "lovelogic-native-host",
   "version": "0.1.0",
   "description": "Olympus Native Host and PAI orchestration tools",
   "main": "dist/index.js",

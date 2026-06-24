@@ -33,7 +33,7 @@ Olympus Native Host acts as the execution cockpit for client-side agent networks
 
 ```bash
 # Install NPM helper harness
-npm install @lovelogicai/native-host
+npm install lovelogic-native-host
 
 # Clone and compile the native Swift executable
 git clone https://github.com/RemyLoveLogicAI/olympus-native-host.git

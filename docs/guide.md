@@ -16,7 +16,7 @@ Ensure you have the following installed on your macOS machine:
 ### Adding the NPM Package
 Add the orchestration and verification helpers directly to your project:
 ```bash
-npm install @lovelogicai/native-host
+npm install lovelogic-native-host
 ```
 
 ### Compiling the Native Application

@@ -6,8 +6,7 @@ module.exports = {
     logo: '/logo.png',
     nav: [
       { text: 'Guide', link: '/guide' },
-      { text: 'Architecture', link: '/architecture' },
-      { text: 'NPM Registry', link: 'https://www.npmjs.com/package/@lovelogicai/native-host' }
+      { text: 'NPM Registry', link: 'https://www.npmjs.com/package/lovelogic-native-host' }
     ],
     sidebar: [
       {
