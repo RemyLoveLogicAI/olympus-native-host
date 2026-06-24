@@ -174,18 +174,20 @@ else
   run_test "ArchivalLedger runtime tests" "$ARCH_OUTPUT"
 fi
 
-# ── 6. Swift file existence checks ─────────────────────────
-log "Checking Swift native source files..."
+# ── 6. Swift & Component file existence checks ─────────────────────────
+log "Checking Swift and Component source files..."
 for f in \
   "src/native/theater/OlympusHost.swift" \
   "src/native/theater/RendererBridge.swift" \
   "src/native/theater/main.swift" \
+  "src/components/CouncilBase.tsx" \
+  "dist/components/CouncilBase.js" \
   ".config/cmux/sidebars/pai-cockpit.swift"
 do
   if [ -f "$f" ]; then
-    run_test "Swift file present: $f" "ok"
+    run_test "File present: $f" "ok"
   else
-    run_test "Swift file present: $f" "Missing"
+    run_test "File present: $f" "Missing"
   fi
 done
 

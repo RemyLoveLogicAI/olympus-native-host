@@ -2,4 +2,6 @@
 export * from './hooks/hera-gate.js';
 export * from './hooks/hades-ledger.js';
 export * from './services/archival-ledger.js';
+export * from './components/CouncilBase.js';
 export * from './types/index.js';
+
