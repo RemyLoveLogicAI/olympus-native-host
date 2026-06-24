@@ -1,0 +1,47 @@
+{
+  "name": "@olympus/native-host",
+  "version": "0.1.0",
+  "description": "Olympus Native Host — high-fidelity spatial orchestration theater for PAI swarm networks.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lovelogic/olympus-native-host.git"
+  },
+  "homepage": "https://lovelogic.github.io/olympus-native-host",
+  "files": [
+    "dist",
+    "src/native",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "bash scripts/run_tests.sh",
+    "prepublishOnly": "npm run build && npm run test",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "typescript": "^5.0.0",
+    "vitepress": "^1.0.0"
+  },
+  "keywords": [
+    "PAI",
+    "orchestration",
+    "native-host",
+    "olympus",
+    "agent",
+    "cmux",
+    "swarm",
+    "spatial"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

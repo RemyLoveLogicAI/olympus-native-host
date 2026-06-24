@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.snapshot
+pai-parallel-*/
+*.log
+*.pid
+staging_output.txt
+build_output.json
+artifacts/
+.planning/workspaces/
