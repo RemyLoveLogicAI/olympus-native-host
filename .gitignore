@@ -9,3 +9,5 @@ staging_output.txt
 build_output.json
 artifacts/
 .planning/workspaces/
+src/native/theater/OlympusNativeHost
+

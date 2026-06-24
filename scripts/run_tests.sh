@@ -182,6 +182,7 @@ for f in \
   "src/native/theater/main.swift" \
   "src/components/CouncilBase.tsx" \
   "dist/components/CouncilBase.js" \
+  "src/native/theater/OlympusNativeHost" \
   ".config/cmux/sidebars/pai-cockpit.swift"
 do
   if [ -f "$f" ]; then
@@ -190,6 +191,14 @@ do
     run_test "File present: $f" "Missing"
   fi
 done
+
+# ── 7. UDS Socket Integration Test ─────────────────────────
+log "Running UDS Telemetry stream integration check..."
+if node dist/services/test_uds.js; then
+  run_test "UDS Telemetry Stream integration succeeds" "ok"
+else
+  run_test "UDS Telemetry Stream integration succeeds" "Failed"
+fi
 
 # ── Summary ─────────────────────────────────────────────────
 echo ""

@@ -63,8 +63,88 @@ class OlympusHost: NSObject, NSApplicationDelegate {
             return
         }
         self.udsSocketFd = fd
-        print("[OlympusHost] ✅ UDS telemetry socket initialized at \(udsPath)")
-        // In production: bind, listen, and accept on a background DispatchQueue
+
+        var addr = sockaddr_un()
+        addr.sun_family = sa_family_t(AF_UNIX)
+
+        let pathLen = udsPath.utf8.count
+        if pathLen >= 104 {
+            print("[OlympusHost] ❌ UDS path too long")
+            return
+        }
+
+        _ = withUnsafeMutablePointer(to: &addr.sun_path) { sunPathPtr in
+            udsPath.withCString { cString in
+                memcpy(sunPathPtr, cString, pathLen + 1)
+            }
+        }
+
+        let addrLen = socklen_t(MemoryLayout<sa_family_t>.size + pathLen + 1)
+
+        let bindResult = withUnsafePointer(to: &addr) { addrPtr in
+            addrPtr.withMemoryRebound(to: sockaddr.self, capacity: 1) { sockaddrPtr in
+                Darwin.bind(fd, sockaddrPtr, addrLen)
+            }
+        }
+
+        guard bindResult == 0 else {
+            print("[OlympusHost] ❌ Failed to bind UDS socket")
+            return
+        }
+
+        guard listen(fd, 5) == 0 else {
+            print("[OlympusHost] ❌ Failed to listen on UDS socket")
+            return
+        }
+
+        print("[OlympusHost] ✅ UDS socket listening at \(udsPath)")
+
+        DispatchQueue.global(qos: .background).async { [weak self] in
+            self?.acceptConnections()
+        }
+    }
+
+    private func acceptConnections() {
+        while udsSocketFd >= 0 {
+            var clientAddr = sockaddr()
+            var clientAddrLen = socklen_t(MemoryLayout<sockaddr>.size)
+            let clientFd = accept(udsSocketFd, &clientAddr, &clientAddrLen)
+
+            guard clientFd >= 0 else {
+                if udsSocketFd < 0 { break }
+                continue
+            }
+
+            DispatchQueue.global(qos: .background).async { [weak self] in
+                self?.handleClient(clientFd)
+            }
+        }
+    }
+
+    private func handleClient(_ clientFd: Int32) {
+        var buffer = [UInt8](repeating: 0, count: 4096)
+        var dataAccumulator = Data()
+
+        while true {
+            let bytesRead = read(clientFd, &buffer, buffer.count)
+            guard bytesRead > 0 else {
+                break
+            }
+
+            dataAccumulator.append(buffer, count: bytesRead)
+
+            while let newlineIndex = dataAccumulator.firstIndex(of: 0x0A) {
+                let lineData = dataAccumulator.prefix(upTo: newlineIndex)
+                dataAccumulator.removeSubrange(0...newlineIndex)
+
+                if let lineString = String(data: lineData, encoding: .utf8) {
+                    print("[OlympusHost] Received packet: \(lineString)")
+                    fflush(stdout)
+                }
+            }
+        }
+
+        close(clientFd)
     }
 
     func applicationWillTerminate(_ notification: Notification) {
