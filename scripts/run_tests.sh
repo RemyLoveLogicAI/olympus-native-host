@@ -182,6 +182,24 @@ for f in \
   "src/native/theater/main.swift" \
   "src/components/CouncilBase.tsx" \
   "dist/components/CouncilBase.js" \
+  "src/components/ForgeBase.tsx" \
+  "dist/components/ForgeBase.js" \
+  "src/components/DreamLog.tsx" \
+  "dist/components/DreamLog.js" \
+  "src/components/TheaterSurface.tsx" \
+  "dist/components/TheaterSurface.js" \
+  "src/components/OlympusTheater.tsx" \
+  "dist/components/OlympusTheater.js" \
+  "src/surfaces/CouncilSurface.tsx" \
+  "dist/surfaces/CouncilSurface.js" \
+  "src/surfaces/ForgeSurface.tsx" \
+  "dist/surfaces/ForgeSurface.js" \
+  "src/surfaces/HeraGateSurface.tsx" \
+  "dist/surfaces/HeraGateSurface.js" \
+  "src/surfaces/DreamLogSurface.tsx" \
+  "dist/surfaces/DreamLogSurface.js" \
+  "src/surfaces/OracleFeedSurface.tsx" \
+  "dist/surfaces/OracleFeedSurface.js" \
   "src/native/theater/OlympusNativeHost" \
   ".config/cmux/sidebars/pai-cockpit.swift"
 do
