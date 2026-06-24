@@ -200,6 +200,14 @@ else
   run_test "UDS Telemetry Stream integration succeeds" "Failed"
 fi
 
+# ── 8. Olympian Swarm Integration Test ──────────────────────
+log "Running Olympian Agent Swarm integration check..."
+if node dist/agents/test_agents.js; then
+  run_test "Olympian Agent Swarm integration succeeds" "ok"
+else
+  run_test "Olympian Agent Swarm integration succeeds" "Failed"
+fi
+
 # ── Summary ─────────────────────────────────────────────────
 echo ""
 echo "══════════════════════════════════════════"
