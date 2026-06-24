@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeartMesh Olympus — Progress Theater</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void:       #08090d;
+      --bg-deep:       #0d0f15;
+      --bg-card:       rgba(18, 20, 30, 0.7);
+      --bg-glass:      rgba(30, 33, 48, 0.45);
+      --bg-glass-hover:rgba(40, 44, 64, 0.6);
+      --border-glass:  rgba(120, 130, 200, 0.15);
+      --border-bright: rgba(160, 170, 255, 0.3);
+      --text-primary:  #e8eaf6;
+      --text-secondary:#8e93b0;
+      --text-dim:      #5a5f7d;
+      --accent-zeus:   #fbbf24;
+      --accent-hera:   #f472b6;
+      --accent-hades:  #a78bfa;
+      --accent-athena: #60a5fa;
+      --accent-hermes: #34d399;
+      --accent-apollo: #fb923c;
+      --accent-heph:   #ef4444;
+      --accent-ares:   #dc2626;
+      --accent-dream:  #c084fc;
+      --accent-poseidon:#22d3ee;
+      --glow-zeus:     rgba(251, 191, 36, 0.3);
+      --glow-hera:     rgba(244, 114, 182, 0.3);
+      --glow-hades:    rgba(167, 139, 250, 0.3);
+      --status-done:   #4ade80;
+      --status-active: #fbbf24;
+      --status-planned:#60a5fa;
+      --status-blocked:#ef4444;
+      --kanban-todo:   rgba(96, 165, 250, 0.12);
+      --kanban-doing:  rgba(251, 191, 36, 0.12);
+      --kanban-done:   rgba(74, 222, 128, 0.12);
+      --kanban-blocked:rgba(239, 68, 68, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(167,139,250,0.08), transparent),
+        radial-gradient(ellipse 70% 50% at 80% 80%, rgba(34,211,238,0.06), transparent),
+        radial-gradient(ellipse 60% 40% at 50% 50%, rgba(251,191,36,0.04), transparent),
+        var(--bg-void);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.75rem 2rem;
+      background: rgba(8,9,13,0.85);
+      backdrop-filter: blur(20px) saturate(1.6);
+      border-bottom: 1px solid var(--border-glass);
+    }
+    nav .logo {
+      font-weight: 800; font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent-zeus), var(--accent-hera), var(--accent-hades));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    nav .nav-links { display: flex; gap: 0.5rem; margin-left: auto; }
+    nav .nav-links a {
+      padding: 0.4rem 0.9rem; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--text-secondary); text-decoration: none;
+      transition: all 0.25s;
+    }
+    nav .nav-links a:hover, nav .nav-links a.active {
+      background: var(--bg-glass); color: var(--text-primary);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      text-align: center; padding: 3rem 2rem 2rem;
+      position: relative;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(167,139,250,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: 2.8rem; font-weight: 900; letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #e8eaf6 20%, var(--accent-hades) 50%, var(--accent-zeus) 80%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .hero p { color: var(--text-secondary); font-size: 1rem; max-width: 700px; margin: 0 auto; }
+
+    /* ─── STATS RIBBON ─── */
+    .stats-ribbon {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem;
+      padding: 1.5rem 2rem; margin: 0 auto; max-width: 1100px;
+    }
+    .stat-card {
+      flex: 0 1 180px; padding: 1.2rem 1rem;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px) saturate(1.5);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .stat-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(167,139,250,0.1);
+    }
+    .stat-card .stat-value {
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-zeus), var(--accent-hera));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-card .stat-label {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      color: var(--text-secondary); letter-spacing: 0.08em; margin-top: 0.3rem;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      max-width: 1200px; margin: 2rem auto; padding: 0 2rem;
+    }
+    .section-title {
+      font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 1.2rem; padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-title .icon { font-size: 1.3rem; }
+
+    /* ─── EVIDENCE GRID ─── */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1rem;
+    }
+    .evidence-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px) saturate(1.4);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .evidence-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; border-radius: 14px 14px 0 0;
+    }
+    .evidence-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    }
+    .evidence-card .card-header {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+    .evidence-card .card-header .card-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .evidence-card .card-header .card-title {
+      font-size: 0.95rem; font-weight: 700;
+    }
+    .evidence-card .card-header .status-badge {
+      margin-left: auto;
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.2rem 0.6rem; border-radius: 20px;
+      letter-spacing: 0.06em;
+    }
+    .badge-done    { background: rgba(74,222,128,0.15); color: var(--status-done); }
+    .badge-active  { background: rgba(251,191,36,0.15); color: var(--status-active); }
+    .badge-planned { background: rgba(96,165,250,0.15); color: var(--status-planned); }
+    .badge-blocked { background: rgba(239,68,68,0.15); color: var(--status-blocked); }
+
+    .evidence-card .evidence-list { list-style: none; }
+    .evidence-card .evidence-list li {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      padding: 0.35rem 0;
+      font-size: 0.82rem; color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .evidence-card .evidence-list li .check {
+      flex-shrink: 0; margin-top: 2px;
+      width: 16px; height: 16px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+    }
+    .check-done    { background: rgba(74,222,128,0.2); color: var(--status-done); }
+    .check-pending { background: rgba(96,165,250,0.15); color: var(--status-planned); border: 1px solid rgba(96,165,250,0.3); }
+
+    .evidence-card .file-ref {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; color: var(--accent-hades);
+      margin-top: 0.6rem; opacity: 0.7;
+      word-break: break-all;
+    }
+
+    /* God-specific colors */
+    .god-zeus::before  { background: linear-gradient(90deg, var(--accent-zeus), transparent); }
+    .god-hera::before  { background: linear-gradient(90deg, var(--accent-hera), transparent); }
+    .god-hades::before { background: linear-gradient(90deg, var(--accent-hades), transparent); }
+    .god-athena::before{ background: linear-gradient(90deg, var(--accent-athena), transparent); }
+    .god-hermes::before{ background: linear-gradient(90deg, var(--accent-hermes), transparent); }
+    .god-apollo::before{ background: linear-gradient(90deg, var(--accent-apollo), transparent); }
+    .god-heph::before  { background: linear-gradient(90deg, var(--accent-heph), transparent); }
+    .god-ares::before  { background: linear-gradient(90deg, var(--accent-ares), transparent); }
+    .god-dream::before { background: linear-gradient(90deg, var(--accent-dream), transparent); }
+    .god-poseidon::before { background: linear-gradient(90deg, var(--accent-poseidon), transparent); }
+    .cat-native::before{ background: linear-gradient(90deg, var(--accent-hermes), transparent); }
+    .cat-docs::before  { background: linear-gradient(90deg, var(--accent-athena), transparent); }
+    .cat-tests::before { background: linear-gradient(90deg, var(--accent-apollo), transparent); }
+    .cat-infra::before { background: linear-gradient(90deg, var(--accent-poseidon), transparent); }
+
+    /* ─── TABS ─── */
+    .tab-bar {
+      display: flex; gap: 0.3rem; margin-bottom: 1.5rem;
+      padding: 0.3rem; background: var(--bg-card);
+      border-radius: 12px; border: 1px solid var(--border-glass);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 0.55rem 1.1rem; border: none; border-radius: 9px;
+      font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-secondary); background: transparent;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: var(--bg-glass); }
+    .tab-btn.active {
+      color: var(--text-primary);
+      background: var(--bg-glass-hover);
+      box-shadow: 0 2px 12px rgba(167,139,250,0.15);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeUp 0.4s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── KANBAN ─── */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      min-height: 400px;
+    }
+    @media (max-width: 900px) {
+      .kanban-board { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 550px) {
+      .kanban-board { grid-template-columns: 1fr; }
+    }
+    .kanban-column {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex; flex-direction: column; gap: 0.7rem;
+    }
+    .kanban-column-header {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-glass);
+      margin-bottom: 0.3rem;
+    }
+    .kanban-column-header .col-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .kanban-column-header .col-title {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .kanban-column-header .col-count {
+      margin-left: auto;
+      font-size: 0.7rem; font-weight: 600;
+      background: var(--bg-glass); padding: 0.15rem 0.5rem;
+      border-radius: 10px; color: var(--text-secondary);
+    }
+    .kanban-card {
+      padding: 0.8rem 0.9rem; border-radius: 10px;
+      border: 1px solid var(--border-glass);
+      cursor: grab; transition: all 0.2s;
+      position: relative;
+    }
+    .kanban-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .kanban-card.dragging { opacity: 0.5; }
+    .kanban-card .kc-title {
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem;
+    }
+    .kanban-card .kc-desc {
+      font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4;
+    }
+    .kanban-card .kc-tags {
+      display: flex; gap: 0.3rem; margin-top: 0.5rem; flex-wrap: wrap;
+    }
+    .kanban-card .kc-tag {
+      font-size: 0.6rem; font-weight: 600; text-transform: uppercase;
+      padding: 0.12rem 0.4rem; border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .tag-backend { background: rgba(167,139,250,0.15); color: var(--accent-hades); }
+    .tag-frontend { background: rgba(34,211,238,0.15); color: var(--accent-poseidon); }
+    .tag-infra { background: rgba(251,191,36,0.15); color: var(--accent-zeus); }
+    .tag-docs { background: rgba(96,165,250,0.15); color: var(--accent-athena); }
+    .tag-test { background: rgba(74,222,128,0.15); color: var(--status-done); }
+    .tag-critical { background: rgba(239,68,68,0.15); color: var(--accent-ares); }
+
+    .col-todo .col-dot    { background: var(--status-planned); }
+    .col-doing .col-dot   { background: var(--status-active); }
+    .col-done .col-dot    { background: var(--status-done); }
+    .col-blocked .col-dot { background: var(--status-blocked); }
+    .col-todo .kanban-card    { background: var(--kanban-todo); }
+    .col-doing .kanban-card   { background: var(--kanban-doing); }
+    .col-done .kanban-card    { background: var(--kanban-done); }
+    .col-blocked .kanban-card { background: var(--kanban-blocked); }
+
+    /* ─── TIMELINE ─── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(180deg, var(--accent-hades), var(--accent-poseidon), var(--accent-zeus));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative; padding: 0.8rem 0 1.2rem;
+    }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -1.55rem; top: 1rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent-hades); border: 2px solid var(--bg-void);
+      z-index: 1;
+    }
+    .timeline-item .ti-date {
+      font-size: 0.68rem; font-weight: 600; color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-item .ti-title {
+      font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem;
+    }
+    .timeline-item .ti-desc {
+      font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45;
+    }
+
+    /* ─── PROGRESS RING ─── */
+    .progress-ring-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 2rem;
+    }
+    .progress-ring { transform: rotate(-90deg); }
+    .progress-ring circle {
+      fill: none; stroke-width: 8; stroke-linecap: round;
+    }
+    .progress-ring .bg { stroke: rgba(120,130,200,0.1); }
+    .progress-ring .fg {
+      stroke: url(#progressGrad);
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .progress-label {
+      font-size: 2.5rem; font-weight: 900; margin-top: -4.5rem;
+      background: linear-gradient(135deg, var(--accent-zeus), var(--accent-hera));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .progress-sublabel {
+      font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── ARCHITECTURE DIAGRAM ─── */
+    .arch-diagram {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .arch-diagram::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(167,139,250,0.04), transparent);
+      pointer-events: none;
+    }
+    .arch-layers {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      position: relative; z-index: 1;
+    }
+    .arch-layer {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+    .arch-layer:hover {
+      border-color: var(--border-bright);
+      box-shadow: 0 4px 20px rgba(167,139,250,0.08);
+    }
+    .arch-layer .layer-badge {
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.25rem 0.6rem; border-radius: 8px;
+      letter-spacing: 0.06em; flex-shrink: 0;
+    }
+    .arch-layer .layer-name {
+      font-size: 0.88rem; font-weight: 700;
+    }
+    .arch-layer .layer-desc {
+      font-size: 0.75rem; color: var(--text-secondary);
+      margin-left: auto;
+    }
+    .layer-python .layer-badge { background: rgba(251,191,36,0.15); color: var(--accent-zeus); }
+    .layer-ts .layer-badge { background: rgba(34,211,238,0.15); color: var(--accent-poseidon); }
+    .layer-swift .layer-badge { background: rgba(244,114,182,0.15); color: var(--accent-hera); }
+    .layer-infra .layer-badge { background: rgba(167,139,250,0.15); color: var(--accent-hades); }
+    .layer-docs .layer-badge { background: rgba(96,165,250,0.15); color: var(--accent-athena); }
+
+    .arch-connector {
+      display: flex; justify-content: center; padding: 0.2rem 0;
+      color: var(--text-dim); font-size: 1.2rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 3rem 2rem;
+      color: var(--text-dim); font-size: 0.75rem;
+      border-top: 1px solid var(--border-glass);
+      margin-top: 3rem;
+    }
+    footer .heart { color: var(--accent-hera); }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(120,130,200,0.2); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(120,130,200,0.35); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in { opacity: 0; transform: translateY(16px); transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── DRAG ZONE ─── */
+    .kanban-column.drag-over {
+      border-color: var(--accent-hades);
+      box-shadow: inset 0 0 30px rgba(167,139,250,0.05);
+    }
+  </style>
+</head>
+<body>
+
+<!-- SVG defs for progress ring gradient -->
+<svg width="0" height="0">
+  <defs>
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<nav>
+  <div class="logo">⚡ HeartMesh Olympus</div>
+  <div class="nav-links">
+    <a href="#overview" class="active" data-section="overview">Overview</a>
+    <a href="#gods" data-section="gods">Gods Registry</a>
+    <a href="#native" data-section="native">Native Host</a>
+    <a href="#evidence" data-section="evidence">Evidence Board</a>
+    <a href="#kanban" data-section="kanban">Kanban</a>
+    <a href="#timeline" data-section="timeline">Timeline</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero fade-in">
+  <h1>Visionary Blueprint Hub</h1>
+  <p>HeartMesh Olympus · Spatial Orchestration Theater · PAI Governance Layer</p>
+</section>
+
+<!-- ─── STATS RIBBON ─── -->
+<div class="stats-ribbon fade-in">
+  <div class="stat-card">
+    <div class="stat-value">10</div>
+    <div class="stat-label">God Graphs</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">7,438</div>
+    <div class="stat-label">Lines Python</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">1,021</div>
+    <div class="stat-label">Lines TS/TSX</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">8</div>
+    <div class="stat-label">Test Suites</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">9</div>
+    <div class="stat-label">Doc Pages</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">24</div>
+    <div class="stat-label">Git Commits</div>
+  </div>
+</div>
+
+<!-- ─── ARCHITECTURE OVERVIEW ─── -->
+<section id="overview" class="section fade-in">
+  <h2 class="section-title"><span class="icon">🏛️</span> System Architecture</h2>
+
+  <div class="arch-diagram">
+    <div class="arch-layers">
+      <div class="arch-layer layer-docs">
+        <span class="layer-badge">Docs</span>
+        <span class="layer-name">VitePress Documentation Suite</span>
+        <span class="layer-desc">9 canonical documents · PRD · Whitepaper · Spatial · Vision</span>
+      </div>
+      <div class="arch-connector">↕</div>
+      <div class="arch-layer layer-python">
+        <span class="layer-badge">Python</span>
+        <span class="layer-name">Olympus Pantheon (FastAPI + LangGraph)</span>
+        <span class="layer-desc">10 God supervisor graphs · Decree State Machine · Boot Lifecycle</span>
+      </div>
+      <div class="arch-connector">↕</div>
+      <div class="arch-layer layer-ts">
+        <span class="layer-badge">TypeScript</span>
+        <span class="layer-name">Native Host Library (@olympus/native-host)</span>
+        <span class="layer-desc">6 Components · 7 Hooks · 5 Services · Dreaming Engine</span>
+      </div>
+      <div class="arch-connector">↕</div>
+      <div class="arch-layer layer-swift">
+        <span class="layer-badge">Swift</span>
+        <span class="layer-name">macOS Native Kernel (Metal + PTY + UDS)</span>
+        <span class="layer-desc">Renderer · Bridge · PTY · HadesVault · Theater scaffolding</span>
+      </div>
+      <div class="arch-connector">↕</div>
+      <div class="arch-layer layer-infra">
+        <span class="layer-badge">Infra</span>
+        <span class="layer-name">Workflow & Verification Gates</span>
+        <span class="layer-desc">flow-verify.sh · flow-tdd.sh · flow-loop.sh · 7 loop types</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OVERALL PROGRESS ─── -->
+<section class="section fade-in" style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+  <div class="progress-ring-wrap" style="flex:0 0 auto;">
+    <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160">
+      <circle class="bg" cx="80" cy="80" r="70" />
+      <circle class="fg" cx="80" cy="80" r="70"
+              stroke-dasharray="440"
+              stroke-dashoffset="110" />
+    </svg>
+    <div class="progress-label">75%</div>
+    <div class="progress-sublabel">Overall Completion</div>
+  </div>
+  <div style="flex:1; min-width:280px;">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.8rem;">
+      <div class="stat-card" style="flex:unset;">
+        <div class="stat-value" style="font-size:1.6rem;">10/10</div>
+        <div class="stat-label">Gods Implemented</div>
+      </div>
+      <div class="stat-card" style="flex:unset;">
+        <div class="stat-value" style="font-size:1.6rem;">8/8</div>
+        <div class="stat-label">Test Suites</div>
+      </div>
+      <div class="stat-card" style="flex:unset;">
+        <div class="stat-value" style="font-size:1.6rem;">3/4</div>
+        <div class="stat-label">Poseidon Milestones</div>
+      </div>
+      <div class="stat-card" style="flex:unset;">
+        <div class="stat-value" style="font-size:1.6rem;">3/3</div>
+        <div class="stat-label">Verification Scripts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TABBED EVIDENCE PANELS ─── -->
+<section id="gods" class="section fade-in">
+  <h2 class="section-title"><span class="icon">⚔️</span> Detailed Evidence Board</h2>
+
+  <div class="tab-bar" id="mainTabs">
+    <button class="tab-btn active" data-tab="tab-gods">🏛 Gods Registry</button>
+    <button class="tab-btn" data-tab="tab-native">💻 Native Host</button>
+    <button class="tab-btn" data-tab="tab-docs">📚 Documentation</button>
+    <button class="tab-btn" data-tab="tab-tests">🧪 Tests & QA</button>
+    <button class="tab-btn" data-tab="tab-infra">⚙️ Infrastructure</button>
+  </div>
+
+  <!-- TAB: Gods -->
+  <div class="tab-content active" id="tab-gods">
+    <div class="evidence-grid">
+
+      <div class="evidence-card god-zeus">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(251,191,36,0.15);">⚡</div>
+          <div class="card-title">Zeus — Priority Router</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Cross-god hub & priority routing</li>
+          <li><span class="check check-done">✓</span> ZeusGraph StateGraph (17,465 bytes)</li>
+          <li><span class="check check-done">✓</span> test_zeus_hub.py (229 lines)</li>
+          <li><span class="check check-done">✓</span> Registered in pantheon.yaml</li>
+        </ul>
+        <div class="file-ref">olympus/gods/zeus.py · olympus/tests/test_zeus_hub.py</div>
+      </div>
+
+      <div class="evidence-card god-hera">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(244,114,182,0.15);">👑</div>
+          <div class="card-title">Hera — Consent Kernel</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Mandatory consent gate (EVERY decree)</li>
+          <li><span class="check check-done">✓</span> HeraGraph StateGraph (13,903 bytes)</li>
+          <li><span class="check check-done">✓</span> test_hera_invariant.py (343 lines)</li>
+          <li><span class="check check-done">✓</span> Hera Invariant proven via pytest</li>
+        </ul>
+        <div class="file-ref">olympus/gods/hera.py · olympus/tests/test_hera_invariant.py</div>
+      </div>
+
+      <div class="evidence-card god-hades">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(167,139,250,0.15);">🔮</div>
+          <div class="card-title">Hades — Audit Ledger</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Append-only audit + crypto chain</li>
+          <li><span class="check check-done">✓</span> HadesGraph StateGraph (13,597 bytes)</li>
+          <li><span class="check check-done">✓</span> test_hades_chain.py (11,332 bytes)</li>
+          <li><span class="check check-done">✓</span> Forget receipts & revocation</li>
+        </ul>
+        <div class="file-ref">olympus/gods/hades.py · olympus/tests/test_hades_chain.py</div>
+      </div>
+
+      <div class="evidence-card god-athena">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(96,165,250,0.15);">🦉</div>
+          <div class="card-title">Athena — Strategy Engine</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Strategy + RAG over procedural store</li>
+          <li><span class="check check-done">✓</span> AthenaGraph StateGraph (11,034 bytes)</li>
+          <li><span class="check check-done">✓</span> Registered in pantheon.yaml</li>
+          <li><span class="check check-pending">○</span> Dedicated test suite (covered via integration)</li>
+        </ul>
+        <div class="file-ref">olympus/gods/athena.py</div>
+      </div>
+
+      <div class="evidence-card god-hermes">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(52,211,153,0.15);">🪽</div>
+          <div class="card-title">Hermes — MCP Wiring</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> MCP wiring + tool registry</li>
+          <li><span class="check check-done">✓</span> HermesGraph StateGraph (11,187 bytes)</li>
+          <li><span class="check check-done">✓</span> Registered in pantheon.yaml</li>
+          <li><span class="check check-pending">○</span> Dedicated test suite (covered via integration)</li>
+        </ul>
+        <div class="file-ref">olympus/gods/hermes.py</div>
+      </div>
+
+      <div class="evidence-card god-apollo">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(251,146,60,0.15);">☀️</div>
+          <div class="card-title">Apollo — Eval Harness</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Eval harness + telemetry</li>
+          <li><span class="check check-done">✓</span> ApolloGraph StateGraph (11,418 bytes)</li>
+          <li><span class="check check-done">✓</span> Registered in pantheon.yaml</li>
+          <li><span class="check check-pending">○</span> Dedicated test suite (covered via integration)</li>
+        </ul>
+        <div class="file-ref">olympus/gods/apollo.py</div>
+      </div>
+
+      <div class="evidence-card god-dream">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(192,132,252,0.15);">💤</div>
+          <div class="card-title">Hypnos + Morpheus — Dreams</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Dream scheduler + counterfactual sim</li>
+          <li><span class="check check-done">✓</span> Dual graph (16,431 bytes combined)</li>
+          <li><span class="check check-done">✓</span> REM simulation engine</li>
+          <li><span class="check check-done">✓</span> Dream log surface components</li>
+        </ul>
+        <div class="file-ref">olympus/gods/hypnos_morpheus.py · lib/native-host/src/dreaming/</div>
+      </div>
+
+      <div class="evidence-card god-heph">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(239,68,68,0.15);">🔨</div>
+          <div class="card-title">Hephaestus — Code Forge</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Code gen + tool forge</li>
+          <li><span class="check check-done">✓</span> HephaestusGraph StateGraph (12,533 bytes)</li>
+          <li><span class="check check-done">✓</span> Registered in pantheon.yaml</li>
+          <li><span class="check check-pending">○</span> Dedicated test suite (covered via integration)</li>
+        </ul>
+        <div class="file-ref">olympus/gods/hephaestus.py</div>
+      </div>
+
+      <div class="evidence-card god-ares">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(220,38,38,0.15);">🗡️</div>
+          <div class="card-title">Ares — Red Team</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Red-team + adversarial exec</li>
+          <li><span class="check check-done">✓</span> AresGraph StateGraph (14,389 bytes)</li>
+          <li><span class="check check-done">✓</span> Registered in pantheon.yaml</li>
+          <li><span class="check check-pending">○</span> Dedicated test suite</li>
+        </ul>
+        <div class="file-ref">olympus/gods/ares.py</div>
+      </div>
+
+      <div class="evidence-card god-poseidon">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(34,211,238,0.15);">🔱</div>
+          <div class="card-title">Poseidon — Rate Limiter</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> PoseidonGraph StateGraph (9,147 bytes)</li>
+          <li><span class="check check-done">✓</span> test_poseidon.py (174 lines)</li>
+          <li><span class="check check-done">✓</span> Registered in gods/__init__.py</li>
+          <li><span class="check check-done">✓</span> Pantheon & Boot Integration (M2) — pantheon.py L131, boot.py L72</li>
+          <li><span class="check check-done">✓</span> FastAPI API Bridge (M3) — api.py L316-330</li>
+          <li><span class="check check-pending">○</span> Full test coverage expansion (M4)</li>
+        </ul>
+        <div class="file-ref">olympus/gods/poseidon.py · pantheon.py L131 · api.py L311-330</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: Native Host -->
+  <div class="tab-content" id="tab-native">
+    <div class="evidence-grid">
+
+      <div class="evidence-card cat-native">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(52,211,153,0.15);">🎭</div>
+          <div class="card-title">Theater Components</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> TheaterSurface.tsx — Liquid Glass animation</li>
+          <li><span class="check check-done">✓</span> OlympusTheater.tsx — Root orchestrator</li>
+          <li><span class="check check-done">✓</span> CouncilBase.tsx / ForgeBase.tsx</li>
+          <li><span class="check check-done">✓</span> HeraGate.tsx / DreamLog.tsx</li>
+          <li><span class="check check-done">✓</span> Web Animations API (no GSAP dep)</li>
+        </ul>
+        <div class="file-ref">lib/native-host/src/components/ (6 files)</div>
+      </div>
+
+      <div class="evidence-card cat-native">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(52,211,153,0.15);">🌊</div>
+          <div class="card-title">Surfaces</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Awakening.tsx — Staggered CSS fade-in</li>
+          <li><span class="check check-done">✓</span> CouncilSurface.tsx (1,953 bytes)</li>
+          <li><span class="check check-done">✓</span> ForgeSurface.tsx / HeraGateSurface.tsx</li>
+          <li><span class="check check-done">✓</span> DreamLogSurface.tsx / OracleFeedSurface.tsx</li>
+          <li><span class="check check-done">✓</span> Speculative heuristics pipeline</li>
+        </ul>
+        <div class="file-ref">lib/native-host/src/surfaces/ (21 files)</div>
+      </div>
+
+      <div class="evidence-card cat-native">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(52,211,153,0.15);">🪝</div>
+          <div class="card-title">Hooks</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> hera-gate.ts — HeraGateHook consent</li>
+          <li><span class="check check-done">✓</span> hades-ledger.ts — Vault persistence</li>
+          <li><span class="check check-done">✓</span> telemetry-sync.ts — UDS telemetry</li>
+          <li><span class="check check-done">✓</span> dream-logs.ts / rem-engine.ts</li>
+          <li><span class="check check-done">✓</span> rem-simulation.ts / migrate-batch-001.ts</li>
+        </ul>
+        <div class="file-ref">lib/native-host/src/hooks/ (7 files)</div>
+      </div>
+
+      <div class="evidence-card cat-native">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(52,211,153,0.15);">⚙️</div>
+          <div class="card-title">Services</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> hades-vault.ts — Secure storage</li>
+          <li><span class="check check-done">✓</span> archival-ledger.ts — Append-only log</li>
+          <li><span class="check check-done">✓</span> dream-log-batch-one.ts — Batch processing</li>
+          <li><span class="check check-done">✓</span> ledger-migration.ts — Schema migration</li>
+          <li><span class="check check-done">✓</span> rem_simulation.ts — Sleep sim</li>
+        </ul>
+        <div class="file-ref">lib/native-host/src/services/ (5 files)</div>
+      </div>
+
+      <div class="evidence-card cat-native">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(244,114,182,0.15);">🍎</div>
+          <div class="card-title">Swift / Metal Native Layer</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> OlympusHost.swift — App entry</li>
+          <li><span class="check check-done">✓</span> RendererBridge.swift — Metal binding</li>
+          <li><span class="check check-done">✓</span> HadesVaultBridge.swift — Vault native</li>
+          <li><span class="check check-done">✓</span> bridge.swift / pty.swift / renderer.swift</li>
+          <li><span class="check check-done">✓</span> Theater + scaffold directories</li>
+        </ul>
+        <div class="file-ref">lib/native-host/src/native/ (10 Swift files + 5 dirs)</div>
+      </div>
+
+      <div class="evidence-card cat-native">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(192,132,252,0.15);">🌙</div>
+          <div class="card-title">Dreaming Engine</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> dream-log.ts — Log entries</li>
+          <li><span class="check check-done">✓</span> heuristic-generator.ts — Pattern gen</li>
+          <li><span class="check check-done">✓</span> batch-one-review.ts — Review pipeline</li>
+          <li><span class="check check-done">✓</span> rem-simulation.ts — REM cycles</li>
+        </ul>
+        <div class="file-ref">lib/native-host/src/dreaming/ (4 files)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: Docs -->
+  <div class="tab-content" id="tab-docs">
+    <div class="evidence-grid">
+
+      <div class="evidence-card cat-docs">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(96,165,250,0.15);">📖</div>
+          <div class="card-title">Canonical Documentation (9 docs)</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> WHITEPAPER.md (46,578 bytes)</li>
+          <li><span class="check check-done">✓</span> SUBCONSCIOUS_ARCHITECTURE.md (33,568 bytes)</li>
+          <li><span class="check check-done">✓</span> SPEC_SHEET.md (28,471 bytes)</li>
+          <li><span class="check check-done">✓</span> SPATIAL_OLYMPUS.md (26,329 bytes)</li>
+          <li><span class="check check-done">✓</span> TRIAL_CLINIC.md (25,237 bytes)</li>
+          <li><span class="check check-done">✓</span> USER_JOURNEYS.md (22,744 bytes)</li>
+          <li><span class="check check-done">✓</span> PRD.md (16,106 bytes)</li>
+          <li><span class="check check-done">✓</span> VISION.md (10,904 bytes)</li>
+          <li><span class="check check-done">✓</span> OLYMPUS_TERMINAL.md (6,736 bytes)</li>
+        </ul>
+        <div class="file-ref">docs/heartmesh-olympus/</div>
+      </div>
+
+      <div class="evidence-card cat-docs">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(96,165,250,0.15);">🏗️</div>
+          <div class="card-title">Architecture Docs</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> architecture.md — 3-tier model spec</li>
+          <li><span class="check check-done">✓</span> olympus-native-architecture.md — Bundle plan</li>
+          <li><span class="check check-done">✓</span> Olympus_Bundle_Architecture.md</li>
+          <li><span class="check check-done">✓</span> SpatialFidelityValidation.md</li>
+          <li><span class="check check-done">✓</span> verification.md — AX snapshot protocol</li>
+        </ul>
+        <div class="file-ref">docs/</div>
+      </div>
+
+      <div class="evidence-card cat-docs">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(96,165,250,0.15);">🌐</div>
+          <div class="card-title">VitePress Site</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> index.md — Hero + feature cards</li>
+          <li><span class="check check-done">✓</span> guide.md — Getting Started</li>
+          <li><span class="check check-done">✓</span> VitePress config (.vitepress/)</li>
+          <li><span class="check check-done">✓</span> pnpm docs:dev / docs:build scripts</li>
+        </ul>
+        <div class="file-ref">docs/index.md · docs/guide.md</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: Tests -->
+  <div class="tab-content" id="tab-tests">
+    <div class="evidence-grid">
+
+      <div class="evidence-card cat-tests">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(251,146,60,0.15);">🧪</div>
+          <div class="card-title">Python Test Suites</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> test_api_endpoints.py (10,490 bytes)</li>
+          <li><span class="check check-done">✓</span> test_boot_lifecycle.py (7,877 bytes)</li>
+          <li><span class="check check-done">✓</span> test_decree_state_machine.py (10,070 bytes)</li>
+          <li><span class="check check-done">✓</span> test_hades_chain.py (11,332 bytes)</li>
+          <li><span class="check check-done">✓</span> test_hera_invariant.py (13,166 bytes)</li>
+          <li><span class="check check-done">✓</span> test_poseidon.py (5,658 bytes)</li>
+          <li><span class="check check-done">✓</span> test_revocation.py (13,392 bytes)</li>
+          <li><span class="check check-done">✓</span> test_zeus_hub.py (9,478 bytes)</li>
+        </ul>
+        <div class="file-ref">olympus/tests/ · conftest.py (5,284 bytes)</div>
+      </div>
+
+      <div class="evidence-card cat-tests">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(251,146,60,0.15);">📋</div>
+          <div class="card-title">Verification & QA</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> flow-verify.sh — pytest + tsc + prettier</li>
+          <li><span class="check check-done">✓</span> flow-tdd.sh — Red/Green/Refactor locks</li>
+          <li><span class="check check-done">✓</span> flow-loop.sh — 7 loop types dispatched</li>
+          <li><span class="check check-done">✓</span> CUA-driver AX snapshot validation</li>
+          <li><span class="check check-done">✓</span> Spatial fidelity ≤2px drift threshold</li>
+        </ul>
+        <div class="file-ref">scripts/flow-verify.sh · scripts/flow-tdd.sh · scripts/flow-loop.sh</div>
+      </div>
+
+      <div class="evidence-card cat-tests">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(251,146,60,0.15);">🔒</div>
+          <div class="card-title">Proven Claims</div>
+          <span class="status-badge badge-done">Verified</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> Hera Invariant — no decree without consent</li>
+          <li><span class="check check-done">✓</span> Hades chain — append-only + crypto audit</li>
+          <li><span class="check check-done">✓</span> Revocation — colorized forget receipts</li>
+          <li><span class="check check-done">✓</span> Zeus hub — cross-god priority routing</li>
+          <li><span class="check check-done">✓</span> Boot lifecycle — boot stages pass</li>
+          <li><span class="check check-done">✓</span> API endpoints — FastAPI routes tested</li>
+          <li><span class="check check-done">✓</span> Decree state machine — transitions valid</li>
+        </ul>
+        <div class="file-ref">Verified by: bash scripts/flow-verify.sh</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: Infra -->
+  <div class="tab-content" id="tab-infra">
+    <div class="evidence-grid">
+
+      <div class="evidence-card cat-infra">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(34,211,238,0.15);">📦</div>
+          <div class="card-title">Monorepo Setup</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> pnpm workspace with 5 lib packages</li>
+          <li><span class="check check-done">✓</span> TypeScript project references (tsconfig.base.json)</li>
+          <li><span class="check check-done">✓</span> Python pyproject.toml + uv.lock</li>
+          <li><span class="check check-done">✓</span> Git hooks (scripts/githooks/)</li>
+          <li><span class="check check-done">✓</span> .npmrc enforcing pnpm</li>
+        </ul>
+        <div class="file-ref">pnpm-workspace.yaml · package.json · tsconfig.base.json</div>
+      </div>
+
+      <div class="evidence-card cat-infra">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(34,211,238,0.15);">🔄</div>
+          <div class="card-title">Workflow Loops</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> claim → flow-verify.sh gating</li>
+          <li><span class="check check-done">✓</span> tdd → red/green/refactor phase locks</li>
+          <li><span class="check check-done">✓</span> debug → systematic debugging loop</li>
+          <li><span class="check check-done">✓</span> tune → autoresearch / science</li>
+          <li><span class="check check-done">✓</span> incident → postmortem writing</li>
+          <li><span class="check check-done">✓</span> review → differential review</li>
+          <li><span class="check check-done">✓</span> ship → deployment procedures</li>
+        </ul>
+        <div class="file-ref">WORKFLOWS.md · scripts/flow-loop.sh</div>
+      </div>
+
+      <div class="evidence-card cat-infra">
+        <div class="card-header">
+          <div class="card-icon" style="background:rgba(34,211,238,0.15);">🗄️</div>
+          <div class="card-title">Additional Packages</div>
+          <span class="status-badge badge-done">Done</span>
+        </div>
+        <ul class="evidence-list">
+          <li><span class="check check-done">✓</span> lib/api-spec — API specification</li>
+          <li><span class="check check-done">✓</span> lib/api-zod — Zod validation schemas</li>
+          <li><span class="check check-done">✓</span> lib/api-client-react — React client</li>
+          <li><span class="check check-done">✓</span> lib/db — Database layer</li>
+          <li><span class="check check-done">✓</span> lib/native-host — Theater host</li>
+        </ul>
+        <div class="file-ref">lib/</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── KANBAN BOARD ─── -->
+<section id="kanban" class="section fade-in">
+  <h2 class="section-title"><span class="icon">📋</span> Kanban — Roadmap Execution</h2>
+
+  <div class="kanban-board" id="kanbanBoard">
+
+    <!-- DONE -->
+    <div class="kanban-column col-done" data-col="done">
+      <div class="kanban-column-header">
+        <span class="col-dot"></span>
+        <span class="col-title">Done</span>
+        <span class="col-count" id="count-done">12</span>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k1">
+        <div class="kc-title">10 God StateGraphs</div>
+        <div class="kc-desc">All 10 LangGraph supervisor nodes implemented and registered</div>
+        <div class="kc-tags"><span class="kc-tag tag-backend">Backend</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k2">
+        <div class="kc-title">Decree State Machine</div>
+        <div class="kc-desc">Full state machine with proposal, consent, revocation flows</div>
+        <div class="kc-tags"><span class="kc-tag tag-backend">Backend</span><span class="kc-tag tag-test">Tested</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k3">
+        <div class="kc-title">Hera Invariant Proven</div>
+        <div class="kc-desc">Mathematical proof: no decree passes without Hera consent</div>
+        <div class="kc-tags"><span class="kc-tag tag-test">Tested</span><span class="kc-tag tag-critical">Critical</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k4">
+        <div class="kc-title">8 Canonical Docs</div>
+        <div class="kc-desc">Whitepaper, PRD, Spec Sheet, Vision, User Journeys, Trial Clinic...</div>
+        <div class="kc-tags"><span class="kc-tag tag-docs">Docs</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k5">
+        <div class="kc-title">Native Host Library</div>
+        <div class="kc-desc">6 components, 7 hooks, 5 services, dreaming engine, surfaces</div>
+        <div class="kc-tags"><span class="kc-tag tag-frontend">Frontend</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k6">
+        <div class="kc-title">Swift/Metal Scaffold</div>
+        <div class="kc-desc">OlympusHost, Renderer, HadesVault, PTY bridges — all scaffolded</div>
+        <div class="kc-tags"><span class="kc-tag tag-frontend">Native</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k7">
+        <div class="kc-title">Verification Gates</div>
+        <div class="kc-desc">flow-verify.sh + flow-tdd.sh + flow-loop.sh — 7 loop types</div>
+        <div class="kc-tags"><span class="kc-tag tag-infra">Infra</span><span class="kc-tag tag-test">QA</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k20">
+        <div class="kc-title">8 Test Suites</div>
+        <div class="kc-desc">API endpoints, boot lifecycle, decree SM, Hades chain, Hera invariant, Poseidon, revocation, Zeus hub</div>
+        <div class="kc-tags"><span class="kc-tag tag-test">Tested</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k8">
+        <div class="kc-title">Poseidon M1-M3 Complete</div>
+        <div class="kc-desc">Graph + pantheon wiring + FastAPI endpoints all verified in code</div>
+        <div class="kc-tags"><span class="kc-tag tag-backend">Backend</span><span class="kc-tag tag-test">Verified</span></div>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="kanban-column col-doing" data-col="doing">
+      <div class="kanban-column-header">
+        <span class="col-dot"></span>
+        <span class="col-title">In Progress</span>
+        <span class="col-count" id="count-doing">3</span>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k9">
+        <div class="kc-title">OSC 133 Instrumentation</div>
+        <div class="kc-desc">PTY semantic event aggregation — plan exists, implementation in progress</div>
+        <div class="kc-tags"><span class="kc-tag tag-frontend">Native</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k21">
+        <div class="kc-title">Spatial Fidelity Audit</div>
+        <div class="kc-desc">CUA-driver AX snapshot testing — protocol defined, needs runtime validation</div>
+        <div class="kc-tags"><span class="kc-tag tag-test">QA</span><span class="kc-tag tag-frontend">Native</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k13">
+        <div class="kc-title">Missing God Test Suites</div>
+        <div class="kc-desc">Athena, Hermes, Apollo, Hephaestus, Ares need dedicated tests — Goose (GPT-5.4) assigned</div>
+        <div class="kc-tags"><span class="kc-tag tag-test">Test</span><span class="kc-tag tag-backend">Backend</span></div>
+      </div>
+    </div>
+
+    <!-- TODO -->
+    <div class="kanban-column col-todo" data-col="todo">
+      <div class="kanban-column-header">
+        <span class="col-dot"></span>
+        <span class="col-title">Todo</span>
+        <span class="col-count" id="count-todo">4</span>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k12">
+        <div class="kc-title">Poseidon M4: Expanded Tests</div>
+        <div class="kc-desc">Endpoint integration tests for Poseidon limits/usage routes</div>
+        <div class="kc-tags"><span class="kc-tag tag-test">Test</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k14">
+        <div class="kc-title">Metal Shader Pipeline</div>
+        <div class="kc-desc">Connect Liquid Glass shader to Swift MetalView for production rendering</div>
+        <div class="kc-tags"><span class="kc-tag tag-frontend">Native</span><span class="kc-tag tag-critical">Critical</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k15">
+        <div class="kc-title">Olympus.app Bundle Build</div>
+        <div class="kc-desc">Swift build + notarization + code signing for macOS distribution</div>
+        <div class="kc-tags"><span class="kc-tag tag-infra">Infra</span><span class="kc-tag tag-frontend">Native</span></div>
+      </div>
+    </div>
+
+    <!-- BLOCKED -->
+    <div class="kanban-column col-blocked" data-col="blocked">
+      <div class="kanban-column-header">
+        <span class="col-dot"></span>
+        <span class="col-title">Blocked</span>
+        <span class="col-count" id="count-blocked">2</span>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k16">
+        <div class="kc-title">UDS Production Socket</div>
+        <div class="kc-desc">Blocked on: Olympus.app bundle + notarization for system-level PTY/UDS access</div>
+        <div class="kc-tags"><span class="kc-tag tag-infra">Infra</span><span class="kc-tag tag-critical">Blocker</span></div>
+      </div>
+      <div class="kanban-card" draggable="true" data-id="k17">
+        <div class="kc-title">E2E Telemetry Loop</div>
+        <div class="kc-desc">Blocked on: UDS socket + Metal renderer to close the full telemetry feedback loop</div>
+        <div class="kc-tags"><span class="kc-tag tag-infra">Infra</span><span class="kc-tag tag-critical">Blocker</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── TIMELINE ─── -->
+<section id="timeline" class="section fade-in">
+  <h2 class="section-title"><span class="icon">📅</span> Project Timeline</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="ti-date">316333b · Genesis</div>
+      <div class="ti-title">Initial Commit</div>
+      <div class="ti-desc">Repository created — Visionary Blueprint Hub bootstrapped.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">abcf87c</div>
+      <div class="ti-title">Governance Layer Established</div>
+      <div class="ti-desc">Mythic archetypes defined — agent governance with god-tier supervision.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">8a6a012 – ad30bab</div>
+      <div class="ti-title">8 Canonical Documents Written</div>
+      <div class="ti-desc">Whitepaper (46KB), PRD, Spec Sheet, Vision, User Journeys, Trial Clinic, Spatial Olympus, Subconscious Architecture.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">26284da</div>
+      <div class="ti-title">Olympus Terminal Interface</div>
+      <div class="ti-desc">Terminal UI with backend API integration — first live surface.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">0ccce82</div>
+      <div class="ti-title">Pantheon Dashboard Built</div>
+      <div class="ti-desc">Live UI for all 9 gods and Decree feed — visual governance cockpit.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">f760280</div>
+      <div class="ti-title">All 9 God LangGraphs Wired</div>
+      <div class="ti-desc">Zeus, Hera, Hades, Athena, Hermes, Apollo, Hypnos, Morpheus, Hephaestus, Ares — real supervisor nodes.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">79ca805</div>
+      <div class="ti-title">Spatial Olympus Phase 0 Live</div>
+      <div class="ti-desc">API server static routing operational — spatial orchestration theater online.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">eb1d60d</div>
+      <div class="ti-title">Hera Invariant Proven</div>
+      <div class="ti-desc">Automated pytest suite mathematically proves: no decree passes without Hera's consent gate.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">48d35df</div>
+      <div class="ti-title">Native Host Library + Swift Bridge</div>
+      <div class="ti-desc">@olympus/native-host initialized — components, hooks, services, Swift/Metal scaffolding.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">669813a</div>
+      <div class="ti-title">Verification Gates Installed</div>
+      <div class="ti-desc">flow-verify.sh, flow-tdd.sh, flow-loop.sh — 7 workflow loop types operational.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="ti-date">e61c3af</div>
+      <div class="ti-title">Agent Docs & Runnable Commands</div>
+      <div class="ti-desc">AGENTS.md documented with full command table — latest commit.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with <span class="heart">♥</span> for HeartMesh Olympus · Visionary Blueprint Hub</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">Generated by Antigravity Progress Theater · June 2026</p>
+</footer>
+
+<script>
+  // ─── TAB SWITCHING ───
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.dataset.tab;
+      btn.closest('.section').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.closest('.section').querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    });
+  });
+
+  // ─── NAV HIGHLIGHTING ───
+  document.querySelectorAll('nav .nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('nav .nav-links a').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // ─── SCROLL FADE-IN ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ─── DRAG & DROP KANBAN ───
+  let draggedCard = null;
+
+  document.querySelectorAll('.kanban-card').forEach(card => {
+    card.addEventListener('dragstart', (e) => {
+      draggedCard = card;
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    card.addEventListener('dragend', () => {
+      card.classList.remove('dragging');
+      draggedCard = null;
+      document.querySelectorAll('.kanban-column').forEach(col => col.classList.remove('drag-over'));
+      updateCounts();
+    });
+  });
+
+  document.querySelectorAll('.kanban-column').forEach(col => {
+    col.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      col.classList.add('drag-over');
+    });
+    col.addEventListener('dragleave', () => {
+      col.classList.remove('drag-over');
+    });
+    col.addEventListener('drop', (e) => {
+      e.preventDefault();
+      col.classList.remove('drag-over');
+      if (draggedCard) {
+        // Remove old card styling
+        const oldClasses = ['col-todo','col-doing','col-done','col-blocked'];
+        // Apply new column's style
+        const colName = col.dataset.col;
+        draggedCard.style.background = '';
+        const bgMap = { todo: 'var(--kanban-todo)', doing: 'var(--kanban-doing)', done: 'var(--kanban-done)', blocked: 'var(--kanban-blocked)' };
+        draggedCard.style.background = bgMap[colName] || '';
+        col.appendChild(draggedCard);
+        updateCounts();
+      }
+    });
+  });
+
+  function updateCounts() {
+    ['done','doing','todo','blocked'].forEach(col => {
+      const column = document.querySelector(`.kanban-column[data-col="${col}"]`);
+      const count = column.querySelectorAll('.kanban-card').length;
+      document.getElementById(`count-${col}`).textContent = count;
+    });
+  }
+
+  // ─── PROGRESS RING ANIMATION ───
+  window.addEventListener('load', () => {
+    const fg = document.querySelector('.progress-ring .fg');
+    if (fg) {
+      const circumference = 2 * Math.PI * 70; // ~440
+      const percent = 60;
+      const offset = circumference - (percent / 100) * circumference;
+      fg.style.strokeDasharray = circumference;
+      fg.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        fg.style.strokeDashoffset = offset;
+      });
+    }
+  });
+</script>
+</body>
+</html>

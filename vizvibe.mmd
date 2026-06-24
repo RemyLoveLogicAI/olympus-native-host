@@ -1,0 +1,79 @@
+flowchart TD
+    %% === PROJECT GOALS ===
+    %% Ultimate Goal: Establish a fully verified agent governance layer with integrated supervisor god graphs.
+    %% Current Goal: Finalize Poseidon integration and test verification.
+
+    %% === START ===
+    %% @project_start [start, closed, 2026-06-24, user]
+    project_start(["Project Start"])
+
+    %% === COMPLETED WORK ===
+    %% @governance_layer [feature, closed, 2026-06-24, user]
+    governance_layer("Governance Layer<br/><sub>Initial commit establishing the<br/>governance layer for agent<br/>systems with mythic archetypes</sub>")
+
+    %% @documentation_suite [task, closed, 2026-06-24, user]
+    documentation_suite("Documentation Suite<br/><sub>Completed HeartMesh Olympus<br/>canonical documentation suite</sub>")
+
+    %% @supervisor_nodes [feature, closed, 2026-06-24, user]
+    supervisor_nodes("Supervisor Nodes<br/><sub>Wired LangGraph god graphs for<br/>all 9 supervisor nodes</sub>")
+
+    %% @pantheon_dashboard [feature, closed, 2026-06-24, user]
+    pantheon_dashboard("Pantheon Dashboard<br/><sub>Built live UI dashboard for the<br/>9 gods and the Decree feed</sub>")
+
+    %% @olympus_terminal [feature, closed, 2026-06-24, user]
+    olympus_terminal("Olympus Terminal<br/><sub>Implemented futuristic terminal<br/>UI with backend integration</sub>")
+
+    %% @harness_and_gates [feature, closed, 2026-06-24, user]
+    harness_and_gates("Harness & Verification<br/><sub>Added PTY terminal, native-host<br/>library, and verification gates</sub>")
+
+    %% @hera_invariant [task, closed, 2026-06-24, user]
+    hera_invariant("Hera Invariant Test<br/><sub>Added automated pytest suite<br/>verifying the Hera Invariant</sub>")
+
+    %% @poseidon_integration [feature, closed, 2026-06-24, user]
+    poseidon_integration("Poseidon Integration<br/><sub>Implemented PoseidonGraph for<br/>rate limiting & token quota</sub>")
+
+    %% @poseidon_tests_fix [bugfix, closed, 2026-06-24, ai]
+    poseidon_tests_fix("Poseidon Test Suite Fix<br/><sub>Aligned commentaries/metrics in<br/>poseidon.py with test assertions</sub>")
+
+    %% === FUTURE WORK ===
+    %% @ultimate_goal [end, opened, 2026-06-24, user]
+    ultimate_goal("Verified Pantheon<br/><sub>Achieve robust agent governance<br/>with all supervisor god graphs<br/>integrated and tested</sub>")
+
+    %% === CONNECTIONS ===
+    project_start --> governance_layer
+    governance_layer --> documentation_suite
+    documentation_suite --> supervisor_nodes
+    supervisor_nodes --> pantheon_dashboard
+    pantheon_dashboard --> olympus_terminal
+    olympus_terminal --> harness_and_gates
+    harness_and_gates --> hera_invariant
+    harness_and_gates --> poseidon_integration
+    poseidon_integration --> poseidon_tests_fix
+    poseidon_tests_fix -.-> ultimate_goal
+    hera_invariant -.-> ultimate_goal
+
+    %% === RECENT WORK HIGHLIGHT ===
+    subgraph recent [RECENT]
+        poseidon_tests_fix
+    end
+
+    %% === STYLES ===
+    %% Closed tasks (soft purple)
+    style project_start fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style governance_layer fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style documentation_suite fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style supervisor_nodes fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style pantheon_dashboard fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style olympus_terminal fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style harness_and_gates fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style hera_invariant fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+    style poseidon_integration fill:#1a1a2e,stroke:#a78bfa,color:#c4b5fd,stroke-width:1px
+
+    %% Recent node (highlighted purple)
+    style poseidon_tests_fix fill:#2d1f4e,stroke:#c084fc,color:#e9d5ff,stroke-width:2px
+
+    %% Recent subgraph (dashed border)
+    style recent fill:transparent,stroke:#c084fc,color:#c084fc,stroke-width:2px,stroke-dasharray:5 5
+
+    %% Open tasks (soft green)
+    style ultimate_goal fill:#1a1a2e,stroke:#4ade80,color:#86efac,stroke-width:1px

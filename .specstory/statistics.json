@@ -1,0 +1,211 @@
+{
+  "sessions": {
+    "019ee857-9207-7ff2-9a37-df85e6087745": {
+      "user_message_count": 4,
+      "agent_message_count": 110,
+      "start_timestamp": "2026-06-21T04:05:08.848Z",
+      "end_timestamp": "2026-06-21T04:15:07.161Z",
+      "markdown_size_bytes": 331648,
+      "provider": "codex-cli",
+      "last_updated": "2026-06-24T21:48:12Z"
+    },
+    "20bfde02-5f88-4159-a750-3c0604ca0934": {
+      "user_message_count": 1,
+      "agent_message_count": 2,
+      "start_timestamp": "2026-06-22T01:15:47.242Z",
+      "end_timestamp": "2026-06-22T01:15:58.628Z",
+      "markdown_size_bytes": 2400,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "24158127-465f-416a-8ca4-8ecb0b7753fb": {
+      "user_message_count": 1,
+      "agent_message_count": 19,
+      "start_timestamp": "2026-06-21T03:04:08.530Z",
+      "end_timestamp": "2026-06-21T03:05:28.729Z",
+      "markdown_size_bytes": 9157,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "2707dab5-7c82-456c-8376-6e16b6b0d74a": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:05:20.536Z",
+      "end_timestamp": "2026-06-22T01:05:20.536Z",
+      "markdown_size_bytes": 715,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "3a53a8fa-c4c2-46c7-89b3-c076f969eee5": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:24:11.851Z",
+      "end_timestamp": "2026-06-22T01:24:11.850Z",
+      "markdown_size_bytes": 811,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "3a9a11f3-6f11-40bb-9a8d-75bbd7bf09db": {
+      "user_message_count": 6,
+      "agent_message_count": 188,
+      "start_timestamp": "2026-06-22T01:03:50.351Z",
+      "end_timestamp": "2026-06-22T01:27:38.771Z",
+      "markdown_size_bytes": 697751,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "40a713c1-ce66-427d-85f9-0baff408f7cc": {
+      "user_message_count": 1,
+      "agent_message_count": 53,
+      "start_timestamp": "2026-06-21T03:03:10.228Z",
+      "end_timestamp": "2026-06-21T03:08:55.369Z",
+      "markdown_size_bytes": 58989,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "4341cdf8-e2e5-47ad-b9b0-44ec2a9efc4c": {
+      "user_message_count": 8,
+      "agent_message_count": 38,
+      "start_timestamp": "2026-06-21T02:52:19.412Z",
+      "end_timestamp": "2026-06-21T04:39:32.108Z",
+      "markdown_size_bytes": 37398,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "48c6d66c-0882-4e81-8e40-808902981dab": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:05:17.674Z",
+      "end_timestamp": "2026-06-22T01:05:17.674Z",
+      "markdown_size_bytes": 480,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "4ecc08b7-e4d2-4a9a-a9ff-80df5b2ceebe": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:03:54.165Z",
+      "end_timestamp": "2026-06-22T01:03:54.164Z",
+      "markdown_size_bytes": 1388,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "5a01bd88-e6ac-42d1-9bf9-038de7b2bba0": {
+      "user_message_count": 1,
+      "agent_message_count": 39,
+      "start_timestamp": "2026-06-21T03:03:33.144Z",
+      "end_timestamp": "2026-06-21T03:09:02.292Z",
+      "markdown_size_bytes": 80764,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "5b73a9b9-048d-443e-b882-4337d799786e": {
+      "user_message_count": 1,
+      "agent_message_count": 11,
+      "start_timestamp": "2026-06-21T03:03:44.502Z",
+      "end_timestamp": "2026-06-21T03:04:50.722Z",
+      "markdown_size_bytes": 6434,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "5e85704e-78da-4b2e-9685-57d5e78469e0": {
+      "user_message_count": 1,
+      "agent_message_count": 20,
+      "start_timestamp": "2026-06-21T03:03:36.564Z",
+      "end_timestamp": "2026-06-21T03:07:07.039Z",
+      "markdown_size_bytes": 51659,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "838d9f56-4836-497e-877f-3e0799ad38aa": {
+      "user_message_count": 1,
+      "agent_message_count": 35,
+      "start_timestamp": "2026-06-21T03:03:49.212Z",
+      "end_timestamp": "2026-06-21T03:10:21.989Z",
+      "markdown_size_bytes": 49202,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "840bf4f0-1898-4191-b57b-577ec969c6dd": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:15:48.339Z",
+      "end_timestamp": "2026-06-22T01:15:48.338Z",
+      "markdown_size_bytes": 830,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "8caa7e64-7cca-41aa-90d2-1cf67338da5d": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:03:55.790Z",
+      "end_timestamp": "2026-06-22T01:03:55.790Z",
+      "markdown_size_bytes": 1410,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "a5fbd3c7-47ba-4877-8704-ec7dfde5a43d": {
+      "user_message_count": 1,
+      "agent_message_count": 14,
+      "start_timestamp": "2026-06-21T03:03:56.785Z",
+      "end_timestamp": "2026-06-21T03:07:13.957Z",
+      "markdown_size_bytes": 14198,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "b9d9c0f9-3360-4666-a432-672b2f4ac2af": {
+      "user_message_count": 1,
+      "agent_message_count": 1,
+      "start_timestamp": "2026-06-21T04:34:53.131Z",
+      "end_timestamp": "2026-06-21T04:34:54.423Z",
+      "markdown_size_bytes": 8909,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "c9fb6382-eeab-4987-960a-50c1b1f87ada": {
+      "user_message_count": 1,
+      "agent_message_count": 7,
+      "start_timestamp": "2026-06-21T03:03:17.025Z",
+      "end_timestamp": "2026-06-21T03:03:55.691Z",
+      "markdown_size_bytes": 6794,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "d3fd780e-9f82-4c7b-a17c-1f79bf79a103": {
+      "user_message_count": 1,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-06-22T01:24:13.692Z",
+      "end_timestamp": "2026-06-22T01:24:13.691Z",
+      "markdown_size_bytes": 920,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "d6a678f8-9dbf-42c0-aaf5-bee88bd30e74": {
+      "user_message_count": 1,
+      "agent_message_count": 28,
+      "start_timestamp": "2026-06-21T03:03:21.653Z",
+      "end_timestamp": "2026-06-21T03:08:07.412Z",
+      "markdown_size_bytes": 24354,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "ecaf2199-5399-4ea8-a2f0-f63e26d02cdc": {
+      "user_message_count": 1,
+      "agent_message_count": 24,
+      "start_timestamp": "2026-06-21T03:03:27.462Z",
+      "end_timestamp": "2026-06-21T03:07:26.207Z",
+      "markdown_size_bytes": 19945,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    },
+    "f3dd3256-a0e2-4b02-99db-c6a05a907670": {
+      "user_message_count": 1,
+      "agent_message_count": 1,
+      "start_timestamp": "2026-06-21T04:37:40.336Z",
+      "end_timestamp": "2026-06-21T04:37:40.778Z",
+      "markdown_size_bytes": 583,
+      "provider": "claude-code",
+      "last_updated": "2026-06-24T21:48:10Z"
+    }
+  }
+}

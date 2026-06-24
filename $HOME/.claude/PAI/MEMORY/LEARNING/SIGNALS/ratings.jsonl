@@ -1,0 +1,4 @@
+{"timestamp":"2026-06-21T18:04:07-07:00","rating":5,"session_id":"3a9a11f3-6f11-40bb-9a8d-75bbd7bf09db","source":"implicit","sentiment_summary":"Inference failed: Timeout after 15000ms","confidence":0.3}
+{"timestamp":"2026-06-21T18:05:31-07:00","rating":5,"session_id":"3a9a11f3-6f11-40bb-9a8d-75bbd7bf09db","source":"implicit","sentiment_summary":"Inference failed: Timeout after 15000ms","confidence":0.3}
+{"timestamp":"2026-06-21T18:15:58-07:00","rating":5,"session_id":"3a9a11f3-6f11-40bb-9a8d-75bbd7bf09db","source":"implicit","sentiment_summary":"Inference failed: Timeout after 15000ms","confidence":0.3}
+{"timestamp":"2026-06-21T18:24:25-07:00","rating":5,"session_id":"3a9a11f3-6f11-40bb-9a8d-75bbd7bf09db","source":"implicit","sentiment_summary":"Inference failed: Timeout after 15000ms","confidence":0.3}
