@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { SHADRGrid } from '@shadr/ui';
 import { ImpeccablePanel } from '@impeccable/design';
-import gsap from 'gsap';
 
 interface ForgeSurfaceProps {
   children?: React.ReactNode;
@@ -11,16 +10,14 @@ export const ForgeSurface: React.FC<ForgeSurfaceProps> = ({ children }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Hera-Gate protocol governance: mutate only when stable
-    if (containerRef.current) {
-      gsap.to(containerRef.current, {
-        scrollTrigger: { trigger: containerRef.current },
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        borderColor: 'rgba(255, 255, 255, 0.2)',
-        duration: 0.8,
-        ease: 'power3.inOut'
-      });
-    }
+    const el = containerRef.current;
+    if (!el) return;
+    // Pure-CSS transition into stable forge state
+    el.style.transition = 'background-color 0.8s cubic-bezier(0.23,1,0.32,1), border-color 0.8s cubic-bezier(0.23,1,0.32,1)';
+    requestAnimationFrame(() => {
+      el.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+      el.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+    });
   }, []);
 
   return (

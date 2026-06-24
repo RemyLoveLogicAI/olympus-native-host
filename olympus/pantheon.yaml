@@ -188,6 +188,25 @@ gods:
       veto_power: false
       quorum_required: false
 
+  - id: poseidon
+    name: Poseidon
+    epithet: Sovereign of the Streams
+    domain: resource_management
+    surface: telemetry_dashboard
+    color: "#5E81AC"
+    sigil: "🔱"
+    temperature: 0.4
+    emphasis: 5
+    responsibilities:
+      - Track model context limits and usage telemetry
+      - Monitor provider health, latency, and RPM/TPM rate limits
+      - Recommend context size adjustments under high system load
+    contract:
+      input: ["telemetry_metric", "rate_limit_alert", "load_signal"]
+      output: ["context_recommendation", "provider_status_update"]
+      veto_power: true
+      quorum_required: false
+
 decree_lifecycle:
   states:
     - PROPOSED

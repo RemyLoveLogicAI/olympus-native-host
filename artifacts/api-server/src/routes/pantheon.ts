@@ -20,36 +20,106 @@
  *   GET  /api/pantheon/audit/:decree_id
  */
 
-import { Router, type IRouter, type Request, type Response } from "express";
+import {
+  Router,
+  type IRouter,
+  type Request,
+  type Response,
+  type NextFunction,
+} from "express";
+import { timingSafeEqual } from "node:crypto";
 import { eq, desc } from "drizzle-orm";
+import { z } from "zod";
 import { db, godsTable, decreesTable, eventsTable } from "@workspace/db";
+import { CreateDecreeBody, SubmitPrayerBody } from "@workspace/api-zod";
+import { pantheonFetch } from "../lib/pantheon";
 
 const router: IRouter = Router();
 
-const PANTHEON_URL = process.env["PANTHEON_URL"] ?? "http://localhost:8008";
+// ── Authn/z for mutating endpoints ───────────────────────────────────────────
+//
+// Read-only endpoints (GET /state, /emphasis, /decrees, /audit) stay open so the
+// Terminal UI can render without a credential. Every *mutating* endpoint below
+// (POST/PATCH/DELETE) is gated by `requireWriteAuth`:
+//
+//   - If PANTHEON_WRITE_TOKEN is set, callers must present a matching token via
+//     the `X-Pantheon-Token` header (constant-time compared).
+//   - If it is NOT set, mutations are refused in production (fail closed) and
+//     allowed only outside production as a local-dev convenience.
+const PANTHEON_WRITE_TOKEN = process.env["PANTHEON_WRITE_TOKEN"];
 
-// ── Proxy helper ────────────────────────────────────────────────────────────
+function tokensMatch(provided: string, expected: string): boolean {
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  // Length check first: timingSafeEqual throws when buffer lengths differ.
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
 
-async function pantheonFetch(
-  path: string,
-  options: RequestInit = {}
-): Promise<{ ok: boolean; status: number; data: unknown }> {
-  try {
-    const url = `${PANTHEON_URL}${path}`;
-    const res = await fetch(url, {
-      headers: { "Content-Type": "application/json", ...(options.headers ?? {}) },
-      ...options,
-    });
-    const data = await res.json().catch(() => ({ error: "Invalid JSON from Pantheon" }));
-    return { ok: res.ok, status: res.status, data };
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return {
-      ok: false,
-      status: 503,
-      data: { error: `Pantheon service unavailable: ${msg}` },
-    };
+function requireWriteAuth(req: Request, res: Response, next: NextFunction): void {
+  if (!PANTHEON_WRITE_TOKEN) {
+    if (process.env["NODE_ENV"] === "production") {
+      res.status(503).json({
+        error:
+          "Pantheon mutations are disabled. Set PANTHEON_WRITE_TOKEN to enable write access.",
+      });
+      return;
+    }
+    next();
+    return;
   }
+  const provided = req.header("x-pantheon-token") ?? "";
+  if (!provided || !tokensMatch(provided, PANTHEON_WRITE_TOKEN)) {
+    res.status(401).json({ error: "Invalid or missing X-Pantheon-Token." });
+    return;
+  }
+  next();
+}
+
+// ── Input validation ─────────────────────────────────────────────────────────
+//
+// Path identifiers are interpolated into the upstream Pantheon URL, so they are
+// constrained to a safe charset (no slashes, dots, or query chars) to prevent
+// path traversal / SSRF into the internal service, then encoded when proxied.
+const idSchema = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{1,64}$/, "Identifier must be 1-64 chars of [A-Za-z0-9_-]");
+
+// Prayer + decree bodies reuse the generated API contract, with explicit length
+// caps added so a caller can't push unbounded payloads through the proxy.
+const prayerBodySchema = SubmitPrayerBody.extend({
+  text: z.string().trim().min(1).max(4000),
+});
+
+const decreeBodySchema = CreateDecreeBody.extend({
+  god: z.string().trim().min(1).max(64),
+  domain: z.string().trim().min(1).max(64),
+  content: z.string().trim().min(1).max(8000),
+});
+
+const emphasisPatchSchema = z
+  .object({
+    weight: z.number().min(0).max(100).optional(),
+    temperature: z.number().min(0).max(2).optional(),
+  })
+  .strict()
+  .refine((b) => b.weight !== undefined || b.temperature !== undefined, {
+    message: "At least one of `weight` or `temperature` is required",
+  });
+
+/** Parse `data` with `schema`; on failure write a 400 response and return null. */
+function parseOr400<T>(
+  schema: z.ZodType<T>,
+  data: unknown,
+  res: Response,
+  what: string,
+): T | null {
+  const result = schema.safeParse(data);
+  if (!result.success) {
+    res.status(400).json({ error: `Invalid ${what}`, details: result.error.flatten() });
+    return null;
+  }
+  return result.data;
 }
 
 // ── GET /pantheon/state ─────────────────────────────────────────────────────
@@ -65,11 +135,15 @@ router.get("/pantheon/emphasis", async (_req: Request, res: Response) => {
 });
 
 // ── PATCH /pantheon/gods/:id/emphasis ───────────────────────────────────────
-router.patch("/pantheon/gods/:id/emphasis", async (req: Request, res: Response) => {
-  const { id } = req.params;
+router.patch("/pantheon/gods/:id/emphasis", requireWriteAuth, async (req: Request, res: Response) => {
+  const id = parseOr400(idSchema, req.params.id, res, "god id");
+  if (id === null) return;
+  const body = parseOr400(emphasisPatchSchema, req.body, res, "emphasis body");
+  if (body === null) return;
+
   const { ok, status, data } = await pantheonFetch(
-    `/pantheon/gods/${id}/emphasis`,
-    { method: "PATCH", body: JSON.stringify(req.body) }
+    `/pantheon/gods/${encodeURIComponent(id)}/emphasis`,
+    { method: "PATCH", body: JSON.stringify(body) }
   );
 
   if (ok) {
@@ -91,10 +165,12 @@ router.patch("/pantheon/gods/:id/emphasis", async (req: Request, res: Response) 
 });
 
 // ── DELETE /pantheon/gods/:id/emphasis ──────────────────────────────────────
-router.delete("/pantheon/gods/:id/emphasis", async (req: Request, res: Response) => {
-  const { id } = req.params;
+router.delete("/pantheon/gods/:id/emphasis", requireWriteAuth, async (req: Request, res: Response) => {
+  const id = parseOr400(idSchema, req.params.id, res, "god id");
+  if (id === null) return;
+
   const { ok, status, data } = await pantheonFetch(
-    `/pantheon/gods/${id}/emphasis`,
+    `/pantheon/gods/${encodeURIComponent(id)}/emphasis`,
     { method: "DELETE" }
   );
 
@@ -116,10 +192,13 @@ router.delete("/pantheon/gods/:id/emphasis", async (req: Request, res: Response)
 });
 
 // ── POST /pantheon/prayer ────────────────────────────────────────────────────
-router.post("/pantheon/prayer", async (req: Request, res: Response) => {
+router.post("/pantheon/prayer", requireWriteAuth, async (req: Request, res: Response) => {
+  const body = parseOr400(prayerBodySchema, req.body, res, "prayer body");
+  if (body === null) return;
+
   const { ok, status, data } = await pantheonFetch("/pantheon/prayer", {
     method: "POST",
-    body: JSON.stringify(req.body),
+    body: JSON.stringify(body),
   });
 
   if (ok) {
@@ -200,7 +279,7 @@ router.post("/pantheon/decrees", async (req: Request, res: Response) => {
           id: d.id,
           god: d.godDomain ?? "zeus",
           domain: d.godDomain ?? "zeus",
-          content: d.title ?? "",
+          content: d.body ?? d.title ?? "",
           state: d.state ?? "PROPOSED",
           heraStamp: heraStamp,
           dissent: d.dissentLog ?? null,

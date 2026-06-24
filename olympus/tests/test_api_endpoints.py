@@ -40,13 +40,13 @@ class TestPantheonState:
         assert resp.status_code == 200
         body = resp.json()
         assert "gods" in body
-        assert len(body["gods"]) == 9
+        assert len(body["gods"]) == 10
 
     def test_snapshot_includes_emphasis(self, client):
         body = client.get("/pantheon/state").json()
         assert "emphasis" in body
         assert isinstance(body["emphasis"], dict)
-        assert len(body["emphasis"]) == 9
+        assert len(body["emphasis"]) == 10
 
 
 # ─── /pantheon/prayer ────────────────────────────────────────────────────────
@@ -74,7 +74,7 @@ class TestPrayerRoute:
 class TestEmphasisEndpoints:
     def test_get_emphasis_returns_nine_gods(self, client):
         body = client.get("/pantheon/emphasis").json()
-        assert len(body) == 9
+        assert len(body) == 10
         for god_id, payload in body.items():
             assert "weight" in payload
             assert "temperature" in payload

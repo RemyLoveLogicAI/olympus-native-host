@@ -12,5 +12,11 @@
         "**/*.meta": true,
         "**/.mdocfiles": true
     },
-    "codaro.compliance.workspaceHash": "50cab709852d14f5923b6dc89cc9bec6"
+    "codaro.compliance.workspaceHash": "50cab709852d14f5923b6dc89cc9bec6",
+    "skillSync.sources": [
+        {
+            "type": "official-skills",
+            "value": "directory"
+        }
+    ]
 }

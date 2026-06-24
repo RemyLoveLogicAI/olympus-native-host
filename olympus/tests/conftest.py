@@ -29,13 +29,14 @@ from olympus.gods.apollo import ApolloGraph
 from olympus.gods.hypnos_morpheus import HypnosGraph, MorpheusGraph
 from olympus.gods.hephaestus import HephaestusGraph
 from olympus.gods.ares import AresGraph
+from olympus.gods.poseidon import PoseidonGraph
 
 
 # ─── Pantheon ────────────────────────────────────────────────────────────────
 
 @pytest.fixture
 def pantheon() -> Pantheon:
-    """Fresh Pantheon instance with all 9 gods — function-scoped."""
+    """Fresh Pantheon instance with all 10 gods — function-scoped."""
     return Pantheon()
 
 
@@ -82,11 +83,15 @@ def ares() -> AresGraph:
     return AresGraph()
 
 @pytest.fixture
+def poseidon() -> PoseidonGraph:
+    return PoseidonGraph()
+
+@pytest.fixture
 def all_gods(
     zeus, hera, hades, athena, hermes, apollo,
-    hypnos, morpheus, hephaestus, ares,
+    hypnos, morpheus, hephaestus, ares, poseidon,
 ) -> dict:
-    """Dict of all 9 god graph fixtures keyed by god_id."""
+    """Dict of all 10 god graph fixtures keyed by god_id."""
     return {
         "zeus":       zeus,
         "hera":       hera,
@@ -98,6 +103,7 @@ def all_gods(
         "morpheus":   morpheus,
         "hephaestus": hephaestus,
         "ares":       ares,
+        "poseidon":   poseidon,
     }
 
 

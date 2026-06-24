@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { SHADRGrid } from '@shadr/ui';
 import { ImpeccablePanel } from '@impeccable/design';
-import gsap from 'gsap';
 
 interface HeraGateSurfaceProps {
   status: 'IDLE' | 'INSPECTING' | 'BROADCASTING';
@@ -12,12 +11,15 @@ export const HeraGateSurface: React.FC<HeraGateSurfaceProps> = ({ status, childr
   const gateRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (gateRef.current) {
-      if (status === 'BROADCASTING') {
-        gsap.to(gateRef.current, { scale: 1.05, boxShadow: '0 0 20px rgba(255, 215, 0, 0.5)', duration: 0.3 });
-      } else {
-        gsap.to(gateRef.current, { scale: 1, boxShadow: '0 0 0 rgba(255, 215, 0, 0)', duration: 0.3 });
-      }
+    const el = gateRef.current;
+    if (!el) return;
+    el.style.transition = 'transform 0.3s ease-out, box-shadow 0.3s ease-out';
+    if (status === 'BROADCASTING') {
+      el.style.transform = 'scale(1.05)';
+      el.style.boxShadow = '0 0 20px rgba(255, 215, 0, 0.5)';
+    } else {
+      el.style.transform = 'scale(1)';
+      el.style.boxShadow = '0 0 0 rgba(255, 215, 0, 0)';
     }
   }, [status]);
 

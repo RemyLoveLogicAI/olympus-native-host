@@ -152,9 +152,9 @@ class TestHeraGateCalledUnconditionally:
     @pytest.mark.asyncio
     async def test_hera_gate_called_for_every_god_domain(self, pantheon):
         """Gate must be called regardless of which god domain is the proposer."""
-        # Canonical 9-god council per SPEC_SHEET.md. Hypnos is internal to Morpheus,
+        # Canonical 10-god council per SPEC_SHEET.md. Hypnos is internal to Morpheus,
         # not a separate council member.
-        domains = ["athena", "hermes", "apollo", "hephaestus", "ares", "morpheus"]  # 6 of 9 council domains
+        domains = ["athena", "hermes", "apollo", "hephaestus", "ares", "morpheus", "poseidon"]  # 7 of 10 council domains
 
         for domain in domains:
             p = Pantheon()

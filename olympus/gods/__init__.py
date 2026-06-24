@@ -34,6 +34,7 @@ from olympus.gods.apollo       import ApolloGraph
 from olympus.gods.hypnos_morpheus import HypnosGraph, MorpheusGraph
 from olympus.gods.hephaestus   import HephaestusGraph
 from olympus.gods.ares         import AresGraph
+from olympus.gods.poseidon     import PoseidonGraph
 
 __all__ = [
     "StandardGodContract",
@@ -52,4 +53,5 @@ __all__ = [
     "MorpheusGraph",
     "HephaestusGraph",
     "AresGraph",
+    "PoseidonGraph",
 ]

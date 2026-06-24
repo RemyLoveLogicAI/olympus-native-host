@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+import sys
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Optional
@@ -68,6 +69,7 @@ GOD_SUMMON_ORDER = [
     ("morpheus",    "Morpheus",    "🌙", "#B48EAD"),
     ("hades",       "Hades",       "⚰", "#4C566A"),
     ("ares",        "Ares",        "⚔", "#BF616A"),
+    ("poseidon",    "Poseidon",    "🔱", "#5E81AC"),
 ]
 
 
@@ -91,6 +93,8 @@ class BootState:
 
 async def node_wake(state: BootState) -> BootState:
     """WAKE: Initialize kernel, memory subsystems, and storage connections."""
+    sys.stdout.write("\033]99;stage:WAKE\007")
+    sys.stdout.flush()
     print(f"[OLYMPUS BOOT] {Stage.WAKE}: {STAGE_MESSAGES[Stage.WAKE]}")
     await asyncio.sleep(0.5)   # simulate kernel init
     return BootState(
@@ -104,6 +108,8 @@ async def node_wake(state: BootState) -> BootState:
 
 async def node_summon(state: BootState) -> BootState:
     """SUMMON: Instantiate each god in pantheon order, connect to MCP endpoints."""
+    sys.stdout.write("\033]99;stage:SUMMON\007")
+    sys.stdout.flush()
     print(f"[OLYMPUS BOOT] {Stage.SUMMON}: {STAGE_MESSAGES[Stage.SUMMON]}")
     gods_online = []
     for i, (god_id, name, sigil, color) in enumerate(GOD_SUMMON_ORDER):
@@ -122,6 +128,8 @@ async def node_summon(state: BootState) -> BootState:
 
 async def node_orient(state: BootState) -> BootState:
     """ORIENT: Each god loads domain state from last cycle. Workers initialize."""
+    sys.stdout.write("\033]99;stage:ORIENT\007")
+    sys.stdout.flush()
     print(f"[OLYMPUS BOOT] {Stage.ORIENT}: {STAGE_MESSAGES[Stage.ORIENT]}")
     await asyncio.sleep(0.4)  # simulate domain state load
     workers_active = 23  # placeholder: query Hephaestus for real count
@@ -137,6 +145,8 @@ async def node_orient(state: BootState) -> BootState:
 
 async def node_recall(state: BootState) -> BootState:
     """RECALL: Morpheus surfaces dream candidates from last sleep cycle."""
+    sys.stdout.write("\033]99;stage:RECALL\007")
+    sys.stdout.flush()
     print(f"[OLYMPUS BOOT] {Stage.RECALL}: {STAGE_MESSAGES[Stage.RECALL]}")
     await asyncio.sleep(0.3)
 
@@ -168,6 +178,8 @@ async def node_recall(state: BootState) -> BootState:
 
 async def node_brief(state: BootState) -> BootState:
     """BRIEF: Generate Morning Brief. Zeus reviews overnight decree queue."""
+    sys.stdout.write("\033]99;stage:BRIEF\007")
+    sys.stdout.flush()
     print(f"[OLYMPUS BOOT] {Stage.BRIEF}: {STAGE_MESSAGES[Stage.BRIEF]}")
     await asyncio.sleep(0.4)
 
@@ -197,8 +209,10 @@ async def node_brief(state: BootState) -> BootState:
 
 async def node_ready(state: BootState) -> BootState:
     """READY: System is fully operational. Emit boot-complete event."""
+    sys.stdout.write("\033]99;stage:READY\007")
+    sys.stdout.flush()
     print(f"[OLYMPUS BOOT] {Stage.READY}: {STAGE_MESSAGES[Stage.READY]}")
-    print(f"  Gods online: {len(state.gods_online)}/9")
+    print(f"  Gods online: {len(state.gods_online)}/10")
     print(f"  Workers active: {state.workers_active}")
     print(f"  Boot complete at: {state.completed_at}")
     return state
@@ -256,7 +270,7 @@ if __name__ == "__main__":
     print("=== HeartMesh Olympus Boot Sequence ===\n")
     final_state = asyncio.run(run_boot_sequence())
     print(f"\n✓ Boot complete. Stage: {final_state.stage}")
-    print(f"  Gods: {len(final_state.gods_online)}/9 online")
+    print(f"  Gods: {len(final_state.gods_online)}/10 online")
     print(f"  Workers: {final_state.workers_active} active")
     if final_state.morning_brief:
         brief = final_state.morning_brief

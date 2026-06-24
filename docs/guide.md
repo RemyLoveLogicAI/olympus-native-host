@@ -16,14 +16,14 @@ Ensure you have the following installed on your macOS machine:
 ### Adding the NPM Package
 Add the orchestration and verification helpers directly to your project:
 ```bash
-npm install @olympus/native-host
+npm install @lovelogicai/native-host
 ```
 
 ### Compiling the Native Application
 To compile the high-fidelity native spatial theater app bundle:
 ```bash
 # Clone the repository
-git clone https://github.com/lovelogic/olympus-native-host.git
+git clone https://github.com/RemyLoveLogicAI/olympus-native-host.git
 cd olympus-native-host
 
 # Build the Swift App Bundle

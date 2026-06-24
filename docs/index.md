@@ -11,7 +11,7 @@ hero:
       link: /guide
     - theme: alt
       text: View Source
-      link: https://github.com/lovelogic/olympus-native-host
+      link: https://github.com/RemyLoveLogicAI/olympus-native-host
 
 features:
   - icon: 🎛️
@@ -33,10 +33,10 @@ Olympus Native Host acts as the execution cockpit for client-side agent networks
 
 ```bash
 # Install NPM helper harness
-npm install @olympus/native-host
+npm install @lovelogicai/native-host
 
 # Clone and compile the native Swift executable
-git clone https://github.com/lovelogic/olympus-native-host.git
+git clone https://github.com/RemyLoveLogicAI/olympus-native-host.git
 cd olympus-native-host
 swift build -c release
 ```

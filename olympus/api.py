@@ -308,6 +308,28 @@ def audit_for_decree(decree_id: str) -> dict:
     }
 
 
+class PoseidonLimitRequest(BaseModel):
+    model: str
+    available_tokens: Optional[int] = None
+    rpm_limit: Optional[int] = None
+
+@app.get("/pantheon/poseidon/limits")
+def get_poseidon_limits() -> dict:
+    p = get_pantheon()
+    return p.poseidon.get_limits()
+
+@app.post("/pantheon/poseidon/limits")
+def set_poseidon_limits(req: PoseidonLimitRequest) -> dict:
+    p = get_pantheon()
+    p.poseidon.set_model_limit(req.model, req.available_tokens, req.rpm_limit)
+    return {"status": "ok", "message": f"Limits updated for model {req.model}"}
+
+@app.get("/pantheon/poseidon/usage")
+def get_poseidon_usage() -> dict:
+    p = get_pantheon()
+    return p.poseidon.get_usage()
+
+
 # ─── entrypoint ──────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":

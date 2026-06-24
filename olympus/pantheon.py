@@ -74,6 +74,7 @@ from olympus.gods.apollo       import ApolloGraph
 from olympus.gods.hypnos_morpheus import HypnosGraph, MorpheusGraph
 from olympus.gods.hephaestus   import HephaestusGraph
 from olympus.gods.ares         import AresGraph
+from olympus.gods.poseidon     import PoseidonGraph
 
 
 GodName = str
@@ -127,6 +128,7 @@ class Pantheon:
         self._hypnos    = HypnosGraph()
         self.hephaestus = HephaestusGraph()
         self.ares       = AresGraph()
+        self.poseidon   = PoseidonGraph()
 
         # ── God registry for dynamic dispatch ──────────────────────────────
         # Canonical 9-god council per SPEC_SHEET.md §PANTHEON and pantheon.yaml
@@ -140,6 +142,7 @@ class Pantheon:
             "morpheus":   self.morpheus,
             "hephaestus": self.hephaestus,
             "ares":       self.ares,
+            "poseidon":   self.poseidon,
         }
 
         # ── Decree store (in-process; Phase 2: connect to DB) ──────────────
@@ -153,6 +156,7 @@ class Pantheon:
             "graph_topology":   ["athena"],           # Hephaestus LangGraph graphs → Athena co-signs
             "security_patch":   ["athena"],           # Ares patches → Athena co-signs
             "tool_with_network": ["hermes", "ares"],  # Any networked tool → Hermes + Ares co-sign
+            "MEMORY_MUTATION":   ["poseidon"],
         }
 
     # ─────────────────────────────────────────────────────────────────────────

@@ -79,6 +79,7 @@ GOD_DEFAULT_EMPHASIS: dict[GodName, DivineEmphasis] = {
     "morpheus":   DivineEmphasis("morpheus",   65, 1.2, 0.45, 0.7),
     "hephaestus": DivineEmphasis("hephaestus", 55, 0.8, 0.55, 0.5),
     "ares":       DivineEmphasis("ares",       50, 1.0, 0.60, 0.5),
+    "poseidon":   DivineEmphasis("poseidon",   50, 0.4, 0.55, 0.5),
 }
 
 

@@ -1,7 +1,21 @@
-import { HeraDecree } from './hera-gate';
+import { HeraDecree } from './hera-gate.js';
 
 // Hades Vault Archival Ledger
 // Governance-Engineer implementation: State-ledger persistence to Hades Vault
+
+// Resolve a UUID generator that works across runtimes: prefer Web Crypto API,
+// then fall back to a manual RFC 4122 v4 generator if unavailable.
+const generateUUID = (): string => {
+  const globalCrypto = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  if (globalCrypto && typeof globalCrypto.randomUUID === 'function') {
+    return globalCrypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+    const rand = (Math.random() * 16) | 0;
+    const value = char === 'x' ? rand : (rand & 0x3) | 0x8;
+    return value.toString(16);
+  });
+};
 
 export interface HadesLedgerEntry {
   id: string;
@@ -13,7 +27,7 @@ export interface HadesLedgerEntry {
 export const HadesLedger = {
   persist: (decree: HeraDecree, state: unknown): HadesLedgerEntry => {
     const entry: HadesLedgerEntry = {
-      id: crypto.randomUUID(),
+      id: generateUUID(),
       decreeId: decree.id,
       stateSnapshot: state,
       timestamp: Date.now(),

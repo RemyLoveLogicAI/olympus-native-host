@@ -3,7 +3,7 @@ Tests for the Olympus Boot Lifecycle (olympus.boot).
 
 Covers:
     1. Stage enum + STAGE_ORDER + STAGE_MESSAGES consistency
-    2. GOD_SUMMON_ORDER has all 9 gods in canonical order
+    2. GOD_SUMMON_ORDER has all 10 gods in canonical order
     3. Standalone runner (run_boot_sequence) completes all 6 stages
     4. Each stage node mutates the right fields
     5. LangGraph integration path (build_boot_graph) when available
@@ -57,8 +57,8 @@ class TestStageInvariants:
 # ─── 2. God summon order ────────────────────────────────────────────────────
 
 class TestGodSummonOrder:
-    def test_summon_order_has_nine_gods(self):
-        assert len(GOD_SUMMON_ORDER) == 9
+    def test_summon_order_has_ten_gods(self):
+        assert len(GOD_SUMMON_ORDER) == 10
 
     def test_summon_order_starts_with_zeus(self):
         first_god_id = GOD_SUMMON_ORDER[0][0]
@@ -75,7 +75,7 @@ class TestGodSummonOrder:
 
     def test_no_duplicate_god_ids(self):
         ids = [entry[0] for entry in GOD_SUMMON_ORDER]
-        assert len(set(ids)) == 9
+        assert len(set(ids)) == 10
 
 
 # ─── 3. Standalone runner ───────────────────────────────────────────────────
@@ -84,13 +84,13 @@ class TestRunBootSequence:
     @pytest.mark.asyncio
     async def test_run_boot_sequence_completes_all_six_stages(self):
         # Speed up the test by patching the sleeps — but the simplest check is
-        # that the final state is READY and all 9 gods are online.
+        # that the final state is READY and all 10 gods are online.
         final = await run_boot_sequence()
         assert final.stage == Stage.READY
         assert final.stage_index == 5
         assert final.progress == 1.0
         assert final.completed_at is not None
-        assert len(final.gods_online) == 9
+        assert len(final.gods_online) == 10
         assert final.workers_active > 0
 
     @pytest.mark.asyncio
@@ -130,11 +130,11 @@ class TestNodeTransitions:
         assert 0 < out.progress < 1
 
     @pytest.mark.asyncio
-    async def test_node_summon_loads_all_nine_gods(self):
+    async def test_node_summon_loads_all_ten_gods(self):
         out = await node_summon(BootState(stage=Stage.SUMMON))
         assert out.stage == Stage.ORIENT
         assert out.stage_index == 2
-        assert len(out.gods_online) == 9
+        assert len(out.gods_online) == 10
         # Zeus first, then Hera (lexicographic priority), then the rest
         assert out.gods_online[0] == "zeus"
 

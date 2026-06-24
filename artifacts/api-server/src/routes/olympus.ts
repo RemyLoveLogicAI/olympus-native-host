@@ -23,6 +23,8 @@ import {
   ResetGodEmphasisParams,
 } from "@workspace/api-zod";
 import { emitNotification } from "../lib/notifications";
+import { pantheonFetchRaw } from "../lib/pantheon";
+import { logger } from "../lib/logger";
 
 const router: IRouter = Router();
 
@@ -122,13 +124,18 @@ router.post("/olympus/events", async (req, res) => {
   const now = new Date().toISOString();
   const color = (body.god && GOD_COLORS[body.god]) ?? "#88C0D0";
 
-  await db.insert(eventsTable).values({
-    id, type: body.type, surface: body.surface, content: body.content,
-    god: body.god ?? null, color, timestamp: now, isAnomaly: false,
-  });
+  try {
+    await db.insert(eventsTable).values({
+      id, type: body.type, surface: body.surface, content: body.content,
+      god: body.god ?? null, color, timestamp: now, isAnomaly: false,
+    });
 
-  const [row] = await db.select().from(eventsTable).where(eq(eventsTable.id, id));
-  res.status(201).json({ ...row, god: row.god ?? null });
+    const [row] = await db.select().from(eventsTable).where(eq(eventsTable.id, id));
+    res.status(201).json({ ...row, god: row.god ?? null });
+  } catch (err) {
+    logger.error({ err, eventId: id }, "Failed to persist Olympus event");
+    res.status(500).json({ error: "Failed to persist event" });
+  }
 });
 
 // ── GET /olympus/decrees ────────────────────────────────────────────────────
@@ -162,9 +169,8 @@ router.post("/olympus/decrees", async (req, res) => {
 
   // ── Try the Python Pantheon pipeline first ─────────────────────────────────
   try {
-    const pyRes = await fetch(`${PANTHEON_URL}/pantheon/decrees`, {
+    const pyRes = await pantheonFetchRaw("/pantheon/decrees", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         mortalAgentId: "terminal-ui",
         godDomain: body.god,
@@ -437,15 +443,12 @@ router.get("/olympus/morning-brief", async (_req, res) => {
 // ── POST /olympus/prayer ────────────────────────────────────────────────────
 // Forwards through the Python Pantheon (zeus.route_prayer) for real deliberation.
 // Falls back to keyword routing if the Pantheon service is unavailable.
-const PANTHEON_URL = process.env["PANTHEON_URL"] ?? "http://localhost:8008";
-
 router.post("/olympus/prayer", async (req, res) => {
   const body = req.body as { text: string; targetGod?: string };
 
   try {
-    const pyRes = await fetch(`${PANTHEON_URL}/pantheon/prayer`, {
+    const pyRes = await pantheonFetchRaw("/pantheon/prayer", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: body.text, targetGod: body.targetGod }),
     });
 
